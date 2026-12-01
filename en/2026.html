@@ -266,6 +266,24 @@ footer a { color: var(--muted); }
 .toggle-head button[aria-expanded="true"] .toggle-icon::after { transform: rotate(0deg); }
 @media (prefers-reduced-motion: reduce) { .toggle-icon::before, .toggle-icon::after { transition: none; } }
 
+/* 950 Nét chữ honour roll */
+.honour-nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 24px; font-size: 13px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; }
+.honour-nav a { text-decoration: none; padding-block: 10px; }
+.honour-group { width: 100%; display: flex; flex-direction: column; gap: 20px; text-align: left; scroll-margin-top: 110px; }
+.honour-group h3 { font-family: var(--f-display); font-weight: 400; font-size: clamp(26px, 3vw, 34px); border-bottom: 1px solid var(--ink); padding-bottom: 10px; display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+.honour-group h3 span { font-family: var(--f-body); font-size: 14px; color: var(--muted); }
+.works { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 24px 20px; }
+.work { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.work .ph { aspect-ratio: 3 / 4; background: var(--tint); border: 1px solid var(--rule-soft); display: flex; align-items: center; justify-content: center; overflow: hidden; color: var(--muted); font-size: 12px; text-align: center; padding: 8px; }
+.work a.ph { padding: 0; background: var(--paper-2); }
+.work .ph img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.work .t { font-family: var(--f-display); font-size: 18px; line-height: 1.3; overflow-wrap: anywhere; }
+.work .a { font-size: 14px; color: var(--muted); }
+.work .a i { font-style: italic; }
+.work:not(:has(.ph)) { border-top: 1px solid var(--rule-soft); padding-top: 12px; gap: 6px; }
+.work .c { font-size: 11px; font-weight: 600; letter-spacing: 0.1em; color: var(--muted); }
+@media (max-width: 520px) { .works { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 14px; } .work .t { font-size: 16px; } }
+
 :root { padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px); }
 body { margin: 0; }
 </style>
@@ -278,6 +296,7 @@ body { margin: 0; }
       <a href="#story">Story</a>
       <a href="#spaces">Spaces</a>
       <a href="#programme">Programme</a>
+      <a href="#honour-roll">Honour roll</a>
       <a href="#info">Info</a>
     </nav>
     <div class="header-end">
@@ -400,6 +419,122 @@ body { margin: 0; }
       <p style="font-size: 18px; font-weight: 300; max-width: 620px">Every visitor writes a word, a short line or a message about learning and knowledge. By the end of the two days, they come together as one collective work for 2026.</p>
     </div>
   </section>
+
+  <section id="honour-roll" class="wrap section stack center" style="gap: 40px">  <!-- honour:start -->
+    <p class="script">Honour roll</p>
+    <p class="body-lg" style="margin-top: -16px">95 outstanding works from the “950 Nét chữ” contest, chosen by the jury to be honoured and exhibited at Vietnam Pen Show 2026.</p>
+    <nav class="honour-nav" aria-label="Honour roll"><a href="#vd-calligraphy">Calligraphy</a><a href="#vd-thu-phap">Thư pháp (East Asian calligraphy)</a><a href="#vd-chu-dep">Chữ đẹp (handwriting)</a></nav>
+    <div class="honour-group" id="vd-calligraphy">
+      <h3>Calligraphy<span>28 works</span></h3>
+      <ol class="works">
+        <li class="work"><span class="c">950-001</span><span class="t">Viết về cô giáo tôi</span><span class="a">Nguyễn Duy Hùng</span></li>
+        <li class="work"><span class="c">950-002</span><span class="t">Vịnh Văn Miếu Thành Thăng Long</span><span class="a">Phan Thị Huế</span></li>
+        <li class="work"><span class="c">950-003</span><span class="t">Thăng Long Quốc Học Khai Nguyên</span><span class="a">Lê Thị Thanh Huệ</span></li>
+        <li class="work"><span class="c">950-004</span><span class="t">Bình Ngô Đại Cáo</span><span class="a">Lương Thu Trang</span></li>
+        <li class="work"><span class="c">950-005</span><span class="t">Đạo học</span><span class="a">Lê Thụy Hồng Khả</span></li>
+        <li class="work"><span class="c">950-006</span><span class="t">Năm điều Bác Hồ dạy</span><span class="a">Dương Tuấn Minh</span></li>
+        <li class="work"><span class="c">950-007</span><span class="t">Tự miễn (Tự khuyên mình)</span><span class="a">Dương Tuấn Minh</span></li>
+        <li class="work"><span class="c">950-009</span><span class="t">Thứ vận tặng Thuỷ Vân đạo nhân</span><span class="a">Nguyễn Thị Hồng Hạnh</span></li>
+        <li class="work"><span class="c">950-011</span><span class="t">Đường Học</span><span class="a">Nguyễn Thiện Hân</span></li>
+        <li class="work"><span class="c">950-012</span><span class="t">Nguyên Khí Flow</span><span class="a">Trần Thị Tố Uyên</span></li>
+        <li class="work"><span class="c">950-013</span><span class="t">Tiếng Việt</span><span class="a">Lâm Ngọc Hân</span></li>
+        <li class="work"><span class="c">950-014</span><span class="t">Rùa thiêng gánh chở hồn dân tộc</span><span class="a">Nguyễn Thị Hồng Nhung</span></li>
+        <li class="work"><span class="c">950-015</span><span class="t">Văn Miếu Quốc Tử Giám</span><span class="a">Phạm Bảo Châu</span></li>
+        <li class="work"><span class="c">950-016</span><span class="t">Tôn sư trọng đạo</span><span class="a">Nguyễn Quỳnh Trâm</span></li>
+        <li class="work"><span class="c">950-019</span><span class="t">Văn dĩ tải đạo</span><span class="a">Phạm Thu Vân</span></li>
+        <li class="work"><span class="c">950-020</span><span class="t">Văn Miếu - Dấu xưa Quốc học</span><span class="a">Phạm Thu Vân</span></li>
+        <li class="work"><span class="c">950-021</span><span class="t">Nhất chi mai</span><span class="a">Phạm Thu Vân</span></li>
+        <li class="work"><span class="c">950-023</span><span class="t">Tri Ân thầy cô</span><span class="a">Nguyễn Thị Thanh</span></li>
+        <li class="work"><span class="c">950-024</span><span class="t">Nghìn năm đạo học</span><span class="a">Phạm Thị Bích Huyền</span></li>
+        <li class="work"><span class="c">950-026</span><span class="t">Nhân - Lễ - Nghĩa - Trí - Tín</span><span class="a">Phan Sỹ Cường</span></li>
+        <li class="work"><span class="c">950-027</span><span class="t">Dấu ấn Quốc Tử Giám - 950 năm đạo học</span><span class="a">Phan Sỹ Cường</span></li>
+        <li class="work"><span class="c">950-028</span><span class="t">Đò Chữ</span><span class="a">Phạm Thị Như Ý</span></li>
+        <li class="work"><span class="c">950-029</span><span class="t">Quê hương</span><span class="a"><i>Author name to be confirmed</i></span></li>
+        <li class="work"><span class="c">950-031</span><span class="t">Khúc hát ru những em bé lớn trên lưng mẹ</span><span class="a">Phạm Hoàng Yến</span></li>
+        <li class="work"><span class="c">950-032</span><span class="t">Bài thơ “Nhớ Bắc”</span><span class="a">Lâm Nguyễn Bảo Ngọc</span></li>
+        <li class="work"><span class="c">950-036</span><span class="t">Đưa Con Thăm Văn Miếu</span><span class="a">Phan Ngân Anh</span></li>
+        <li class="work"><span class="c">950-048</span><span class="t">Lời hẹn với Văn Miếu</span><span class="a">Trần Thị Phương</span></li>
+        <li class="work"><span class="c">950-051</span><span class="t">Cánh rừng</span><span class="a">Vũ Phương Anh</span></li>
+      </ol>
+    </div>
+    <div class="honour-group" id="vd-thu-phap">
+      <h3>Thư pháp (East Asian calligraphy)<span>56 works</span></h3>
+      <ol class="works">
+        <li class="work"><span class="c">950-054</span><span class="t">Đạo Học Ngàn Năm</span><span class="a">Đoàn Thị Yến</span></li>
+        <li class="work"><span class="c">950-055</span><span class="t">Đức và Tài</span><span class="a">Nguyễn Thị Quế</span></li>
+        <li class="work"><span class="c">950-056</span><span class="t">Lễ và Văn</span><span class="a">Nguyễn Thị Quế</span></li>
+        <li class="work"><span class="c">950-058</span><span class="t">Hiền Tài</span><span class="a">Nguyễn Văn Khuê</span></li>
+        <li class="work"><span class="c">950-059</span><span class="t">Vượt vũ môn</span><span class="a">Nguyễn Văn Khuê</span></li>
+        <li class="work"><span class="c">950-060</span><span class="t">Ngàn Năm Văn Hiến</span><span class="a">Nguyễn Văn Khuê</span></li>
+        <li class="work"><span class="c">950-061</span><span class="t">Học không bao giờ cùng</span><span class="a">Hoàng Thái Ngọc</span></li>
+        <li class="work"><span class="c">950-062</span><span class="t">Học đi đôi với hành</span><span class="a">Hoàng Thái Ngọc</span></li>
+        <li class="work"><span class="c">950-063</span><span class="t">Hiền tài là nguyên khí của quốc gia</span><span class="a">Hoàng Thái Ngọc</span></li>
+        <li class="work"><span class="c">950-065</span><span class="t">Truyền – tâm truyền đạo sáng</span><span class="a">Nguyễn Thị Minh Ly</span></li>
+        <li class="work"><span class="c">950-066</span><span class="t">Mạch nguồn đạo học</span><span class="a">Nguyễn Thị Minh Ly</span></li>
+        <li class="work"><span class="c">950-068</span><span class="t">Nhàn</span><span class="a">Lộc Thị Thơ</span></li>
+        <li class="work"><span class="c">950-069</span><span class="t">Bình Ngô đại cáo</span><span class="a">Lộc Thị Thơ</span></li>
+        <li class="work"><span class="c">950-070</span><span class="t">Phụ nữ &amp; Sự Học</span><span class="a">Đỗ Phương Thảo</span></li>
+        <li class="work"><span class="c">950-071</span><span class="t">Lê Triều Thánh Tông Thuần hoàng đế ngự chế khuyến học văn</span><span class="a">Vũ Thị Nương</span></li>
+        <li class="work"><span class="c">950-072</span><span class="t">Du Vân - 遊雲</span><span class="a">Phạm Phan Hiền</span></li>
+        <li class="work"><span class="c">950-073</span><span class="t">Văn Hiến Khởi Sắc</span><span class="a">Phạm Việt Đức</span></li>
+        <li class="work"><span class="c">950-074</span><span class="t">Nhân tài quốc gia chi nguyên khí, nguyên khí cố tắc quốc thế cường. Khoa mục sĩ tử chi chính lộ, chính lộ khai tắc thế đạo thái</span><span class="a">Trần Thị Loan Phượng</span></li>
+        <li class="work"><span class="c">950-080</span><span class="t">Quốc Học</span><span class="a">Trần Võ Hiệp</span></li>
+        <li class="work"><span class="c">950-081</span><span class="t">Khuyến Học</span><span class="a">Trần Võ Hiệp</span></li>
+        <li class="work"><span class="c">950-082</span><span class="t">Tiếng Mẹ Đẻ</span><span class="a">Ngô Quang Huy</span></li>
+        <li class="work"><span class="c">950-083</span><span class="t">Khí Vận</span><span class="a">Nguyễn Xuân Bá</span></li>
+        <li class="work"><span class="c">950-084</span><span class="t">Nhân Tài</span><span class="a">Nguyễn Xuân Bá</span></li>
+        <li class="work"><span class="c">950-086</span><span class="t">Tri ân</span><span class="a">Nguyễn Thị Thanh Nhàn</span></li>
+        <li class="work"><span class="c">950-087</span><span class="t">Sơn Hà</span><span class="a">Lương Minh Đức</span></li>
+        <li class="work"><span class="c">950-089</span><span class="t">Thương Ca Tiếng Việt</span><span class="a">Lê Thiên Long</span></li>
+        <li class="work"><span class="c">950-090</span><span class="t">Bình Ngô đại cáo</span><span class="a">Nguyễn Võ Thanh Hiệp</span></li>
+        <li class="work"><span class="c">950-095</span><span class="t">Chữ Học (學)</span><span class="a">Nguyễn Thuý Linh</span></li>
+        <li class="work"><span class="c">950-096</span><span class="t">Vạn Thế Sư Biểu (萬世師表)</span><span class="a">Nguyễn Thuý Linh</span></li>
+        <li class="work"><span class="c">950-099</span><span class="t">Quốc sách</span><span class="a">Bùi Chính Hưng</span></li>
+        <li class="work"><span class="c">950-100</span><span class="t">Chu Văn An</span><span class="a">Bùi Chính Hưng</span></li>
+        <li class="work"><span class="c">950-101</span><span class="t">Đất Nước Mình</span><span class="a">Nguyễn Thị Hà My</span></li>
+        <li class="work"><span class="c">950-102</span><span class="t">Đất nước</span><span class="a">Nguyễn Thị Hà My</span></li>
+        <li class="work"><span class="c">950-105</span><span class="t">Tác phẩm chủ đề “Đạo”</span><span class="a">Phạm Văn Chiến</span></li>
+        <li class="work"><span class="c">950-109</span><span class="t">Vi Sư</span><span class="a">Vũ Việt Anh</span></li>
+        <li class="work"><span class="c">950-110</span><span class="t">Thiện Tuệ</span><span class="a">Vũ Việt Anh</span></li>
+        <li class="work"><span class="c">950-111</span><span class="t">Bình Ngô Đại cáo</span><span class="a">Phan Thị Huế</span></li>
+        <li class="work"><span class="c">950-114</span><span class="t">Vịnh Chu Văn An</span><span class="a">Nguyễn Thuý Linh</span></li>
+        <li class="work"><span class="c">950-115</span><span class="t">Tinh thần hiếu học</span><span class="a">Nguyễn Thị Linh</span></li>
+        <li class="work"><span class="c">950-116</span><span class="t">Thanh Liên Hiền Tài</span><span class="a">Nguyễn Thị Thục Linh</span></li>
+        <li class="work"><span class="c">950-117</span><span class="t">Hiền Tài Quốc Gia Chi Nguyên Khí – Hiền Tài là Nguyên Khí của Quốc Gia</span><span class="a">Xuân Phong - Nguyễn Huy Nguyên</span></li>
+        <li class="work"><span class="c">950-118</span><span class="t">Hồn Thiêng Sông Núi - Cầu Hiền Chiếu</span><span class="a">Xuân Phong - Nguyễn Huy Nguyên</span></li>
+        <li class="work"><span class="c">950-119</span><span class="t">Học Vấn</span><span class="a">Ngô Vi Thành</span></li>
+        <li class="work"><span class="c">950-120</span><span class="t">Nhân Tài</span><span class="a">Dương Minh Châu</span></li>
+        <li class="work"><span class="c">950-121</span><span class="t">Trí</span><span class="a">Phạm Thị Bích Huyền</span></li>
+        <li class="work"><span class="c">950-123</span><span class="t">Lời Bác dạy</span><span class="a">Nguyễn Anh Ngọc</span></li>
+        <li class="work"><span class="c">950-124</span><span class="t">Đạo học</span><span class="a">Nguyễn Anh Ngọc</span></li>
+        <li class="work"><span class="c">950-127</span><span class="t">Học tập theo Bác Hồ kính yêu</span><span class="a">Nguyễn Anh Thập</span></li>
+        <li class="work"><span class="c">950-128</span><span class="t">Đức</span><span class="a">Nguyễn Anh Minh</span></li>
+        <li class="work"><span class="c">950-129</span><span class="t">Hiền tài nguyên khí Quốc gia</span><span class="a">Nguyễn Anh Minh</span></li>
+        <li class="work"><span class="c">950-131</span><span class="t">QTG - Ngàn năm thắp lửa tri ân</span><span class="a">Nguyễn Anh Minh</span></li>
+        <li class="work"><span class="c">950-132</span><span class="t">Triện thư</span><span class="a"><i>Author name to be confirmed</i></span></li>
+        <li class="work"><span class="c">950-133</span><span class="t">Thư pháp chữ Hán</span><span class="a">Vũ Minh Hương</span></li>
+        <li class="work"><span class="c">950-134</span><span class="t">Lan tỏa đạo học</span><span class="a">Đặng Quang Dũng</span></li>
+        <li class="work"><span class="c">950-135</span><span class="t">Khải thư</span><span class="a"><i>Author name to be confirmed</i></span></li>
+        <li class="work"><span class="c">950-136</span><span class="t">Việt Nam</span><span class="a">Vũ Minh Hương</span></li>
+      </ol>
+    </div>
+    <div class="honour-group" id="vd-chu-dep">
+      <h3>Chữ đẹp (handwriting)<span>11 works</span></h3>
+      <ol class="works">
+        <li class="work"><span class="c">950-008</span><span class="t">Khuê Văn Các</span><span class="a">Vũ Thị Hà</span></li>
+        <li class="work"><span class="c">950-022</span><span class="t">Tri ân thầy cô</span><span class="a">Nguyễn Thị Thanh</span></li>
+        <li class="work"><span class="c">950-034</span><span class="t">Hiền tài là nguyên khí của quốc gia</span><span class="a">Bùi Thị Mỹ Ngân</span></li>
+        <li class="work"><span class="c">950-038</span><span class="t">950 năm Văn Miếu</span><span class="a">Hà Tố Uyên</span></li>
+        <li class="work"><span class="c">950-040</span><span class="t">Truyền thống Hiếu học và Tôn sư trọng đạo</span><span class="a">Nguyễn Phạm Bảo Linh</span></li>
+        <li class="work"><span class="c">950-041</span><span class="t">Kỉ niệm 950 năm Văn Miếu</span><span class="a">Nguyễn Diệp Chi</span></li>
+        <li class="work"><span class="c">950-043</span><span class="t">Nước Đại Việt ta</span><span class="a">Hà Tố Uyên</span></li>
+        <li class="work"><span class="c">950-044</span><span class="t">Nước Đại Việt ta</span><span class="a">Vũ Bảo Lan</span></li>
+        <li class="work"><span class="c">950-045</span><span class="t">Nước Đại Việt ta</span><span class="a">Hà Tố Uyên</span></li>
+        <li class="work"><span class="c">950-046</span><span class="t">Đạo học ngàn năm</span><span class="a">Nguyễn Diệp Chi</span></li>
+        <li class="work"><span class="c">950-047</span><span class="t">Ảnh Bác</span><span class="a">Phạm Hoàng Yến</span></li>
+      </ol>
+    </div>
+  </section>  <!-- honour:end -->
 
   <section class="wrap section stack center" style="gap: 40px">
     <p class="script">The journey</p>
