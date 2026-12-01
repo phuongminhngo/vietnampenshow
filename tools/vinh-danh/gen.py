@@ -10,12 +10,12 @@ e = html.escape
 
 # Each wall is one drifting row; the large Thư pháp room is split into two rows running opposite ways.
 ROOMS = [
-    ('Calligraphy', 'calligraphy', {'vi': 'Calligraphy', 'en': 'Calligraphy'},
-     {'vi': 'Nét bút kim và bút lá tre, chữ Latinh uốn lượn.', 'en': 'Pointed pen and broad nib, Latin letterforms in flow.'}),
-    ('Thư pháp', 'thu-phap', {'vi': 'Thư pháp', 'en': 'Thư pháp'},
-     {'vi': 'Bút lông, mực tàu, chữ Việt và chữ Hán Nôm.', 'en': 'Brush and ink, in Vietnamese script and Hán Nôm.'}),
-    ('Chữ đẹp', 'chu-dep', {'vi': 'Chữ đẹp', 'en': 'Chữ đẹp'},
-     {'vi': 'Nét chữ học trò, nắn nót từng con chữ.', 'en': 'Handwriting in the Vietnamese school tradition, letter by letter.'}),
+    ('Thư pháp', 'han-nom', {'vi': 'Bảng A: Hán Nôm', 'en': 'Category A: Hán Nôm'},
+     {'vi': 'Không giới hạn độ tuổi, dành cho thư pháp Hán Nôm.', 'en': 'Open to all ages, for Hán Nôm calligraphy.'}),
+    ('Calligraphy', 'quoc-ngu', {'vi': 'Bảng B: Thư pháp Quốc ngữ', 'en': 'Category B: Quốc ngữ calligraphy'},
+     {'vi': 'Không giới hạn độ tuổi, dành cho thư pháp chữ Quốc ngữ với các dụng cụ viết khác nhau.', 'en': 'Open to all ages, for calligraphy in the Vietnamese alphabet with any writing tool.'}),
+    ('Chữ đẹp', 'net-chu-tre', {'vi': 'Bảng C: Nét chữ Trẻ', 'en': 'Category C: Young Hands'},
+     {'vi': 'Dành cho người dưới 18 tuổi, tác phẩm Hán Nôm hoặc Quốc ngữ, ưu tiên tinh thần học tập và sáng tạo.', 'en': 'For writers under 18, in Hán Nôm or the Vietnamese alphabet, celebrating learning and creativity.'}),
 ]
 T = {
     'vi': dict(id='vinh-danh', anchor='#chuong-trinh">', nav='Vinh danh', prefix='', h='Vinh danh',
@@ -176,7 +176,7 @@ def section(lang):
     for n, (board, slug, name, blurb) in enumerate(ROOMS):
         items = sorted([w for w in works if w['board'] == board], key=lambda w: w['code'])
         out.append(f'    <div class="room" id="vd-{slug}">')
-        out.append(f'      <div class="wrap room-head"><div><h3><span class="no">{t["room"]} {ROMAN[n]}</span>{e(name[lang])}</h3><p>{e(blurb[lang])}</p></div>'
+        out.append(f'      <div class="wrap room-head"><div><h3>{e(name[lang])}</h3><p>{e(blurb[lang])}</p></div>'
                    '</div>')
         rows = [items[0::2], items[1::2]] if len(items) > 30 else [items]
         for r, row in enumerate(rows):
