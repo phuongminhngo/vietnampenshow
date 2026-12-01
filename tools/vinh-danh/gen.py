@@ -44,19 +44,19 @@ CSS = """/* honour-css:start */
 .wall::-webkit-scrollbar { display: none; }
 .wall.dragging { cursor: grabbing; }
 .wall.dragging .piece { pointer-events: none; }
-.wall-track { display: flex; align-items: flex-end; gap: 44px; width: max-content; padding-inline: var(--gutter-l) var(--gutter-r); }
-.piece { flex: none; display: flex; flex-direction: column; align-items: center; gap: 16px; font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: zoom-in; text-align: center; }
-.piece .frame { background: #fff; padding: 12px; border: 1px solid var(--ink); box-shadow: 0 1px 0 var(--rule-soft), 0 14px 26px -16px rgba(35, 24, 21, 0.45); transition: transform .35s ease, box-shadow .35s ease; }
-.piece img { display: block; height: var(--h, 300px); width: auto; max-width: none; background: var(--tint); user-select: none; -webkit-user-drag: none; }
+.wall-track { display: flex; align-items: flex-start; gap: 40px; width: max-content; padding-inline: var(--gutter-l) var(--gutter-r); }
+.piece { flex: none; width: var(--w, 260px); display: flex; flex-direction: column; align-items: center; gap: 14px; font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: zoom-in; text-align: center; }
+.piece .frame { box-sizing: border-box; width: 100%; height: calc(var(--w, 260px) * 1.25); overflow: hidden; display: flex; align-items: center; justify-content: center; background: #fff; padding: 18px; border: 1px solid var(--ink); box-shadow: 0 1px 0 var(--rule-soft), 0 14px 26px -16px rgba(35, 24, 21, 0.45); transition: transform .35s ease, box-shadow .35s ease; }
+.piece img { display: block; min-width: 0; min-height: 0; max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; user-select: none; -webkit-user-drag: none; }
 .piece:hover .frame, .piece:focus-visible .frame { transform: translateY(-6px); box-shadow: 0 1px 0 var(--rule-soft), 0 22px 30px -16px rgba(35, 24, 21, 0.5); }
 .piece:focus-visible { outline: none; }
 .piece:focus-visible .frame { outline: 2px solid var(--red); outline-offset: 4px; }
-.label { max-width: 260px; display: flex; flex-direction: column; gap: 3px; }
-.label .t { font-family: var(--f-display); font-style: italic; font-size: 17px; line-height: 1.3; overflow-wrap: anywhere; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
-.label .a { font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+.label { width: 100%; display: flex; flex-direction: column; gap: 4px; }
+.label .t { font-family: var(--f-display); font-style: italic; font-size: 17px; line-height: 1.3; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.label .a { font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .label .a i { font-weight: 400; text-transform: none; letter-spacing: 0; }
-.wall.small { --h: 230px; }
-@media (max-width: 640px) { .wall { --h: 220px; } .wall.small { --h: 180px; } .wall-track { gap: 28px; } .piece .frame { padding: 8px; } }
+.wall.small { --w: 220px; }
+@media (max-width: 640px) { .wall { --w: 200px; } .wall.small { --w: 170px; } .wall-track { gap: 24px; } .piece .frame { padding: 12px; } }
 @media (prefers-reduced-motion: reduce) { .piece .frame { transition: none; } }
 
 .lightbox { position: fixed; inset: 0; z-index: 100; background: rgba(24, 17, 15, 0.94); color: var(--on-ink); display: grid; grid-template-rows: 1fr auto; padding: 56px 16px 20px; }
@@ -190,7 +190,7 @@ def section(lang):
                 da = e(w['author'] or t['tba'])
                 out.append(f'        <button type="button" class="piece" data-i="{idx}" data-full="{t["prefix"]}{full}" data-title="{e(w["title"])}" data-author="{da}">'
                            f'<span class="frame"><img src="{t["prefix"]}{thumb}" alt="{e(w["title"])}" width="{iw}" height="{ih}" loading="lazy" draggable="false"></span>'
-                           f'<span class="label"><span class="t">{e(w["title"])}</span><span class="a">{author}</span></span></button>')
+                           f'<span class="label" title="{e(w["title"])}"><span class="t">{e(w["title"])}</span><span class="a">{author}</span></span></button>')
                 idx += 1
             out.append('      </div></div>')
         out.append('    </div>')
