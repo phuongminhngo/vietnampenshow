@@ -177,7 +177,7 @@ def section(lang):
         items = sorted([w for w in works if w['board'] == board], key=lambda w: w['code'])
         out.append(f'    <div class="room" id="vd-{slug}">')
         out.append(f'      <div class="wrap room-head"><div><h3><span class="no">{t["room"]} {ROMAN[n]}</span>{e(name[lang])}</h3><p>{e(blurb[lang])}</p></div>'
-                   f'<span class="count">{len(items)} {t["works"]}</span></div>')
+                   '</div>')
         rows = [items[0::2], items[1::2]] if len(items) > 30 else [items]
         for r, row in enumerate(rows):
             cls = 'wall small' if len(rows) > 1 else 'wall'
