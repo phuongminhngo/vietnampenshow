@@ -218,6 +218,14 @@ footer a { color: var(--muted); }
 .rows time { flex: 0 0 160px; font-weight: 700; font-variant-numeric: tabular-nums; }
 .rows div { flex: 1 1 320px; min-width: 0; font-size: 17px; }
 .rows small { display: block; font-size: 15px; color: var(--muted); font-weight: 300; }
+/* Programme: the two days side by side on wide screens */
+.days { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 56px; align-items: start; }
+.days .day h3 { min-height: 2.8em; }
+.days .rows li { gap: 2px 18px; padding: 11px 0; }
+.days .rows time { flex: 0 0 136px; font-size: 15px; white-space: nowrap; }
+.days .rows div { flex: 1 1 180px; font-size: 16px; }
+.days .rows small { font-size: 14px; }
+@media (max-width: 900px) { .days { grid-template-columns: 1fr; gap: 48px; } .days .day h3 { min-height: 0; } }
 
 .red-band { background: var(--red); color: var(--on-ink); }
 
@@ -404,50 +412,52 @@ body { margin: 0; }
   </section>
 
   <section id="chuong-trinh" class="band">
-    <div class="wrap narrow section stack" style="gap: 56px">
+    <div class="wrap section stack" style="gap: 48px">
       <p class="script" style="text-align: center">Chương trình</p>
 
-      <div class="day">
-        <h3>THỨ BẢY 05.12, NGÀY CỦA BÚT VÀ SƯU TẦM</h3>
-        <p class="q">“Cây bút có gì thú vị?”</p>
-        <ol class="rows">
-          <li><time>08:30 đến 09:00</time><div>Đón tiếp đại biểu, khách mời</div></li>
-          <li><time>09:00 đến 09:10</time><div>Biểu diễn nghệ thuật chèo<small>Đoàn chèo Hà Nội</small></div></li>
-          <li><time>09:10 đến 09:17</time><div>Tuyên bố lý do, giới thiệu đại biểu</div></li>
-          <li><time>09:17 đến 09:25</time><div>Phát biểu khai mạc<small>TS. Lê Xuân Kiêu</small></div></li>
-          <li><time>09:25 đến 09:30</time><div>Báo cáo tổng kết cuộc thi “950 Nét chữ”</div></li>
-          <li><time>09:30 đến 09:35</time><div>Nhận xét chuyên môn<small>Đại diện Ban giám khảo</small></div></li>
-          <li><time>09:35 đến 09:40</time><div>Vinh danh tác giả triển lãm</div></li>
-          <li><time>09:40 đến 10:00</time><div>Trao giải chuyên môn</div></li>
-          <li><time>10:00 đến 10:15</time><div>Trao giải đặc biệt và chuyên đề<small>Văn Miếu, Pilot và các đơn vị</small></div></li>
-          <li><time>10:15 đến 10:25</time><div>Biểu diễn Hand Drum</div></li>
-          <li><time>10:25 đến 10:35</time><div>Phát biểu đại diện Vietnam Pen Show</div></li>
-          <li><time>10:35 đến 10:45</time><div>Nghi thức khai bút</div></li>
-          <li><time>10:45 đến 10:55</time><div>Phát biểu nhà tài trợ (nếu có)<small>Đại diện thương hiệu</small></div></li>
-          <li><time>10:55 đến 11:00</time><div>Chụp ảnh lưu niệm, kết thúc phần lễ</div></li>
-          <li><time>13:30 đến 17:00</time><div>Pen Clinic, pha trộn mực, bút custom, trải nghiệm thương hiệu, các phiên thực hành, International Pen Talk</div></li>
-          <li><time>Từ 17:00</time><div>GẶP GỠ CỘNG ĐỒNG BÚT<small>Các nhà sưu tầm, thương hiệu, nghệ nhân và cộng đồng gặp gỡ</small></div></li>
-        </ol>
-      </div>
+      <div class="days">
+        <div class="day">
+          <h3>THỨ BẢY 05.12, NGÀY CỦA BÚT VÀ SƯU TẦM</h3>
+          <p class="q">“Cây bút có gì thú vị?”</p>
+          <ol class="rows">
+            <li><time>08:30 đến 09:00</time><div>Đón tiếp đại biểu, khách mời</div></li>
+            <li><time>09:00 đến 09:10</time><div>Biểu diễn nghệ thuật chèo<small>Đoàn chèo Hà Nội</small></div></li>
+            <li><time>09:10 đến 09:17</time><div>Tuyên bố lý do, giới thiệu đại biểu</div></li>
+            <li><time>09:17 đến 09:25</time><div>Phát biểu khai mạc<small>TS. Lê Xuân Kiêu</small></div></li>
+            <li><time>09:25 đến 09:30</time><div>Báo cáo tổng kết cuộc thi “950 Nét chữ”</div></li>
+            <li><time>09:30 đến 09:35</time><div>Nhận xét chuyên môn<small>Đại diện Ban giám khảo</small></div></li>
+            <li><time>09:35 đến 09:40</time><div>Vinh danh tác giả triển lãm</div></li>
+            <li><time>09:40 đến 10:00</time><div>Trao giải chuyên môn</div></li>
+            <li><time>10:00 đến 10:15</time><div>Trao giải đặc biệt và chuyên đề<small>Văn Miếu, Pilot và các đơn vị</small></div></li>
+            <li><time>10:15 đến 10:25</time><div>Biểu diễn Hand Drum</div></li>
+            <li><time>10:25 đến 10:35</time><div>Phát biểu đại diện Vietnam Pen Show</div></li>
+            <li><time>10:35 đến 10:45</time><div>Nghi thức khai bút</div></li>
+            <li><time>10:45 đến 10:55</time><div>Phát biểu nhà tài trợ (nếu có)<small>Đại diện thương hiệu</small></div></li>
+            <li><time>10:55 đến 11:00</time><div>Chụp ảnh lưu niệm, kết thúc phần lễ</div></li>
+            <li><time>13:30 đến 17:00</time><div>Pen Clinic, pha trộn mực, bút custom, trải nghiệm thương hiệu, các phiên thực hành, International Pen Talk</div></li>
+            <li><time>Từ 17:00</time><div>GẶP GỠ CỘNG ĐỒNG BÚT<small>Các nhà sưu tầm, thương hiệu, nghệ nhân và cộng đồng gặp gỡ</small></div></li>
+          </ol>
+        </div>
 
-      <div class="day">
-        <h3>CHỦ NHẬT 06.12, NGÀY CỦA CHỮ VIẾT VÀ VĂN HÓA</h3>
-        <p class="q">“Bút dùng để làm gì?”</p>
-        <ol class="rows">
-          <li><time>08:30 đến 09:00</time><div>Đón tiếp đại biểu, khách mời</div></li>
-          <li><time>09:00 đến 09:10</time><div>Biểu diễn nghệ thuật chèo<small>Đoàn chèo Hà Nội</small></div></li>
-          <li><time>09:10 đến 09:17</time><div>Tuyên bố lý do, giới thiệu đại biểu</div></li>
-          <li><time>09:17 đến 09:25</time><div>Khai mạc<small>TS. Lê Xuân Kiêu</small></div></li>
-          <li><time>09:30 đến 09:35</time><div>Nhận xét chuyên môn<small>Đại diện Ban giám khảo</small></div></li>
-          <li><time>09:35 đến 09:40</time><div>Vinh danh tác giả triển lãm</div></li>
-          <li><time>10:15 đến 10:25</time><div>Biểu diễn Hand Drum</div></li>
-          <li><time>10:25 đến 10:35</time><div>Phát biểu đại diện Vietnam Pen Show</div></li>
-          <li><time>10:35 đến 10:45</time><div>Nghi thức khai bút</div></li>
-          <li><time>10:45 đến 10:55</time><div>Phát biểu nhà tài trợ (nếu có)<small>Đại diện thương hiệu</small></div></li>
-          <li><time>10:55 đến 11:00</time><div>Chụp ảnh lưu niệm, kết thúc phần lễ</div></li>
-          <li><time>13:30 đến 17:00</time><div>Pen Clinic, pha trộn mực, bút custom, trải nghiệm thương hiệu, các phiên thực hành, International Pen Talk</div></li>
-          <li><time>Từ 17:00</time><div>GẶP GỠ CỘNG ĐỒNG BÚT<small>Các nhà sưu tầm, thương hiệu, nghệ nhân và cộng đồng gặp gỡ</small></div></li>
-        </ol>
+        <div class="day">
+          <h3>CHỦ NHẬT 06.12, NGÀY CỦA CHỮ VIẾT VÀ VĂN HÓA</h3>
+          <p class="q">“Bút dùng để làm gì?”</p>
+          <ol class="rows">
+            <li><time>08:30 đến 09:00</time><div>Đón tiếp đại biểu, khách mời</div></li>
+            <li><time>09:00 đến 09:10</time><div>Biểu diễn nghệ thuật chèo<small>Đoàn chèo Hà Nội</small></div></li>
+            <li><time>09:10 đến 09:17</time><div>Tuyên bố lý do, giới thiệu đại biểu</div></li>
+            <li><time>09:17 đến 09:25</time><div>Khai mạc<small>TS. Lê Xuân Kiêu</small></div></li>
+            <li><time>09:30 đến 09:35</time><div>Nhận xét chuyên môn<small>Đại diện Ban giám khảo</small></div></li>
+            <li><time>09:35 đến 09:40</time><div>Vinh danh tác giả triển lãm</div></li>
+            <li><time>10:15 đến 10:25</time><div>Biểu diễn Hand Drum</div></li>
+            <li><time>10:25 đến 10:35</time><div>Phát biểu đại diện Vietnam Pen Show</div></li>
+            <li><time>10:35 đến 10:45</time><div>Nghi thức khai bút</div></li>
+            <li><time>10:45 đến 10:55</time><div>Phát biểu nhà tài trợ (nếu có)<small>Đại diện thương hiệu</small></div></li>
+            <li><time>10:55 đến 11:00</time><div>Chụp ảnh lưu niệm, kết thúc phần lễ</div></li>
+            <li><time>13:30 đến 17:00</time><div>Pen Clinic, pha trộn mực, bút custom, trải nghiệm thương hiệu, các phiên thực hành, International Pen Talk</div></li>
+            <li><time>Từ 17:00</time><div>GẶP GỠ CỘNG ĐỒNG BÚT<small>Các nhà sưu tầm, thương hiệu, nghệ nhân và cộng đồng gặp gỡ</small></div></li>
+          </ol>
+        </div>
       </div>
 
       <p class="sub" style="text-align: center; font-size: 24px">Sự hiện diện của Quý vị là niềm vinh hạnh của chúng tôi.</p>

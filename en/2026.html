@@ -218,6 +218,14 @@ footer a { color: var(--muted); }
 .rows time { flex: 0 0 160px; font-weight: 700; font-variant-numeric: tabular-nums; }
 .rows div { flex: 1 1 320px; min-width: 0; font-size: 17px; }
 .rows small { display: block; font-size: 15px; color: var(--muted); font-weight: 300; }
+/* Programme: the two days side by side on wide screens */
+.days { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 56px; align-items: start; }
+.days .day h3 { min-height: 2.8em; }
+.days .rows li { gap: 2px 18px; padding: 11px 0; }
+.days .rows time { flex: 0 0 136px; font-size: 15px; white-space: nowrap; }
+.days .rows div { flex: 1 1 180px; font-size: 16px; }
+.days .rows small { font-size: 14px; }
+@media (max-width: 900px) { .days { grid-template-columns: 1fr; gap: 48px; } .days .day h3 { min-height: 0; } }
 
 .red-band { background: var(--red); color: var(--on-ink); }
 
@@ -404,50 +412,52 @@ body { margin: 0; }
   </section>
 
   <section id="programme" class="band">
-    <div class="wrap narrow section stack" style="gap: 56px">
+    <div class="wrap section stack" style="gap: 48px">
       <p class="script" style="text-align: center">Programme</p>
 
-      <div class="day">
-        <h3>SATURDAY 5 DECEMBER, A DAY OF PENS AND COLLECTING</h3>
-        <p class="q">“What makes a pen interesting?”</p>
-        <ol class="rows">
-          <li><time>08:30 to 09:00</time><div>Welcome of guests</div></li>
-          <li><time>09:00 to 09:10</time><div>Chèo traditional opera performance<small>Hà Nội Chèo Theatre</small></div></li>
-          <li><time>09:10 to 09:17</time><div>Welcome address and introduction of guests</div></li>
-          <li><time>09:17 to 09:25</time><div>Opening speech<small>Dr. Lê Xuân Kiêu</small></div></li>
-          <li><time>09:25 to 09:30</time><div>Report on the “950 Nét chữ” contest</div></li>
-          <li><time>09:30 to 09:35</time><div>Remarks from the jury</div></li>
-          <li><time>09:35 to 09:40</time><div>Honouring the exhibited authors</div></li>
-          <li><time>09:40 to 10:00</time><div>Jury awards</div></li>
-          <li><time>10:00 to 10:15</time><div>Special and themed awards<small>Văn Miếu, Pilot and partners</small></div></li>
-          <li><time>10:15 to 10:25</time><div>Hand drum performance</div></li>
-          <li><time>10:25 to 10:35</time><div>Address from Vietnam Pen Show</div></li>
-          <li><time>10:35 to 10:45</time><div>First-stroke ceremony</div></li>
-          <li><time>10:45 to 10:55</time><div>Sponsor address (if any)<small>Brand representative</small></div></li>
-          <li><time>10:55 to 11:00</time><div>Group photo, end of the ceremony</div></li>
-          <li><time>13:30 to 17:00</time><div>Pen Clinic, ink mixing, custom pens, brand experiences, hands-on sessions, International Pen Talk</div></li>
-          <li><time>From 17:00</time><div>PEN COMMUNITY MEET<small>Collectors, brands, artisans and the community get together</small></div></li>
-        </ol>
-      </div>
+      <div class="days">
+        <div class="day">
+          <h3>SATURDAY 5 DECEMBER, A DAY OF PENS AND COLLECTING</h3>
+          <p class="q">“What makes a pen interesting?”</p>
+          <ol class="rows">
+            <li><time>08:30 to 09:00</time><div>Welcome of guests</div></li>
+            <li><time>09:00 to 09:10</time><div>Chèo traditional opera performance<small>Hà Nội Chèo Theatre</small></div></li>
+            <li><time>09:10 to 09:17</time><div>Welcome address and introduction of guests</div></li>
+            <li><time>09:17 to 09:25</time><div>Opening speech<small>Dr. Lê Xuân Kiêu</small></div></li>
+            <li><time>09:25 to 09:30</time><div>Report on the “950 Nét chữ” contest</div></li>
+            <li><time>09:30 to 09:35</time><div>Remarks from the jury</div></li>
+            <li><time>09:35 to 09:40</time><div>Honouring the exhibited authors</div></li>
+            <li><time>09:40 to 10:00</time><div>Jury awards</div></li>
+            <li><time>10:00 to 10:15</time><div>Special and themed awards<small>Văn Miếu, Pilot and partners</small></div></li>
+            <li><time>10:15 to 10:25</time><div>Hand drum performance</div></li>
+            <li><time>10:25 to 10:35</time><div>Address from Vietnam Pen Show</div></li>
+            <li><time>10:35 to 10:45</time><div>First-stroke ceremony</div></li>
+            <li><time>10:45 to 10:55</time><div>Sponsor address (if any)<small>Brand representative</small></div></li>
+            <li><time>10:55 to 11:00</time><div>Group photo, end of the ceremony</div></li>
+            <li><time>13:30 to 17:00</time><div>Pen Clinic, ink mixing, custom pens, brand experiences, hands-on sessions, International Pen Talk</div></li>
+            <li><time>From 17:00</time><div>PEN COMMUNITY MEET<small>Collectors, brands, artisans and the community get together</small></div></li>
+          </ol>
+        </div>
 
-      <div class="day">
-        <h3>SUNDAY 6 DECEMBER, A DAY OF WRITING AND CULTURE</h3>
-        <p class="q">“What are pens for?”</p>
-        <ol class="rows">
-          <li><time>08:30 to 09:00</time><div>Welcome of guests</div></li>
-          <li><time>09:00 to 09:10</time><div>Chèo traditional opera performance<small>Hà Nội Chèo Theatre</small></div></li>
-          <li><time>09:10 to 09:17</time><div>Welcome address and introduction of guests</div></li>
-          <li><time>09:17 to 09:25</time><div>Opening<small>Dr. Lê Xuân Kiêu</small></div></li>
-          <li><time>09:30 to 09:35</time><div>Remarks from the jury</div></li>
-          <li><time>09:35 to 09:40</time><div>Honouring the exhibited authors</div></li>
-          <li><time>10:15 to 10:25</time><div>Hand drum performance</div></li>
-          <li><time>10:25 to 10:35</time><div>Address from Vietnam Pen Show</div></li>
-          <li><time>10:35 to 10:45</time><div>First-stroke ceremony</div></li>
-          <li><time>10:45 to 10:55</time><div>Sponsor address (if any)<small>Brand representative</small></div></li>
-          <li><time>10:55 to 11:00</time><div>Group photo, end of the ceremony</div></li>
-          <li><time>13:30 to 17:00</time><div>Pen Clinic, ink mixing, custom pens, brand experiences, hands-on sessions, International Pen Talk</div></li>
-          <li><time>From 17:00</time><div>PEN COMMUNITY MEET<small>Collectors, brands, artisans and the community get together</small></div></li>
-        </ol>
+        <div class="day">
+          <h3>SUNDAY 6 DECEMBER, A DAY OF WRITING AND CULTURE</h3>
+          <p class="q">“What are pens for?”</p>
+          <ol class="rows">
+            <li><time>08:30 to 09:00</time><div>Welcome of guests</div></li>
+            <li><time>09:00 to 09:10</time><div>Chèo traditional opera performance<small>Hà Nội Chèo Theatre</small></div></li>
+            <li><time>09:10 to 09:17</time><div>Welcome address and introduction of guests</div></li>
+            <li><time>09:17 to 09:25</time><div>Opening<small>Dr. Lê Xuân Kiêu</small></div></li>
+            <li><time>09:30 to 09:35</time><div>Remarks from the jury</div></li>
+            <li><time>09:35 to 09:40</time><div>Honouring the exhibited authors</div></li>
+            <li><time>10:15 to 10:25</time><div>Hand drum performance</div></li>
+            <li><time>10:25 to 10:35</time><div>Address from Vietnam Pen Show</div></li>
+            <li><time>10:35 to 10:45</time><div>First-stroke ceremony</div></li>
+            <li><time>10:45 to 10:55</time><div>Sponsor address (if any)<small>Brand representative</small></div></li>
+            <li><time>10:55 to 11:00</time><div>Group photo, end of the ceremony</div></li>
+            <li><time>13:30 to 17:00</time><div>Pen Clinic, ink mixing, custom pens, brand experiences, hands-on sessions, International Pen Talk</div></li>
+            <li><time>From 17:00</time><div>PEN COMMUNITY MEET<small>Collectors, brands, artisans and the community get together</small></div></li>
+          </ol>
+        </div>
       </div>
 
       <p class="sub" style="text-align: center; font-size: 24px">Your presence would be our honour.</p>
