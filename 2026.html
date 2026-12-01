@@ -281,23 +281,50 @@ footer a { color: var(--muted); }
 .toggle-head button[aria-expanded="true"] .toggle-icon::after { transform: rotate(0deg); }
 @media (prefers-reduced-motion: reduce) { .toggle-icon::before, .toggle-icon::after { transition: none; } }
 
-/* 950 Nét chữ honour roll */
-.honour-nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 24px; font-size: 13px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; }
-.honour-nav a { text-decoration: none; padding-block: 10px; }
-.honour-group { width: 100%; display: flex; flex-direction: column; gap: 20px; text-align: left; scroll-margin-top: 110px; }
-.honour-group h3 { font-family: var(--f-display); font-weight: 400; font-size: clamp(26px, 3vw, 34px); border-bottom: 1px solid var(--ink); padding-bottom: 10px; display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
-.honour-group h3 span { font-family: var(--f-body); font-size: 14px; color: var(--muted); }
-.works { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 24px 20px; }
-.work { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
-.work .ph { aspect-ratio: 3 / 4; background: var(--tint); border: 1px solid var(--rule-soft); display: flex; align-items: center; justify-content: center; overflow: hidden; color: var(--muted); font-size: 12px; text-align: center; padding: 8px; }
-.work a.ph { padding: 0; background: var(--paper-2); }
-.work .ph img { display: block; width: 100%; height: 100%; object-fit: contain; }
-.work .t { font-family: var(--f-display); font-size: 18px; line-height: 1.3; overflow-wrap: anywhere; }
-.work .a { font-size: 14px; color: var(--muted); }
-.work .a i { font-style: italic; }
-.work:not(:has(.ph)) { border-top: 1px solid var(--rule-soft); padding-top: 12px; gap: 6px; }
-.work .c { font-size: 11px; font-weight: 600; letter-spacing: 0.1em; color: var(--muted); }
-@media (max-width: 520px) { .works { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 14px; } .work .t { font-size: 16px; } }
+/* honour-css:start */
+/* 950 Nét chữ honour gallery: each room is a gallery wall that drifts slowly; works hang in a white mat and thin frame with a museum label below */
+.expo { background: var(--paper-2); border-top: 1px solid var(--ink); border-bottom: 1px solid var(--ink); overflow: hidden; }
+.expo-head { padding-block: 96px 24px; }
+.expo-hint { font-size: 13px; color: var(--muted); letter-spacing: 0.04em; }
+.room { padding-block: 40px 8px; }
+.room + .room { border-top: 1px solid var(--rule-soft); }
+.room-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px 24px; flex-wrap: wrap; margin-bottom: 28px; }
+.room-head .no { font-family: var(--f-display); font-style: italic; color: var(--muted); font-size: 18px; margin-right: 14px; }
+.room-head h3 { font-family: var(--f-display); font-weight: 400; font-size: clamp(30px, 3.6vw, 42px); line-height: 1.1; }
+.room-head p { font-size: 15px; font-weight: 300; color: var(--muted); }
+.room-head .count { font-size: 13px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); white-space: nowrap; }
+.wall { position: relative; overflow-x: auto; overflow-y: hidden; scrollbar-width: none; padding: 6px 0 34px; cursor: grab; touch-action: pan-x pan-y; }
+.wall::-webkit-scrollbar { display: none; }
+.wall.dragging { cursor: grabbing; }
+.wall.dragging .piece { pointer-events: none; }
+.wall-track { display: flex; align-items: flex-end; gap: 44px; width: max-content; padding-inline: var(--gutter-l) var(--gutter-r); }
+.piece { flex: none; display: flex; flex-direction: column; align-items: center; gap: 16px; font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: zoom-in; text-align: center; }
+.piece .frame { background: #fff; padding: 12px; border: 1px solid var(--ink); box-shadow: 0 1px 0 var(--rule-soft), 0 14px 26px -16px rgba(35, 24, 21, 0.45); transition: transform .35s ease, box-shadow .35s ease; }
+.piece img { display: block; height: var(--h, 300px); width: auto; max-width: none; background: var(--tint); user-select: none; -webkit-user-drag: none; }
+.piece:hover .frame, .piece:focus-visible .frame { transform: translateY(-6px); box-shadow: 0 1px 0 var(--rule-soft), 0 22px 30px -16px rgba(35, 24, 21, 0.5); }
+.piece:focus-visible { outline: none; }
+.piece:focus-visible .frame { outline: 2px solid var(--red); outline-offset: 4px; }
+.label { max-width: 260px; display: flex; flex-direction: column; gap: 3px; }
+.label .t { font-family: var(--f-display); font-style: italic; font-size: 17px; line-height: 1.3; overflow-wrap: anywhere; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.label .a { font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+.label .a i { font-weight: 400; text-transform: none; letter-spacing: 0; }
+.wall.small { --h: 230px; }
+@media (max-width: 640px) { .wall { --h: 220px; } .wall.small { --h: 180px; } .wall-track { gap: 28px; } .piece .frame { padding: 8px; } }
+@media (prefers-reduced-motion: reduce) { .piece .frame { transition: none; } }
+
+.lightbox { position: fixed; inset: 0; z-index: 100; background: rgba(24, 17, 15, 0.94); color: var(--on-ink); display: grid; grid-template-rows: 1fr auto; padding: 56px 16px 20px; }
+.lightbox[hidden] { display: none; }
+.lightbox figure { margin: 0; min-height: 0; display: flex; align-items: center; justify-content: center; }
+.lightbox img { max-width: min(100%, 1400px); max-height: 100%; object-fit: contain; background: #fff; padding: 10px; }
+.lightbox .cap { text-align: center; padding-top: 16px; display: flex; flex-direction: column; gap: 4px; }
+.lightbox .cap .t { font-family: var(--f-display); font-style: italic; font-size: clamp(20px, 2.4vw, 26px); }
+.lightbox .cap .a { font-size: 13px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--on-ink-muted); }
+.lightbox button { position: absolute; background: none; border: 0; color: var(--on-ink); font: inherit; cursor: pointer; min-width: 48px; min-height: 48px; font-size: 28px; line-height: 1; }
+.lightbox button:hover { color: var(--on-ink-muted); }
+.lightbox .x { top: 8px; right: 12px; }
+.lightbox .pv { left: 8px; top: 50%; transform: translateY(-50%); }
+.lightbox .nx { right: 8px; top: 50%; transform: translateY(-50%); }
+/* honour-css:end */
 
 :root { padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px); }
 body { margin: 0; }
@@ -435,120 +462,214 @@ body { margin: 0; }
     </div>
   </section>
 
-  <section id="vinh-danh" class="wrap section stack center" style="gap: 40px">  <!-- honour:start -->
-    <p class="script">Vinh danh</p>
-    <p class="body-lg" style="margin-top: -16px">95 tác phẩm tiêu biểu của cuộc thi “950 Nét chữ”, được Ban giám khảo lựa chọn để vinh danh và trưng bày tại Vietnam Pen Show 2026.</p>
-    <nav class="honour-nav" aria-label="Vinh danh"><a href="#vd-calligraphy">Calligraphy</a><a href="#vd-thu-phap">Thư pháp</a><a href="#vd-chu-dep">Chữ đẹp</a></nav>
-    <div class="honour-group" id="vd-calligraphy">
-      <h3>Calligraphy<span>28 tác phẩm</span></h3>
-      <ol class="works">
-        <li class="work"><a class="ph" href="img/950/950-001-lg.webp" aria-label="Xem ảnh lớn: Viết về cô giáo tôi"><img src="img/950/950-001.webp" alt="Viết về cô giáo tôi, Nguyễn Duy Hùng" loading="lazy"></a><span class="c">950-001</span><span class="t">Viết về cô giáo tôi</span><span class="a">Nguyễn Duy Hùng</span></li>
-        <li class="work"><a class="ph" href="img/950/950-002-lg.webp" aria-label="Xem ảnh lớn: Vịnh Văn Miếu Thành Thăng Long"><img src="img/950/950-002.webp" alt="Vịnh Văn Miếu Thành Thăng Long, Phan Thị Huế" loading="lazy"></a><span class="c">950-002</span><span class="t">Vịnh Văn Miếu Thành Thăng Long</span><span class="a">Phan Thị Huế</span></li>
-        <li class="work"><a class="ph" href="img/950/950-003-lg.webp" aria-label="Xem ảnh lớn: Thăng Long Quốc Học Khai Nguyên"><img src="img/950/950-003.webp" alt="Thăng Long Quốc Học Khai Nguyên, Lê Thị Thanh Huệ" loading="lazy"></a><span class="c">950-003</span><span class="t">Thăng Long Quốc Học Khai Nguyên</span><span class="a">Lê Thị Thanh Huệ</span></li>
-        <li class="work"><a class="ph" href="img/950/950-004-lg.webp" aria-label="Xem ảnh lớn: Bình Ngô Đại Cáo"><img src="img/950/950-004.webp" alt="Bình Ngô Đại Cáo, Lương Thu Trang" loading="lazy"></a><span class="c">950-004</span><span class="t">Bình Ngô Đại Cáo</span><span class="a">Lương Thu Trang</span></li>
-        <li class="work"><a class="ph" href="img/950/950-005-lg.webp" aria-label="Xem ảnh lớn: Đạo học"><img src="img/950/950-005.webp" alt="Đạo học, Lê Thụy Hồng Khả" loading="lazy"></a><span class="c">950-005</span><span class="t">Đạo học</span><span class="a">Lê Thụy Hồng Khả</span></li>
-        <li class="work"><a class="ph" href="img/950/950-006-lg.webp" aria-label="Xem ảnh lớn: Năm điều Bác Hồ dạy"><img src="img/950/950-006.webp" alt="Năm điều Bác Hồ dạy, Dương Tuấn Minh" loading="lazy"></a><span class="c">950-006</span><span class="t">Năm điều Bác Hồ dạy</span><span class="a">Dương Tuấn Minh</span></li>
-        <li class="work"><a class="ph" href="img/950/950-007-lg.webp" aria-label="Xem ảnh lớn: Tự miễn (Tự khuyên mình)"><img src="img/950/950-007.webp" alt="Tự miễn (Tự khuyên mình), Dương Tuấn Minh" loading="lazy"></a><span class="c">950-007</span><span class="t">Tự miễn (Tự khuyên mình)</span><span class="a">Dương Tuấn Minh</span></li>
-        <li class="work"><a class="ph" href="img/950/950-009-lg.webp" aria-label="Xem ảnh lớn: Thứ vận tặng Thuỷ Vân đạo nhân"><img src="img/950/950-009.webp" alt="Thứ vận tặng Thuỷ Vân đạo nhân, Nguyễn Thị Hồng Hạnh" loading="lazy"></a><span class="c">950-009</span><span class="t">Thứ vận tặng Thuỷ Vân đạo nhân</span><span class="a">Nguyễn Thị Hồng Hạnh</span></li>
-        <li class="work"><a class="ph" href="img/950/950-011-lg.webp" aria-label="Xem ảnh lớn: Đường Học"><img src="img/950/950-011.webp" alt="Đường Học, Nguyễn Thiện Hân" loading="lazy"></a><span class="c">950-011</span><span class="t">Đường Học</span><span class="a">Nguyễn Thiện Hân</span></li>
-        <li class="work"><a class="ph" href="img/950/950-012-lg.webp" aria-label="Xem ảnh lớn: Nguyên Khí Flow"><img src="img/950/950-012.webp" alt="Nguyên Khí Flow, Trần Thị Tố Uyên" loading="lazy"></a><span class="c">950-012</span><span class="t">Nguyên Khí Flow</span><span class="a">Trần Thị Tố Uyên</span></li>
-        <li class="work"><a class="ph" href="img/950/950-013-lg.webp" aria-label="Xem ảnh lớn: Tiếng Việt"><img src="img/950/950-013.webp" alt="Tiếng Việt, Lâm Ngọc Hân" loading="lazy"></a><span class="c">950-013</span><span class="t">Tiếng Việt</span><span class="a">Lâm Ngọc Hân</span></li>
-        <li class="work"><a class="ph" href="img/950/950-014-lg.webp" aria-label="Xem ảnh lớn: Rùa thiêng gánh chở hồn dân tộc"><img src="img/950/950-014.webp" alt="Rùa thiêng gánh chở hồn dân tộc, Nguyễn Thị Hồng Nhung" loading="lazy"></a><span class="c">950-014</span><span class="t">Rùa thiêng gánh chở hồn dân tộc</span><span class="a">Nguyễn Thị Hồng Nhung</span></li>
-        <li class="work"><a class="ph" href="img/950/950-015-lg.webp" aria-label="Xem ảnh lớn: Văn Miếu Quốc Tử Giám"><img src="img/950/950-015.webp" alt="Văn Miếu Quốc Tử Giám, Phạm Bảo Châu" loading="lazy"></a><span class="c">950-015</span><span class="t">Văn Miếu Quốc Tử Giám</span><span class="a">Phạm Bảo Châu</span></li>
-        <li class="work"><a class="ph" href="img/950/950-016-lg.webp" aria-label="Xem ảnh lớn: Tôn sư trọng đạo"><img src="img/950/950-016.webp" alt="Tôn sư trọng đạo, Nguyễn Quỳnh Trâm" loading="lazy"></a><span class="c">950-016</span><span class="t">Tôn sư trọng đạo</span><span class="a">Nguyễn Quỳnh Trâm</span></li>
-        <li class="work"><a class="ph" href="img/950/950-019-lg.webp" aria-label="Xem ảnh lớn: Văn dĩ tải đạo"><img src="img/950/950-019.webp" alt="Văn dĩ tải đạo, Phạm Thu Vân" loading="lazy"></a><span class="c">950-019</span><span class="t">Văn dĩ tải đạo</span><span class="a">Phạm Thu Vân</span></li>
-        <li class="work"><a class="ph" href="img/950/950-020-lg.webp" aria-label="Xem ảnh lớn: Văn Miếu - Dấu xưa Quốc học"><img src="img/950/950-020.webp" alt="Văn Miếu - Dấu xưa Quốc học, Phạm Thu Vân" loading="lazy"></a><span class="c">950-020</span><span class="t">Văn Miếu - Dấu xưa Quốc học</span><span class="a">Phạm Thu Vân</span></li>
-        <li class="work"><a class="ph" href="img/950/950-021-lg.webp" aria-label="Xem ảnh lớn: Nhất chi mai"><img src="img/950/950-021.webp" alt="Nhất chi mai, Phạm Thu Vân" loading="lazy"></a><span class="c">950-021</span><span class="t">Nhất chi mai</span><span class="a">Phạm Thu Vân</span></li>
-        <li class="work"><a class="ph" href="img/950/950-023-lg.webp" aria-label="Xem ảnh lớn: Tri Ân thầy cô"><img src="img/950/950-023.webp" alt="Tri Ân thầy cô, Nguyễn Thị Thanh" loading="lazy"></a><span class="c">950-023</span><span class="t">Tri Ân thầy cô</span><span class="a">Nguyễn Thị Thanh</span></li>
-        <li class="work"><a class="ph" href="img/950/950-024-lg.webp" aria-label="Xem ảnh lớn: Nghìn năm đạo học"><img src="img/950/950-024.webp" alt="Nghìn năm đạo học, Phạm Thị Bích Huyền" loading="lazy"></a><span class="c">950-024</span><span class="t">Nghìn năm đạo học</span><span class="a">Phạm Thị Bích Huyền</span></li>
-        <li class="work"><a class="ph" href="img/950/950-026-lg.webp" aria-label="Xem ảnh lớn: Nhân - Lễ - Nghĩa - Trí - Tín"><img src="img/950/950-026.webp" alt="Nhân - Lễ - Nghĩa - Trí - Tín, Phan Sỹ Cường" loading="lazy"></a><span class="c">950-026</span><span class="t">Nhân - Lễ - Nghĩa - Trí - Tín</span><span class="a">Phan Sỹ Cường</span></li>
-        <li class="work"><a class="ph" href="img/950/950-027-lg.webp" aria-label="Xem ảnh lớn: Dấu ấn Quốc Tử Giám - 950 năm đạo học"><img src="img/950/950-027.webp" alt="Dấu ấn Quốc Tử Giám - 950 năm đạo học, Phan Sỹ Cường" loading="lazy"></a><span class="c">950-027</span><span class="t">Dấu ấn Quốc Tử Giám - 950 năm đạo học</span><span class="a">Phan Sỹ Cường</span></li>
-        <li class="work"><a class="ph" href="img/950/950-028-lg.webp" aria-label="Xem ảnh lớn: Đò Chữ"><img src="img/950/950-028.webp" alt="Đò Chữ, Phạm Thị Như Ý" loading="lazy"></a><span class="c">950-028</span><span class="t">Đò Chữ</span><span class="a">Phạm Thị Như Ý</span></li>
-        <li class="work"><a class="ph" href="img/950/950-029-lg.webp" aria-label="Xem ảnh lớn: Quê hương"><img src="img/950/950-029.webp" alt="Quê hương, " loading="lazy"></a><span class="c">950-029</span><span class="t">Quê hương</span><span class="a"><i>Tên tác giả đang cập nhật</i></span></li>
-        <li class="work"><a class="ph" href="img/950/950-031-lg.webp" aria-label="Xem ảnh lớn: Khúc hát ru những em bé lớn trên lưng mẹ"><img src="img/950/950-031.webp" alt="Khúc hát ru những em bé lớn trên lưng mẹ, Phạm Hoàng Yến" loading="lazy"></a><span class="c">950-031</span><span class="t">Khúc hát ru những em bé lớn trên lưng mẹ</span><span class="a">Phạm Hoàng Yến</span></li>
-        <li class="work"><a class="ph" href="img/950/950-032-lg.webp" aria-label="Xem ảnh lớn: Bài thơ “Nhớ Bắc”"><img src="img/950/950-032.webp" alt="Bài thơ “Nhớ Bắc”, Lâm Nguyễn Bảo Ngọc" loading="lazy"></a><span class="c">950-032</span><span class="t">Bài thơ “Nhớ Bắc”</span><span class="a">Lâm Nguyễn Bảo Ngọc</span></li>
-        <li class="work"><a class="ph" href="img/950/950-036-lg.webp" aria-label="Xem ảnh lớn: Đưa Con Thăm Văn Miếu"><img src="img/950/950-036.webp" alt="Đưa Con Thăm Văn Miếu, Phan Ngân Anh" loading="lazy"></a><span class="c">950-036</span><span class="t">Đưa Con Thăm Văn Miếu</span><span class="a">Phan Ngân Anh</span></li>
-        <li class="work"><a class="ph" href="img/950/950-048-lg.webp" aria-label="Xem ảnh lớn: Lời hẹn với Văn Miếu"><img src="img/950/950-048.webp" alt="Lời hẹn với Văn Miếu, Trần Thị Phương" loading="lazy"></a><span class="c">950-048</span><span class="t">Lời hẹn với Văn Miếu</span><span class="a">Trần Thị Phương</span></li>
-        <li class="work"><a class="ph" href="img/950/950-051-lg.webp" aria-label="Xem ảnh lớn: Cánh rừng"><img src="img/950/950-051.webp" alt="Cánh rừng, Vũ Phương Anh" loading="lazy"></a><span class="c">950-051</span><span class="t">Cánh rừng</span><span class="a">Vũ Phương Anh</span></li>
-      </ol>
+  <section id="vinh-danh" class="expo">  <!-- honour:start -->
+    <div class="wrap narrow stack center expo-head">
+      <p class="script">Vinh danh</p>
+      <p class="body-lg">95 tác phẩm tiêu biểu của cuộc thi “950 Nét chữ”, được Ban giám khảo chọn để vinh danh và trưng bày tại Vietnam Pen Show 2026.</p>
+      <p class="expo-hint">Kéo để xem, chạm vào một tác phẩm để phóng to.</p>
     </div>
-    <div class="honour-group" id="vd-thu-phap">
-      <h3>Thư pháp<span>56 tác phẩm</span></h3>
-      <ol class="works">
-        <li class="work"><a class="ph" href="img/950/950-054-lg.webp" aria-label="Xem ảnh lớn: Đạo Học Ngàn Năm"><img src="img/950/950-054.webp" alt="Đạo Học Ngàn Năm, Đoàn Thị Yến" loading="lazy"></a><span class="c">950-054</span><span class="t">Đạo Học Ngàn Năm</span><span class="a">Đoàn Thị Yến</span></li>
-        <li class="work"><a class="ph" href="img/950/950-055-lg.webp" aria-label="Xem ảnh lớn: Đức và Tài"><img src="img/950/950-055.webp" alt="Đức và Tài, Nguyễn Thị Quế" loading="lazy"></a><span class="c">950-055</span><span class="t">Đức và Tài</span><span class="a">Nguyễn Thị Quế</span></li>
-        <li class="work"><a class="ph" href="img/950/950-056-lg.webp" aria-label="Xem ảnh lớn: Lễ và Văn"><img src="img/950/950-056.webp" alt="Lễ và Văn, Nguyễn Thị Quế" loading="lazy"></a><span class="c">950-056</span><span class="t">Lễ và Văn</span><span class="a">Nguyễn Thị Quế</span></li>
-        <li class="work"><a class="ph" href="img/950/950-058-lg.webp" aria-label="Xem ảnh lớn: Hiền Tài"><img src="img/950/950-058.webp" alt="Hiền Tài, Nguyễn Văn Khuê" loading="lazy"></a><span class="c">950-058</span><span class="t">Hiền Tài</span><span class="a">Nguyễn Văn Khuê</span></li>
-        <li class="work"><a class="ph" href="img/950/950-059-lg.webp" aria-label="Xem ảnh lớn: Vượt vũ môn"><img src="img/950/950-059.webp" alt="Vượt vũ môn, Nguyễn Văn Khuê" loading="lazy"></a><span class="c">950-059</span><span class="t">Vượt vũ môn</span><span class="a">Nguyễn Văn Khuê</span></li>
-        <li class="work"><a class="ph" href="img/950/950-060-lg.webp" aria-label="Xem ảnh lớn: Ngàn Năm Văn Hiến"><img src="img/950/950-060.webp" alt="Ngàn Năm Văn Hiến, Nguyễn Văn Khuê" loading="lazy"></a><span class="c">950-060</span><span class="t">Ngàn Năm Văn Hiến</span><span class="a">Nguyễn Văn Khuê</span></li>
-        <li class="work"><a class="ph" href="img/950/950-061-lg.webp" aria-label="Xem ảnh lớn: Học không bao giờ cùng"><img src="img/950/950-061.webp" alt="Học không bao giờ cùng, Hoàng Thái Ngọc" loading="lazy"></a><span class="c">950-061</span><span class="t">Học không bao giờ cùng</span><span class="a">Hoàng Thái Ngọc</span></li>
-        <li class="work"><a class="ph" href="img/950/950-062-lg.webp" aria-label="Xem ảnh lớn: Học đi đôi với hành"><img src="img/950/950-062.webp" alt="Học đi đôi với hành, Hoàng Thái Ngọc" loading="lazy"></a><span class="c">950-062</span><span class="t">Học đi đôi với hành</span><span class="a">Hoàng Thái Ngọc</span></li>
-        <li class="work"><a class="ph" href="img/950/950-063-lg.webp" aria-label="Xem ảnh lớn: Hiền tài là nguyên khí của quốc gia"><img src="img/950/950-063.webp" alt="Hiền tài là nguyên khí của quốc gia, Hoàng Thái Ngọc" loading="lazy"></a><span class="c">950-063</span><span class="t">Hiền tài là nguyên khí của quốc gia</span><span class="a">Hoàng Thái Ngọc</span></li>
-        <li class="work"><a class="ph" href="img/950/950-065-lg.webp" aria-label="Xem ảnh lớn: Truyền – tâm truyền đạo sáng"><img src="img/950/950-065.webp" alt="Truyền – tâm truyền đạo sáng, Nguyễn Thị Minh Ly" loading="lazy"></a><span class="c">950-065</span><span class="t">Truyền – tâm truyền đạo sáng</span><span class="a">Nguyễn Thị Minh Ly</span></li>
-        <li class="work"><a class="ph" href="img/950/950-066-lg.webp" aria-label="Xem ảnh lớn: Mạch nguồn đạo học"><img src="img/950/950-066.webp" alt="Mạch nguồn đạo học, Nguyễn Thị Minh Ly" loading="lazy"></a><span class="c">950-066</span><span class="t">Mạch nguồn đạo học</span><span class="a">Nguyễn Thị Minh Ly</span></li>
-        <li class="work"><a class="ph" href="img/950/950-068-lg.webp" aria-label="Xem ảnh lớn: Nhàn"><img src="img/950/950-068.webp" alt="Nhàn, Lộc Thị Thơ" loading="lazy"></a><span class="c">950-068</span><span class="t">Nhàn</span><span class="a">Lộc Thị Thơ</span></li>
-        <li class="work"><a class="ph" href="img/950/950-069-lg.webp" aria-label="Xem ảnh lớn: Bình Ngô đại cáo"><img src="img/950/950-069.webp" alt="Bình Ngô đại cáo, Lộc Thị Thơ" loading="lazy"></a><span class="c">950-069</span><span class="t">Bình Ngô đại cáo</span><span class="a">Lộc Thị Thơ</span></li>
-        <li class="work"><a class="ph" href="img/950/950-070-lg.webp" aria-label="Xem ảnh lớn: Phụ nữ &amp; Sự Học"><img src="img/950/950-070.webp" alt="Phụ nữ &amp; Sự Học, Đỗ Phương Thảo" loading="lazy"></a><span class="c">950-070</span><span class="t">Phụ nữ &amp; Sự Học</span><span class="a">Đỗ Phương Thảo</span></li>
-        <li class="work"><a class="ph" href="img/950/950-071-lg.webp" aria-label="Xem ảnh lớn: Lê Triều Thánh Tông Thuần hoàng đế ngự chế khuyến học văn"><img src="img/950/950-071.webp" alt="Lê Triều Thánh Tông Thuần hoàng đế ngự chế khuyến học văn, Vũ Thị Nương" loading="lazy"></a><span class="c">950-071</span><span class="t">Lê Triều Thánh Tông Thuần hoàng đế ngự chế khuyến học văn</span><span class="a">Vũ Thị Nương</span></li>
-        <li class="work"><a class="ph" href="img/950/950-072-lg.webp" aria-label="Xem ảnh lớn: Du Vân - 遊雲"><img src="img/950/950-072.webp" alt="Du Vân - 遊雲, Phạm Phan Hiền" loading="lazy"></a><span class="c">950-072</span><span class="t">Du Vân - 遊雲</span><span class="a">Phạm Phan Hiền</span></li>
-        <li class="work"><a class="ph" href="img/950/950-073-lg.webp" aria-label="Xem ảnh lớn: Văn Hiến Khởi Sắc"><img src="img/950/950-073.webp" alt="Văn Hiến Khởi Sắc, Phạm Việt Đức" loading="lazy"></a><span class="c">950-073</span><span class="t">Văn Hiến Khởi Sắc</span><span class="a">Phạm Việt Đức</span></li>
-        <li class="work"><a class="ph" href="img/950/950-074-lg.webp" aria-label="Xem ảnh lớn: Nhân tài quốc gia chi nguyên khí, nguyên khí cố tắc quốc thế cường. Khoa mục sĩ tử chi chính lộ, chính lộ khai tắc thế đạo thái"><img src="img/950/950-074.webp" alt="Nhân tài quốc gia chi nguyên khí, nguyên khí cố tắc quốc thế cường. Khoa mục sĩ tử chi chính lộ, chính lộ khai tắc thế đạo thái, Trần Thị Loan Phượng" loading="lazy"></a><span class="c">950-074</span><span class="t">Nhân tài quốc gia chi nguyên khí, nguyên khí cố tắc quốc thế cường. Khoa mục sĩ tử chi chính lộ, chính lộ khai tắc thế đạo thái</span><span class="a">Trần Thị Loan Phượng</span></li>
-        <li class="work"><a class="ph" href="img/950/950-080-lg.webp" aria-label="Xem ảnh lớn: Quốc Học"><img src="img/950/950-080.webp" alt="Quốc Học, Trần Võ Hiệp" loading="lazy"></a><span class="c">950-080</span><span class="t">Quốc Học</span><span class="a">Trần Võ Hiệp</span></li>
-        <li class="work"><a class="ph" href="img/950/950-081-lg.webp" aria-label="Xem ảnh lớn: Khuyến Học"><img src="img/950/950-081.webp" alt="Khuyến Học, Trần Võ Hiệp" loading="lazy"></a><span class="c">950-081</span><span class="t">Khuyến Học</span><span class="a">Trần Võ Hiệp</span></li>
-        <li class="work"><a class="ph" href="img/950/950-082-lg.webp" aria-label="Xem ảnh lớn: Tiếng Mẹ Đẻ"><img src="img/950/950-082.webp" alt="Tiếng Mẹ Đẻ, Ngô Quang Huy" loading="lazy"></a><span class="c">950-082</span><span class="t">Tiếng Mẹ Đẻ</span><span class="a">Ngô Quang Huy</span></li>
-        <li class="work"><a class="ph" href="img/950/950-083-lg.webp" aria-label="Xem ảnh lớn: Khí Vận"><img src="img/950/950-083.webp" alt="Khí Vận, Nguyễn Xuân Bá" loading="lazy"></a><span class="c">950-083</span><span class="t">Khí Vận</span><span class="a">Nguyễn Xuân Bá</span></li>
-        <li class="work"><a class="ph" href="img/950/950-084-lg.webp" aria-label="Xem ảnh lớn: Nhân Tài"><img src="img/950/950-084.webp" alt="Nhân Tài, Nguyễn Xuân Bá" loading="lazy"></a><span class="c">950-084</span><span class="t">Nhân Tài</span><span class="a">Nguyễn Xuân Bá</span></li>
-        <li class="work"><a class="ph" href="img/950/950-086-lg.webp" aria-label="Xem ảnh lớn: Tri ân"><img src="img/950/950-086.webp" alt="Tri ân, Nguyễn Thị Thanh Nhàn" loading="lazy"></a><span class="c">950-086</span><span class="t">Tri ân</span><span class="a">Nguyễn Thị Thanh Nhàn</span></li>
-        <li class="work"><a class="ph" href="img/950/950-087-lg.webp" aria-label="Xem ảnh lớn: Sơn Hà"><img src="img/950/950-087.webp" alt="Sơn Hà, Lương Minh Đức" loading="lazy"></a><span class="c">950-087</span><span class="t">Sơn Hà</span><span class="a">Lương Minh Đức</span></li>
-        <li class="work"><a class="ph" href="img/950/950-089-lg.webp" aria-label="Xem ảnh lớn: Thương Ca Tiếng Việt"><img src="img/950/950-089.webp" alt="Thương Ca Tiếng Việt, Lê Thiên Long" loading="lazy"></a><span class="c">950-089</span><span class="t">Thương Ca Tiếng Việt</span><span class="a">Lê Thiên Long</span></li>
-        <li class="work"><a class="ph" href="img/950/950-090-lg.webp" aria-label="Xem ảnh lớn: Bình Ngô đại cáo"><img src="img/950/950-090.webp" alt="Bình Ngô đại cáo, Nguyễn Võ Thanh Hiệp" loading="lazy"></a><span class="c">950-090</span><span class="t">Bình Ngô đại cáo</span><span class="a">Nguyễn Võ Thanh Hiệp</span></li>
-        <li class="work"><a class="ph" href="img/950/950-095-lg.webp" aria-label="Xem ảnh lớn: Chữ Học (學)"><img src="img/950/950-095.webp" alt="Chữ Học (學), Nguyễn Thuý Linh" loading="lazy"></a><span class="c">950-095</span><span class="t">Chữ Học (學)</span><span class="a">Nguyễn Thuý Linh</span></li>
-        <li class="work"><a class="ph" href="img/950/950-096-lg.webp" aria-label="Xem ảnh lớn: Vạn Thế Sư Biểu (萬世師表)"><img src="img/950/950-096.webp" alt="Vạn Thế Sư Biểu (萬世師表), Nguyễn Thuý Linh" loading="lazy"></a><span class="c">950-096</span><span class="t">Vạn Thế Sư Biểu (萬世師表)</span><span class="a">Nguyễn Thuý Linh</span></li>
-        <li class="work"><a class="ph" href="img/950/950-099-lg.webp" aria-label="Xem ảnh lớn: Quốc sách"><img src="img/950/950-099.webp" alt="Quốc sách, Bùi Chính Hưng" loading="lazy"></a><span class="c">950-099</span><span class="t">Quốc sách</span><span class="a">Bùi Chính Hưng</span></li>
-        <li class="work"><a class="ph" href="img/950/950-100-lg.webp" aria-label="Xem ảnh lớn: Chu Văn An"><img src="img/950/950-100.webp" alt="Chu Văn An, Bùi Chính Hưng" loading="lazy"></a><span class="c">950-100</span><span class="t">Chu Văn An</span><span class="a">Bùi Chính Hưng</span></li>
-        <li class="work"><a class="ph" href="img/950/950-101-lg.webp" aria-label="Xem ảnh lớn: Đất Nước Mình"><img src="img/950/950-101.webp" alt="Đất Nước Mình, Nguyễn Thị Hà My" loading="lazy"></a><span class="c">950-101</span><span class="t">Đất Nước Mình</span><span class="a">Nguyễn Thị Hà My</span></li>
-        <li class="work"><a class="ph" href="img/950/950-102-lg.webp" aria-label="Xem ảnh lớn: Đất nước"><img src="img/950/950-102.webp" alt="Đất nước, Nguyễn Thị Hà My" loading="lazy"></a><span class="c">950-102</span><span class="t">Đất nước</span><span class="a">Nguyễn Thị Hà My</span></li>
-        <li class="work"><a class="ph" href="img/950/950-105-lg.webp" aria-label="Xem ảnh lớn: Tác phẩm chủ đề “Đạo”"><img src="img/950/950-105.webp" alt="Tác phẩm chủ đề “Đạo”, Phạm Văn Chiến" loading="lazy"></a><span class="c">950-105</span><span class="t">Tác phẩm chủ đề “Đạo”</span><span class="a">Phạm Văn Chiến</span></li>
-        <li class="work"><a class="ph" href="img/950/950-109-lg.webp" aria-label="Xem ảnh lớn: Vi Sư"><img src="img/950/950-109.webp" alt="Vi Sư, Vũ Việt Anh" loading="lazy"></a><span class="c">950-109</span><span class="t">Vi Sư</span><span class="a">Vũ Việt Anh</span></li>
-        <li class="work"><a class="ph" href="img/950/950-110-lg.webp" aria-label="Xem ảnh lớn: Thiện Tuệ"><img src="img/950/950-110.webp" alt="Thiện Tuệ, Vũ Việt Anh" loading="lazy"></a><span class="c">950-110</span><span class="t">Thiện Tuệ</span><span class="a">Vũ Việt Anh</span></li>
-        <li class="work"><a class="ph" href="img/950/950-111-lg.webp" aria-label="Xem ảnh lớn: Bình Ngô Đại cáo"><img src="img/950/950-111.webp" alt="Bình Ngô Đại cáo, Phan Thị Huế" loading="lazy"></a><span class="c">950-111</span><span class="t">Bình Ngô Đại cáo</span><span class="a">Phan Thị Huế</span></li>
-        <li class="work"><a class="ph" href="img/950/950-114-lg.webp" aria-label="Xem ảnh lớn: Vịnh Chu Văn An"><img src="img/950/950-114.webp" alt="Vịnh Chu Văn An, Nguyễn Thuý Linh" loading="lazy"></a><span class="c">950-114</span><span class="t">Vịnh Chu Văn An</span><span class="a">Nguyễn Thuý Linh</span></li>
-        <li class="work"><a class="ph" href="img/950/950-115-lg.webp" aria-label="Xem ảnh lớn: Tinh thần hiếu học"><img src="img/950/950-115.webp" alt="Tinh thần hiếu học, Nguyễn Thị Linh" loading="lazy"></a><span class="c">950-115</span><span class="t">Tinh thần hiếu học</span><span class="a">Nguyễn Thị Linh</span></li>
-        <li class="work"><a class="ph" href="img/950/950-116-lg.webp" aria-label="Xem ảnh lớn: Thanh Liên Hiền Tài"><img src="img/950/950-116.webp" alt="Thanh Liên Hiền Tài, Nguyễn Thị Thục Linh" loading="lazy"></a><span class="c">950-116</span><span class="t">Thanh Liên Hiền Tài</span><span class="a">Nguyễn Thị Thục Linh</span></li>
-        <li class="work"><a class="ph" href="img/950/950-117-lg.webp" aria-label="Xem ảnh lớn: Hiền Tài Quốc Gia Chi Nguyên Khí – Hiền Tài là Nguyên Khí của Quốc Gia"><img src="img/950/950-117.webp" alt="Hiền Tài Quốc Gia Chi Nguyên Khí – Hiền Tài là Nguyên Khí của Quốc Gia, Xuân Phong - Nguyễn Huy Nguyên" loading="lazy"></a><span class="c">950-117</span><span class="t">Hiền Tài Quốc Gia Chi Nguyên Khí – Hiền Tài là Nguyên Khí của Quốc Gia</span><span class="a">Xuân Phong - Nguyễn Huy Nguyên</span></li>
-        <li class="work"><a class="ph" href="img/950/950-118-lg.webp" aria-label="Xem ảnh lớn: Hồn Thiêng Sông Núi - Cầu Hiền Chiếu"><img src="img/950/950-118.webp" alt="Hồn Thiêng Sông Núi - Cầu Hiền Chiếu, Xuân Phong - Nguyễn Huy Nguyên" loading="lazy"></a><span class="c">950-118</span><span class="t">Hồn Thiêng Sông Núi - Cầu Hiền Chiếu</span><span class="a">Xuân Phong - Nguyễn Huy Nguyên</span></li>
-        <li class="work"><a class="ph" href="img/950/950-119-lg.webp" aria-label="Xem ảnh lớn: Học Vấn"><img src="img/950/950-119.webp" alt="Học Vấn, Ngô Vi Thành" loading="lazy"></a><span class="c">950-119</span><span class="t">Học Vấn</span><span class="a">Ngô Vi Thành</span></li>
-        <li class="work"><a class="ph" href="img/950/950-120-lg.webp" aria-label="Xem ảnh lớn: Nhân Tài"><img src="img/950/950-120.webp" alt="Nhân Tài, Dương Minh Châu" loading="lazy"></a><span class="c">950-120</span><span class="t">Nhân Tài</span><span class="a">Dương Minh Châu</span></li>
-        <li class="work"><a class="ph" href="img/950/950-121-lg.webp" aria-label="Xem ảnh lớn: Trí"><img src="img/950/950-121.webp" alt="Trí, Phạm Thị Bích Huyền" loading="lazy"></a><span class="c">950-121</span><span class="t">Trí</span><span class="a">Phạm Thị Bích Huyền</span></li>
-        <li class="work"><a class="ph" href="img/950/950-123-lg.webp" aria-label="Xem ảnh lớn: Lời Bác dạy"><img src="img/950/950-123.webp" alt="Lời Bác dạy, Nguyễn Anh Ngọc" loading="lazy"></a><span class="c">950-123</span><span class="t">Lời Bác dạy</span><span class="a">Nguyễn Anh Ngọc</span></li>
-        <li class="work"><a class="ph" href="img/950/950-124-lg.webp" aria-label="Xem ảnh lớn: Đạo học"><img src="img/950/950-124.webp" alt="Đạo học, Nguyễn Anh Ngọc" loading="lazy"></a><span class="c">950-124</span><span class="t">Đạo học</span><span class="a">Nguyễn Anh Ngọc</span></li>
-        <li class="work"><a class="ph" href="img/950/950-127-lg.webp" aria-label="Xem ảnh lớn: Học tập theo Bác Hồ kính yêu"><img src="img/950/950-127.webp" alt="Học tập theo Bác Hồ kính yêu, Nguyễn Anh Thập" loading="lazy"></a><span class="c">950-127</span><span class="t">Học tập theo Bác Hồ kính yêu</span><span class="a">Nguyễn Anh Thập</span></li>
-        <li class="work"><a class="ph" href="img/950/950-128-lg.webp" aria-label="Xem ảnh lớn: Đức"><img src="img/950/950-128.webp" alt="Đức, Nguyễn Anh Minh" loading="lazy"></a><span class="c">950-128</span><span class="t">Đức</span><span class="a">Nguyễn Anh Minh</span></li>
-        <li class="work"><a class="ph" href="img/950/950-129-lg.webp" aria-label="Xem ảnh lớn: Hiền tài nguyên khí Quốc gia"><img src="img/950/950-129.webp" alt="Hiền tài nguyên khí Quốc gia, Nguyễn Anh Minh" loading="lazy"></a><span class="c">950-129</span><span class="t">Hiền tài nguyên khí Quốc gia</span><span class="a">Nguyễn Anh Minh</span></li>
-        <li class="work"><a class="ph" href="img/950/950-131-lg.webp" aria-label="Xem ảnh lớn: QTG - Ngàn năm thắp lửa tri ân"><img src="img/950/950-131.webp" alt="QTG - Ngàn năm thắp lửa tri ân, Nguyễn Anh Minh" loading="lazy"></a><span class="c">950-131</span><span class="t">QTG - Ngàn năm thắp lửa tri ân</span><span class="a">Nguyễn Anh Minh</span></li>
-        <li class="work"><a class="ph" href="img/950/950-132-lg.webp" aria-label="Xem ảnh lớn: Triện thư"><img src="img/950/950-132.webp" alt="Triện thư, " loading="lazy"></a><span class="c">950-132</span><span class="t">Triện thư</span><span class="a"><i>Tên tác giả đang cập nhật</i></span></li>
-        <li class="work"><a class="ph" href="img/950/950-133-lg.webp" aria-label="Xem ảnh lớn: Thư pháp chữ Hán"><img src="img/950/950-133.webp" alt="Thư pháp chữ Hán, Vũ Minh Hương" loading="lazy"></a><span class="c">950-133</span><span class="t">Thư pháp chữ Hán</span><span class="a">Vũ Minh Hương</span></li>
-        <li class="work"><a class="ph" href="img/950/950-134-lg.webp" aria-label="Xem ảnh lớn: Lan tỏa đạo học"><img src="img/950/950-134.webp" alt="Lan tỏa đạo học, Đặng Quang Dũng" loading="lazy"></a><span class="c">950-134</span><span class="t">Lan tỏa đạo học</span><span class="a">Đặng Quang Dũng</span></li>
-        <li class="work"><a class="ph" href="img/950/950-135-lg.webp" aria-label="Xem ảnh lớn: Khải thư"><img src="img/950/950-135.webp" alt="Khải thư, " loading="lazy"></a><span class="c">950-135</span><span class="t">Khải thư</span><span class="a"><i>Tên tác giả đang cập nhật</i></span></li>
-        <li class="work"><a class="ph" href="img/950/950-136-lg.webp" aria-label="Xem ảnh lớn: Việt Nam"><img src="img/950/950-136.webp" alt="Việt Nam, Vũ Minh Hương" loading="lazy"></a><span class="c">950-136</span><span class="t">Việt Nam</span><span class="a">Vũ Minh Hương</span></li>
-      </ol>
+    <div class="room" id="vd-calligraphy">
+      <div class="wrap room-head"><div><h3><span class="no">Phòng I</span>Calligraphy</h3><p>Nét bút kim và bút lá tre, chữ Latinh uốn lượn.</p></div><span class="count">28 tác phẩm</span></div>
+      <div class="wall" data-dir="left" role="region" aria-label="Calligraphy"><div class="wall-track">
+        <button type="button" class="piece" data-i="0" data-full="img/950/950-001-lg.webp" data-title="Viết về cô giáo tôi" data-author="Nguyễn Duy Hùng"><span class="frame"><img src="img/950/950-001.webp" alt="Viết về cô giáo tôi" width="450" height="600" loading="lazy" draggable="false"></span><span class="label"><span class="t">Viết về cô giáo tôi</span><span class="a">Nguyễn Duy Hùng</span></span></button>
+        <button type="button" class="piece" data-i="1" data-full="img/950/950-002-lg.webp" data-title="Vịnh Văn Miếu Thành Thăng Long" data-author="Phan Thị Huế"><span class="frame"><img src="img/950/950-002.webp" alt="Vịnh Văn Miếu Thành Thăng Long" width="450" height="600" loading="lazy" draggable="false"></span><span class="label"><span class="t">Vịnh Văn Miếu Thành Thăng Long</span><span class="a">Phan Thị Huế</span></span></button>
+        <button type="button" class="piece" data-i="2" data-full="img/950/950-003-lg.webp" data-title="Thăng Long Quốc Học Khai Nguyên" data-author="Lê Thị Thanh Huệ"><span class="frame"><img src="img/950/950-003.webp" alt="Thăng Long Quốc Học Khai Nguyên" width="590" height="393" loading="lazy" draggable="false"></span><span class="label"><span class="t">Thăng Long Quốc Học Khai Nguyên</span><span class="a">Lê Thị Thanh Huệ</span></span></button>
+        <button type="button" class="piece" data-i="3" data-full="img/950/950-004-lg.webp" data-title="Bình Ngô Đại Cáo" data-author="Lương Thu Trang"><span class="frame"><img src="img/950/950-004.webp" alt="Bình Ngô Đại Cáo" width="443" height="590" loading="lazy" draggable="false"></span><span class="label"><span class="t">Bình Ngô Đại Cáo</span><span class="a">Lương Thu Trang</span></span></button>
+        <button type="button" class="piece" data-i="4" data-full="img/950/950-005-lg.webp" data-title="Đạo học" data-author="Lê Thụy Hồng Khả"><span class="frame"><img src="img/950/950-005.webp" alt="Đạo học" width="600" height="286" loading="lazy" draggable="false"></span><span class="label"><span class="t">Đạo học</span><span class="a">Lê Thụy Hồng Khả</span></span></button>
+        <button type="button" class="piece" data-i="5" data-full="img/950/950-006-lg.webp" data-title="Năm điều Bác Hồ dạy" data-author="Dương Tuấn Minh"><span class="frame"><img src="img/950/950-006.webp" alt="Năm điều Bác Hồ dạy" width="429" height="600" loading="lazy" draggable="false"></span><span class="label"><span class="t">Năm điều Bác Hồ dạy</span><span class="a">Dương Tuấn Minh</span></span></button>
+        <button type="button" class="piece" data-i="6" data-full="img/950/950-007-lg.webp" data-title="Tự miễn (Tự khuyên mình)" data-author="Dương Tuấn Minh"><span class="frame"><img src="img/950/950-007.webp" alt="Tự miễn (Tự khuyên mình)" width="421" height="600" loading="lazy" draggable="false"></span><span class="label"><span class="t">Tự miễn (Tự khuyên mình)</span><span class="a">Dương Tuấn Minh</span></span></button>
+        <button type="button" class="piece" data-i="7" data-full="img/950/950-009-lg.webp" data-title="Thứ vận tặng Thuỷ Vân đạo nhân" data-author="Nguyễn Thị Hồng Hạnh"><span class="frame"><img src="img/950/950-009.webp" alt="Thứ vận tặng Thuỷ Vân đạo nhân" width="450" height="600" loading="lazy" draggable="false"></span><span class="label"><span class="t">Thứ vận tặng Thuỷ Vân đạo nhân</span><span class="a">Nguyễn Thị Hồng Hạnh</span></span></button>
+        <button type="button" class="piece" data-i="8" data-full="img/950/950-011-lg.webp" data-title="Đường Học" data-author="Nguyễn Thiện Hân"><span class="frame"><img src="img/950/950-011.webp" alt="Đường Học" width="600" height="338" loading="lazy" draggable="false"></span><span class="label"><span class="t">Đường Học</span><span class="a">Nguyễn Thiện Hân</span></span></button>
+        <button type="button" class="piece" data-i="9" data-full="img/950/950-012-lg.webp" data-title="Nguyên Khí Flow" data-author="Trần Thị Tố Uyên"><span class="frame"><img src="img/950/950-012.webp" alt="Nguyên Khí Flow" width="600" height="412" loading="lazy" draggable="false"></span><span class="label"><span class="t">Nguyên Khí Flow</span><span class="a">Trần Thị Tố Uyên</span></span></button>
+        <button type="button" class="piece" data-i="10" data-full="img/950/950-013-lg.webp" data-title="Tiếng Việt" data-author="Lâm Ngọc Hân"><span class="frame"><img src="img/950/950-013.webp" alt="Tiếng Việt" width="408" height="600" loading="lazy" draggable="false"></span><span class="label"><span class="t">Tiếng Việt</span><span class="a">Lâm Ngọc Hân</span></span></button>
+        <button type="button" class="piece" data-i="11" data-full="img/950/950-014-lg.webp" data-title="Rùa thiêng gánh chở hồn dân tộc" data-author="Nguyễn Thị Hồng Nhung"><span class="frame"><img src="img/950/950-014.webp" alt="Rùa thiêng gánh chở hồn dân tộc" width="466" height="600" loading="lazy" draggable="false"></span><span class="label"><span class="t">Rùa thiêng gánh chở hồn dân tộc</span><span class="a">Nguyễn Thị Hồng Nhung</span></span></button>
+        <button type="button" class="piece" data-i="12" data-full="img/950/950-015-lg.webp" data-title="Văn Miếu Quốc Tử Giám" data-author="Phạm Bảo Châu"><span class="frame"><img src="img/950/950-015.webp" alt="Văn Miếu Quốc Tử Giám" width="399" height="600" loading="lazy" draggable="false"></span><span class="label"><span class="t">Văn Miếu Quốc Tử Giám</span><span class="a">Phạm Bảo Châu</span></span></button>
+        <button type="button" class="piece" data-i="13" data-full="img/950/950-016-lg.webp" data-title="Tôn sư trọng đạo" data-author="Nguyễn Quỳnh Trâm"><span class="frame"><img src="img/950/950-016.webp" alt="Tôn sư trọng đạo" width="600" height="443" loading="lazy" draggable="false"></span><span class="label"><span class="t">Tôn sư trọng đạo</span><span class="a">Nguyễn Quỳnh Trâm</span></span></button>
+        <button type="button" class="piece" data-i="14" data-full="img/950/950-019-lg.webp" data-title="Văn dĩ tải đạo" data-author="Phạm Thu Vân"><span class="frame"><img src="img/950/950-019.webp" alt="Văn dĩ tải đạo" width="450" height="600" loading="lazy" draggable="false"></span><span class="label"><span class="t">Văn dĩ tải đạo</span><span class="a">Phạm Thu Vân</span></span></button>
+        <button type="button" class="piece" data-i="15" data-full="img/950/950-020-lg.webp" data-title="Văn Miếu - Dấu xưa Quốc học" data-author="Phạm Thu Vân"><span class="frame"><img src="img/950/950-020.webp" alt="Văn Miếu - Dấu xưa Quốc học" width="450" height="600" loading="lazy" draggable="false"></span><span class="label"><span class="t">Văn Miếu - Dấu xưa Quốc học</span><span class="a">Phạm Thu Vân</span></span></button>
+        <button type="button" class="piece" data-i="16" data-full="img/950/950-021-lg.webp" data-title="Nhất chi mai" data-author="Phạm Thu Vân"><span class="frame"><img src="img/950/950-021.webp" alt="Nhất chi mai" width="600" height="450" loading="lazy" draggable="false"></span><span class="label"><span class="t">Nhất chi mai</span><span class="a">Phạm Thu Vân</span></span></button>
+        <button type="button" class="piece" data-i="17" data-full="img/950/950-023-lg.webp" data-title="Tri Ân thầy cô" data-author="Nguyễn Thị Thanh"><span class="frame"><img src="img/950/950-023.webp" alt="Tri Ân thầy cô" width="600" height="513" loading="lazy" draggable="false"></span><span class="label"><span class="t">Tri Ân thầy cô</span><span class="a">Nguyễn Thị Thanh</span></span></button>
+        <button type="button" class="piece" data-i="18" data-full="img/950/950-024-lg.webp" data-title="Nghìn năm đạo học" data-author="Phạm Thị Bích Huyền"><span class="frame"><img src="img/950/950-024.webp" alt="Nghìn năm đạo học" width="600" height="378" loading="lazy" draggable="false"></span><span class="label"><span class="t">Nghìn năm đạo học</span><span class="a">Phạm Thị Bích Huyền</span></span></button>
+        <button type="button" class="piece" data-i="19" data-full="img/950/950-026-lg.webp" data-title="Nhân - Lễ - Nghĩa - Trí - Tín" data-author="Phan Sỹ Cường"><span class="frame"><img src="img/950/950-026.webp" alt="Nhân - Lễ - Nghĩa - Trí - Tín" width="450" height="600" loading="lazy" draggable="false"></span><span class="label"><span class="t">Nhân - Lễ - Nghĩa - Trí - Tín</span><span class="a">Phan Sỹ Cường</span></span></button>
+        <button type="button" class="piece" data-i="20" data-full="img/950/950-027-lg.webp" data-title="Dấu ấn Quốc Tử Giám - 950 năm đạo học" data-author="Phan Sỹ Cường"><span class="frame"><img src="img/950/950-027.webp" alt="Dấu ấn Quốc Tử Giám - 950 năm đạo học" width="600" height="450" loading="lazy" draggable="false"></span><span class="label"><span class="t">Dấu ấn Quốc Tử Giám - 950 năm đạo học</span><span class="a">Phan Sỹ Cường</span></span></button>
+        <button type="button" class="piece" data-i="21" data-full="img/950/950-028-lg.webp" data-title="Đò Chữ" data-author="Phạm Thị Như Ý"><span class="frame"><img src="img/950/950-028.webp" alt="Đò Chữ" width="600" height="425" loading="lazy" draggable="false"></span><span class="label"><span class="t">Đò Chữ</span><span class="a">Phạm Thị Như Ý</span></span></button>
+        <button type="button" class="piece" data-i="22" data-full="img/950/950-029-lg.webp" data-title="Quê hương" data-author="Tác giả đang cập nhật"><span class="frame"><img src="img/950/950-029.webp" alt="Quê hương" width="450" height="600" loading="lazy" draggable="false"></span><span class="label"><span class="t">Quê hương</span><span class="a"><i>Tác giả đang cập nhật</i></span></span></button>
+        <button type="button" class="piece" data-i="23" data-full="img/950/950-031-lg.webp" data-title="Khúc hát ru những em bé lớn trên lưng mẹ" data-author="Phạm Hoàng Yến"><span class="frame"><img src="img/950/950-031.webp" alt="Khúc hát ru những em bé lớn trên lưng mẹ" width="437" height="600" loading="lazy" draggable="false"></span><span class="label"><span class="t">Khúc hát ru những em bé lớn trên lưng mẹ</span><span class="a">Phạm Hoàng Yến</span></span></button>
+        <button type="button" class="piece" data-i="24" data-full="img/950/950-032-lg.webp" data-title="Bài thơ “Nhớ Bắc”" data-author="Lâm Nguyễn Bảo Ngọc"><span class="frame"><img src="img/950/950-032.webp" alt="Bài thơ “Nhớ Bắc”" width="424" height="600" loading="lazy" draggable="false"></span><span class="label"><span class="t">Bài thơ “Nhớ Bắc”</span><span class="a">Lâm Nguyễn Bảo Ngọc</span></span></button>
+        <button type="button" class="piece" data-i="25" data-full="img/950/950-036-lg.webp" data-title="Đưa Con Thăm Văn Miếu" data-author="Phan Ngân Anh"><span class="frame"><img src="img/950/950-036.webp" alt="Đưa Con Thăm Văn Miếu" width="600" height="450" loading="lazy" draggable="false"></span><span class="label"><span class="t">Đưa Con Thăm Văn Miếu</span><span class="a">Phan Ngân Anh</span></span></button>
+        <button type="button" class="piece" data-i="26" data-full="img/950/950-048-lg.webp" data-title="Lời hẹn với Văn Miếu" data-author="Trần Thị Phương"><span class="frame"><img src="img/950/950-048.webp" alt="Lời hẹn với Văn Miếu" width="450" height="600" loading="lazy" draggable="false"></span><span class="label"><span class="t">Lời hẹn với Văn Miếu</span><span class="a">Trần Thị Phương</span></span></button>
+        <button type="button" class="piece" data-i="27" data-full="img/950/950-051-lg.webp" data-title="Cánh rừng" data-author="Vũ Phương Anh"><span class="frame"><img src="img/950/950-051.webp" alt="Cánh rừng" width="450" height="600" loading="lazy" draggable="false"></span><span class="label"><span class="t">Cánh rừng</span><span class="a">Vũ Phương Anh</span></span></button>
+      </div></div>
     </div>
-    <div class="honour-group" id="vd-chu-dep">
-      <h3>Chữ đẹp<span>11 tác phẩm</span></h3>
-      <ol class="works">
-        <li class="work"><a class="ph" href="img/950/950-008-lg.webp" aria-label="Xem ảnh lớn: Khuê Văn Các"><img src="img/950/950-008.webp" alt="Khuê Văn Các, Vũ Thị Hà" loading="lazy"></a><span class="c">950-008</span><span class="t">Khuê Văn Các</span><span class="a">Vũ Thị Hà</span></li>
-        <li class="work"><a class="ph" href="img/950/950-022-lg.webp" aria-label="Xem ảnh lớn: Tri ân thầy cô"><img src="img/950/950-022.webp" alt="Tri ân thầy cô, Nguyễn Thị Thanh" loading="lazy"></a><span class="c">950-022</span><span class="t">Tri ân thầy cô</span><span class="a">Nguyễn Thị Thanh</span></li>
-        <li class="work"><a class="ph" href="img/950/950-034-lg.webp" aria-label="Xem ảnh lớn: Hiền tài là nguyên khí của quốc gia"><img src="img/950/950-034.webp" alt="Hiền tài là nguyên khí của quốc gia, Bùi Thị Mỹ Ngân" loading="lazy"></a><span class="c">950-034</span><span class="t">Hiền tài là nguyên khí của quốc gia</span><span class="a">Bùi Thị Mỹ Ngân</span></li>
-        <li class="work"><a class="ph" href="img/950/950-038-lg.webp" aria-label="Xem ảnh lớn: 950 năm Văn Miếu"><img src="img/950/950-038.webp" alt="950 năm Văn Miếu, Hà Tố Uyên" loading="lazy"></a><span class="c">950-038</span><span class="t">950 năm Văn Miếu</span><span class="a">Hà Tố Uyên</span></li>
-        <li class="work"><a class="ph" href="img/950/950-040-lg.webp" aria-label="Xem ảnh lớn: Truyền thống Hiếu học và Tôn sư trọng đạo"><img src="img/950/950-040.webp" alt="Truyền thống Hiếu học và Tôn sư trọng đạo, Nguyễn Phạm Bảo Linh" loading="lazy"></a><span class="c">950-040</span><span class="t">Truyền thống Hiếu học và Tôn sư trọng đạo</span><span class="a">Nguyễn Phạm Bảo Linh</span></li>
-        <li class="work"><a class="ph" href="img/950/950-041-lg.webp" aria-label="Xem ảnh lớn: Kỉ niệm 950 năm Văn Miếu"><img src="img/950/950-041.webp" alt="Kỉ niệm 950 năm Văn Miếu, Nguyễn Diệp Chi" loading="lazy"></a><span class="c">950-041</span><span class="t">Kỉ niệm 950 năm Văn Miếu</span><span class="a">Nguyễn Diệp Chi</span></li>
-        <li class="work"><a class="ph" href="img/950/950-043-lg.webp" aria-label="Xem ảnh lớn: Nước Đại Việt ta"><img src="img/950/950-043.webp" alt="Nước Đại Việt ta, Hà Tố Uyên" loading="lazy"></a><span class="c">950-043</span><span class="t">Nước Đại Việt ta</span><span class="a">Hà Tố Uyên</span></li>
-        <li class="work"><a class="ph" href="img/950/950-044-lg.webp" aria-label="Xem ảnh lớn: Nước Đại Việt ta"><img src="img/950/950-044.webp" alt="Nước Đại Việt ta, Vũ Bảo Lan" loading="lazy"></a><span class="c">950-044</span><span class="t">Nước Đại Việt ta</span><span class="a">Vũ Bảo Lan</span></li>
-        <li class="work"><a class="ph" href="img/950/950-045-lg.webp" aria-label="Xem ảnh lớn: Nước Đại Việt ta"><img src="img/950/950-045.webp" alt="Nước Đại Việt ta, Hà Tố Uyên" loading="lazy"></a><span class="c">950-045</span><span class="t">Nước Đại Việt ta</span><span class="a">Hà Tố Uyên</span></li>
-        <li class="work"><a class="ph" href="img/950/950-046-lg.webp" aria-label="Xem ảnh lớn: Đạo học ngàn năm"><img src="img/950/950-046.webp" alt="Đạo học ngàn năm, Nguyễn Diệp Chi" loading="lazy"></a><span class="c">950-046</span><span class="t">Đạo học ngàn năm</span><span class="a">Nguyễn Diệp Chi</span></li>
-        <li class="work"><a class="ph" href="img/950/950-047-lg.webp" aria-label="Xem ảnh lớn: Ảnh Bác"><img src="img/950/950-047.webp" alt="Ảnh Bác, Phạm Hoàng Yến" loading="lazy"></a><span class="c">950-047</span><span class="t">Ảnh Bác</span><span class="a">Phạm Hoàng Yến</span></li>
-      </ol>
+    <div class="room" id="vd-thu-phap">
+      <div class="wrap room-head"><div><h3><span class="no">Phòng II</span>Thư pháp</h3><p>Bút lông, mực tàu, chữ Việt và chữ Hán Nôm.</p></div><span class="count">56 tác phẩm</span></div>
+      <div class="wall small" data-dir="left" role="region" aria-label="Thư pháp 1"><div class="wall-track">
+        <button type="button" class="piece" data-i="28" data-full="img/950/950-054-lg.webp" data-title="Đạo Học Ngàn Năm" data-author="Đoàn Thị Yến"><span class="frame"><img src="img/950/950-054.webp" alt="Đạo Học Ngàn Năm" width="447" height="600" loading="lazy" draggable="false"></span><span class="label"><span class="t">Đạo Học Ngàn Năm</span><span class="a">Đoàn Thị Yến</span></span></button>
+        <button type="button" class="piece" data-i="29" data-full="img/950/950-056-lg.webp" data-title="Lễ và Văn" data-author="Nguyễn Thị Quế"><span class="frame"><img src="img/950/950-056.webp" alt="Lễ và Văn" width="600" height="424" loading="lazy" draggable="false"></span><span class="label"><span class="t">Lễ và Văn</span><span class="a">Nguyễn Thị Quế</span></span></button>
+        <button type="button" class="piece" data-i="30" data-full="img/950/950-059-lg.webp" data-title="Vượt vũ môn" data-author="Nguyễn Văn Khuê"><span class="frame"><img src="img/950/950-059.webp" alt="Vượt vũ môn" width="450" height="600" loading="lazy" draggable="false"></span><span class="label"><span class="t">Vượt vũ môn</span><span class="a">Nguyễn Văn Khuê</span></span></button>
+        <button type="button" class="piece" data-i="31" data-full="img/950/950-061-lg.webp" data-title="Học không bao giờ cùng" data-author="Hoàng Thái Ngọc"><span class="frame"><img src="img/950/950-061.webp" alt="Học không bao giờ cùng" width="600" height="416" loading="lazy" draggable="false"></span><span class="label"><span class="t">Học không bao giờ cùng</span><span class="a">Hoàng Thái Ngọc</span></span></button>
+        <button type="button" class="piece" data-i="32" data-full="img/950/950-063-lg.webp" data-title="Hiền tài là nguyên khí của quốc gia" data-author="Hoàng Thái Ngọc"><span class="frame"><img src="img/950/950-063.webp" alt="Hiền tài là nguyên khí của quốc gia" width="188" height="600" loading="lazy" draggable="false"></span><span class="label"><span class="t">Hiền tài là nguyên khí của quốc gia</span><span class="a">Hoàng Thái Ngọc</span></span></button>
+        <button type="button" class="piece" data-i="33" data-full="img/950/950-066-lg.webp" data-title="Mạch nguồn đạo học" data-author="Nguyễn Thị Minh Ly"><span class="frame"><img src="img/950/950-066.webp" alt="Mạch nguồn đạo học" width="400" height="600" loading="lazy" draggable="false"></span><span class="label"><span class="t">Mạch nguồn đạo học</span><span class="a">Nguyễn Thị Minh Ly</span></span></button>
+        <button type="button" class="piece" data-i="34" data-full="img/950/950-069-lg.webp" data-title="Bình Ngô đại cáo" data-author="Lộc Thị Thơ"><span class="frame"><img src="img/950/950-069.webp" alt="Bình Ngô đại cáo" width="600" height="430" loading="lazy" draggable="false"></span><span class="label"><span class="t">Bình Ngô đại cáo</span><span class="a">Lộc Thị Thơ</span></span></button>
+        <button type="button" class="piece" data-i="35" data-full="img/950/950-071-lg.webp" data-title="Lê Triều Thánh Tông Thuần hoàng đế ngự chế khuyến học văn" data-author="Vũ Thị Nương"><span class="frame"><img src="img/950/950-071.webp" alt="Lê Triều Thánh Tông Thuần hoàng đế ngự chế khuyến học văn" width="600" height="280" loading="lazy" draggable="false"></span><span class="label"><span class="t">Lê Triều Thánh Tông Thuần hoàng đế ngự chế khuyến học văn</span><span class="a">Vũ Thị Nương</span></span></button>
+        <button type="button" class="piece" data-i="36" data-full="img/950/950-073-lg.webp" data-title="Văn Hiến Khởi Sắc" data-author="Phạm Việt Đức"><span class="frame"><img src="img/950/950-073.webp" alt="Văn Hiến Khởi Sắc" width="600" height="458" loading="lazy" draggable="false"></span><span class="label"><span class="t">Văn Hiến Khởi Sắc</span><span class="a">Phạm Việt Đức</span></span></button>
+        <button type="button" class="piece" data-i="37" data-full="img/950/950-080-lg.webp" data-title="Quốc Học" data-author="Trần Võ Hiệp"><span class="frame"><img src="img/950/950-080.webp" alt="Quốc Học" width="450" height="600" loading="lazy" draggable="false"></span><span class="label"><span class="t">Quốc Học</span><span class="a">Trần Võ Hiệp</span></span></button>
+        <button type="button" class="piece" data-i="38" data-full="img/950/950-082-lg.webp" data-title="Tiếng Mẹ Đẻ" data-author="Ngô Quang Huy"><span class="frame"><img src="img/950/950-082.webp" alt="Tiếng Mẹ Đẻ" width="450" height="600" loading="lazy" draggable="false"></span><span class="label"><span class="t">Tiếng Mẹ Đẻ</span><span class="a">Ngô Quang Huy</span></span></button>
+        <button type="button" class="piece" data-i="39" data-full="img/950/950-084-lg.webp" data-title="Nhân Tài" data-author="Nguyễn Xuân Bá"><span class="frame"><img src="img/950/950-084.webp" alt="Nhân Tài" width="600" height="278" loading="lazy" draggable="false"></span><span class="label"><span class="t">Nhân Tài</span><span class="a">Nguyễn Xuân Bá</span></span></button>
+        <button type="button" class="piece" data-i="40" data-full="img/950/950-087-lg.webp" data-title="Sơn Hà" data-author="Lương Minh Đức"><span class="frame"><img src="img/950/950-087.webp" alt="Sơn Hà" width="450" height="600" loading="lazy" draggable="false"></span><span class="label"><span class="t">Sơn Hà</span><span class="a">Lương Minh Đức</span></span></button>
+        <button type="button" class="piece" data-i="41" data-full="img/950/950-090-lg.webp" data-title="Bình Ngô đại cáo" data-author="Nguyễn Võ Thanh Hiệp"><span class="frame"><img src="img/950/950-090.webp" alt="Bình Ngô đại cáo" width="600" height="443" loading="lazy" draggable="false"></span><span class="label"><span class="t">Bình Ngô đại cáo</span><span class="a">Nguyễn Võ Thanh Hiệp</span></span></button>
+        <button type="button" class="piece" data-i="42" data-full="img/950/950-096-lg.webp" data-title="Vạn Thế Sư Biểu (萬世師表)" data-author="Nguyễn Thuý Linh"><span class="frame"><img src="img/950/950-096.webp" alt="Vạn Thế Sư Biểu (萬世師表)" width="310" height="600" loading="lazy" draggable="false"></span><span class="label"><span class="t">Vạn Thế Sư Biểu (萬世師表)</span><span class="a">Nguyễn Thuý Linh</span></span></button>
+        <button type="button" class="piece" data-i="43" data-full="img/950/950-100-lg.webp" data-title="Chu Văn An" data-author="Bùi Chính Hưng"><span class="frame"><img src="img/950/950-100.webp" alt="Chu Văn An" width="326" height="600" loading="lazy" draggable="false"></span><span class="label"><span class="t">Chu Văn An</span><span class="a">Bùi Chính Hưng</span></span></button>
+        <button type="button" class="piece" data-i="44" data-full="img/950/950-102-lg.webp" data-title="Đất nước" data-author="Nguyễn Thị Hà My"><span class="frame"><img src="img/950/950-102.webp" alt="Đất nước" width="512" height="600" loading="lazy" draggable="false"></span><span class="label"><span class="t">Đất nước</span><span class="a">Nguyễn Thị Hà My</span></span></button>
+        <button type="button" class="piece" data-i="45" data-full="img/950/950-109-lg.webp" data-title="Vi Sư" data-author="Vũ Việt Anh"><span class="frame"><img src="img/950/950-109.webp" alt="Vi Sư" width="400" height="600" loading="lazy" draggable="false"></span><span class="label"><span class="t">Vi Sư</span><span class="a">Vũ Việt Anh</span></span></button>
+        <button type="button" class="piece" data-i="46" data-full="img/950/950-111-lg.webp" data-title="Bình Ngô Đại cáo" data-author="Phan Thị Huế"><span class="frame"><img src="img/950/950-111.webp" alt="Bình Ngô Đại cáo" width="450" height="600" loading="lazy" draggable="false"></span><span class="label"><span class="t">Bình Ngô Đại cáo</span><span class="a">Phan Thị Huế</span></span></button>
+        <button type="button" class="piece" data-i="47" data-full="img/950/950-115-lg.webp" data-title="Tinh thần hiếu học" data-author="Nguyễn Thị Linh"><span class="frame"><img src="img/950/950-115.webp" alt="Tinh thần hiếu học" width="403" height="600" loading="lazy" draggable="false"></span><span class="label"><span class="t">Tinh thần hiếu học</span><span class="a">Nguyễn Thị Linh</span></span></button>
+        <button type="button" class="piece" data-i="48" data-full="img/950/950-117-lg.webp" data-title="Hiền Tài Quốc Gia Chi Nguyên Khí – Hiền Tài là Nguyên Khí của Quốc Gia" data-author="Xuân Phong - Nguyễn Huy Nguyên"><span class="frame"><img src="img/950/950-117.webp" alt="Hiền Tài Quốc Gia Chi Nguyên Khí – Hiền Tài là Nguyên Khí của Quốc Gia" width="338" height="600" loading="lazy" draggable="false"></span><span class="label"><span class="t">Hiền Tài Quốc Gia Chi Nguyên Khí – Hiền Tài là Nguyên Khí của Quốc Gia</span><span class="a">Xuân Phong - Nguyễn Huy Nguyên</span></span></button>
+        <button type="button" class="piece" data-i="49" data-full="img/950/950-119-lg.webp" data-title="Học Vấn" data-author="Ngô Vi Thành"><span class="frame"><img src="img/950/950-119.webp" alt="Học Vấn" width="540" height="358" loading="lazy" draggable="false"></span><span class="label"><span class="t">Học Vấn</span><span class="a">Ngô Vi Thành</span></span></button>
+        <button type="button" class="piece" data-i="50" data-full="img/950/950-121-lg.webp" data-title="Trí" data-author="Phạm Thị Bích Huyền"><span class="frame"><img src="img/950/950-121.webp" alt="Trí" width="600" height="447" loading="lazy" draggable="false"></span><span class="label"><span class="t">Trí</span><span class="a">Phạm Thị Bích Huyền</span></span></button>
+        <button type="button" class="piece" data-i="51" data-full="img/950/950-124-lg.webp" data-title="Đạo học" data-author="Nguyễn Anh Ngọc"><span class="frame"><img src="img/950/950-124.webp" alt="Đạo học" width="600" height="450" loading="lazy" draggable="false"></span><span class="label"><span class="t">Đạo học</span><span class="a">Nguyễn Anh Ngọc</span></span></button>
+        <button type="button" class="piece" data-i="52" data-full="img/950/950-128-lg.webp" data-title="Đức" data-author="Nguyễn Anh Minh"><span class="frame"><img src="img/950/950-128.webp" alt="Đức" width="450" height="600" loading="lazy" draggable="false"></span><span class="label"><span class="t">Đức</span><span class="a">Nguyễn Anh Minh</span></span></button>
+        <button type="button" class="piece" data-i="53" data-full="img/950/950-131-lg.webp" data-title="QTG - Ngàn năm thắp lửa tri ân" data-author="Nguyễn Anh Minh"><span class="frame"><img src="img/950/950-131.webp" alt="QTG - Ngàn năm thắp lửa tri ân" width="450" height="600" loading="lazy" draggable="false"></span><span class="label"><span class="t">QTG - Ngàn năm thắp lửa tri ân</span><span class="a">Nguyễn Anh Minh</span></span></button>
+        <button type="button" class="piece" data-i="54" data-full="img/950/950-133-lg.webp" data-title="Thư pháp chữ Hán" data-author="Vũ Minh Hương"><span class="frame"><img src="img/950/950-133.webp" alt="Thư pháp chữ Hán" width="337" height="600" loading="lazy" draggable="false"></span><span class="label"><span class="t">Thư pháp chữ Hán</span><span class="a">Vũ Minh Hương</span></span></button>
+        <button type="button" class="piece" data-i="55" data-full="img/950/950-135-lg.webp" data-title="Khải thư" data-author="Tác giả đang cập nhật"><span class="frame"><img src="img/950/950-135.webp" alt="Khải thư" width="337" height="600" loading="lazy" draggable="false"></span><span class="label"><span class="t">Khải thư</span><span class="a"><i>Tác giả đang cập nhật</i></span></span></button>
+      </div></div>
+      <div class="wall small" data-dir="right" role="region" aria-label="Thư pháp 2"><div class="wall-track">
+        <button type="button" class="piece" data-i="56" data-full="img/950/950-055-lg.webp" data-title="Đức và Tài" data-author="Nguyễn Thị Quế"><span class="frame"><img src="img/950/950-055.webp" alt="Đức và Tài" width="424" height="600" loading="lazy" draggable="false"></span><span class="label"><span class="t">Đức và Tài</span><span class="a">Nguyễn Thị Quế</span></span></button>
+        <button type="button" class="piece" data-i="57" data-full="img/950/950-058-lg.webp" data-title="Hiền Tài" data-author="Nguyễn Văn Khuê"><span class="frame"><img src="img/950/950-058.webp" alt="Hiền Tài" width="450" height="600" loading="lazy" draggable="false"></span><span class="label"><span class="t">Hiền Tài</span><span class="a">Nguyễn Văn Khuê</span></span></button>
+        <button type="button" class="piece" data-i="58" data-full="img/950/950-060-lg.webp" data-title="Ngàn Năm Văn Hiến" data-author="Nguyễn Văn Khuê"><span class="frame"><img src="img/950/950-060.webp" alt="Ngàn Năm Văn Hiến" width="384" height="600" loading="lazy" draggable="false"></span><span class="label"><span class="t">Ngàn Năm Văn Hiến</span><span class="a">Nguyễn Văn Khuê</span></span></button>
+        <button type="button" class="piece" data-i="59" data-full="img/950/950-062-lg.webp" data-title="Học đi đôi với hành" data-author="Hoàng Thái Ngọc"><span class="frame"><img src="img/950/950-062.webp" alt="Học đi đôi với hành" width="600" height="421" loading="lazy" draggable="false"></span><span class="label"><span class="t">Học đi đôi với hành</span><span class="a">Hoàng Thái Ngọc</span></span></button>
+        <button type="button" class="piece" data-i="60" data-full="img/950/950-065-lg.webp" data-title="Truyền – tâm truyền đạo sáng" data-author="Nguyễn Thị Minh Ly"><span class="frame"><img src="img/950/950-065.webp" alt="Truyền – tâm truyền đạo sáng" width="450" height="600" loading="lazy" draggable="false"></span><span class="label"><span class="t">Truyền – tâm truyền đạo sáng</span><span class="a">Nguyễn Thị Minh Ly</span></span></button>
+        <button type="button" class="piece" data-i="61" data-full="img/950/950-068-lg.webp" data-title="Nhàn" data-author="Lộc Thị Thơ"><span class="frame"><img src="img/950/950-068.webp" alt="Nhàn" width="600" height="421" loading="lazy" draggable="false"></span><span class="label"><span class="t">Nhàn</span><span class="a">Lộc Thị Thơ</span></span></button>
+        <button type="button" class="piece" data-i="62" data-full="img/950/950-070-lg.webp" data-title="Phụ nữ &amp; Sự Học" data-author="Đỗ Phương Thảo"><span class="frame"><img src="img/950/950-070.webp" alt="Phụ nữ &amp; Sự Học" width="428" height="600" loading="lazy" draggable="false"></span><span class="label"><span class="t">Phụ nữ &amp; Sự Học</span><span class="a">Đỗ Phương Thảo</span></span></button>
+        <button type="button" class="piece" data-i="63" data-full="img/950/950-072-lg.webp" data-title="Du Vân - 遊雲" data-author="Phạm Phan Hiền"><span class="frame"><img src="img/950/950-072.webp" alt="Du Vân - 遊雲" width="450" height="600" loading="lazy" draggable="false"></span><span class="label"><span class="t">Du Vân - 遊雲</span><span class="a">Phạm Phan Hiền</span></span></button>
+        <button type="button" class="piece" data-i="64" data-full="img/950/950-074-lg.webp" data-title="Nhân tài quốc gia chi nguyên khí, nguyên khí cố tắc quốc thế cường. Khoa mục sĩ tử chi chính lộ, chính lộ khai tắc thế đạo thái" data-author="Trần Thị Loan Phượng"><span class="frame"><img src="img/950/950-074.webp" alt="Nhân tài quốc gia chi nguyên khí, nguyên khí cố tắc quốc thế cường. Khoa mục sĩ tử chi chính lộ, chính lộ khai tắc thế đạo thái" width="170" height="600" loading="lazy" draggable="false"></span><span class="label"><span class="t">Nhân tài quốc gia chi nguyên khí, nguyên khí cố tắc quốc thế cường. Khoa mục sĩ tử chi chính lộ, chính lộ khai tắc thế đạo thái</span><span class="a">Trần Thị Loan Phượng</span></span></button>
+        <button type="button" class="piece" data-i="65" data-full="img/950/950-081-lg.webp" data-title="Khuyến Học" data-author="Trần Võ Hiệp"><span class="frame"><img src="img/950/950-081.webp" alt="Khuyến Học" width="600" height="450" loading="lazy" draggable="false"></span><span class="label"><span class="t">Khuyến Học</span><span class="a">Trần Võ Hiệp</span></span></button>
+        <button type="button" class="piece" data-i="66" data-full="img/950/950-083-lg.webp" data-title="Khí Vận" data-author="Nguyễn Xuân Bá"><span class="frame"><img src="img/950/950-083.webp" alt="Khí Vận" width="600" height="450" loading="lazy" draggable="false"></span><span class="label"><span class="t">Khí Vận</span><span class="a">Nguyễn Xuân Bá</span></span></button>
+        <button type="button" class="piece" data-i="67" data-full="img/950/950-086-lg.webp" data-title="Tri ân" data-author="Nguyễn Thị Thanh Nhàn"><span class="frame"><img src="img/950/950-086.webp" alt="Tri ân" width="299" height="600" loading="lazy" draggable="false"></span><span class="label"><span class="t">Tri ân</span><span class="a">Nguyễn Thị Thanh Nhàn</span></span></button>
+        <button type="button" class="piece" data-i="68" data-full="img/950/950-089-lg.webp" data-title="Thương Ca Tiếng Việt" data-author="Lê Thiên Long"><span class="frame"><img src="img/950/950-089.webp" alt="Thương Ca Tiếng Việt" width="422" height="600" loading="lazy" draggable="false"></span><span class="label"><span class="t">Thương Ca Tiếng Việt</span><span class="a">Lê Thiên Long</span></span></button>
+        <button type="button" class="piece" data-i="69" data-full="img/950/950-095-lg.webp" data-title="Chữ Học (學)" data-author="Nguyễn Thuý Linh"><span class="frame"><img src="img/950/950-095.webp" alt="Chữ Học (學)" width="274" height="600" loading="lazy" draggable="false"></span><span class="label"><span class="t">Chữ Học (學)</span><span class="a">Nguyễn Thuý Linh</span></span></button>
+        <button type="button" class="piece" data-i="70" data-full="img/950/950-099-lg.webp" data-title="Quốc sách" data-author="Bùi Chính Hưng"><span class="frame"><img src="img/950/950-099.webp" alt="Quốc sách" width="223" height="600" loading="lazy" draggable="false"></span><span class="label"><span class="t">Quốc sách</span><span class="a">Bùi Chính Hưng</span></span></button>
+        <button type="button" class="piece" data-i="71" data-full="img/950/950-101-lg.webp" data-title="Đất Nước Mình" data-author="Nguyễn Thị Hà My"><span class="frame"><img src="img/950/950-101.webp" alt="Đất Nước Mình" width="458" height="600" loading="lazy" draggable="false"></span><span class="label"><span class="t">Đất Nước Mình</span><span class="a">Nguyễn Thị Hà My</span></span></button>
+        <button type="button" class="piece" data-i="72" data-full="img/950/950-105-lg.webp" data-title="Tác phẩm chủ đề “Đạo”" data-author="Phạm Văn Chiến"><span class="frame"><img src="img/950/950-105.webp" alt="Tác phẩm chủ đề “Đạo”" width="600" height="566" loading="lazy" draggable="false"></span><span class="label"><span class="t">Tác phẩm chủ đề “Đạo”</span><span class="a">Phạm Văn Chiến</span></span></button>
+        <button type="button" class="piece" data-i="73" data-full="img/950/950-110-lg.webp" data-title="Thiện Tuệ" data-author="Vũ Việt Anh"><span class="frame"><img src="img/950/950-110.webp" alt="Thiện Tuệ" width="450" height="600" loading="lazy" draggable="false"></span><span class="label"><span class="t">Thiện Tuệ</span><span class="a">Vũ Việt Anh</span></span></button>
+        <button type="button" class="piece" data-i="74" data-full="img/950/950-114-lg.webp" data-title="Vịnh Chu Văn An" data-author="Nguyễn Thuý Linh"><span class="frame"><img src="img/950/950-114.webp" alt="Vịnh Chu Văn An" width="450" height="600" loading="lazy" draggable="false"></span><span class="label"><span class="t">Vịnh Chu Văn An</span><span class="a">Nguyễn Thuý Linh</span></span></button>
+        <button type="button" class="piece" data-i="75" data-full="img/950/950-116-lg.webp" data-title="Thanh Liên Hiền Tài" data-author="Nguyễn Thị Thục Linh"><span class="frame"><img src="img/950/950-116.webp" alt="Thanh Liên Hiền Tài" width="593" height="600" loading="lazy" draggable="false"></span><span class="label"><span class="t">Thanh Liên Hiền Tài</span><span class="a">Nguyễn Thị Thục Linh</span></span></button>
+        <button type="button" class="piece" data-i="76" data-full="img/950/950-118-lg.webp" data-title="Hồn Thiêng Sông Núi - Cầu Hiền Chiếu" data-author="Xuân Phong - Nguyễn Huy Nguyên"><span class="frame"><img src="img/950/950-118.webp" alt="Hồn Thiêng Sông Núi - Cầu Hiền Chiếu" width="387" height="600" loading="lazy" draggable="false"></span><span class="label"><span class="t">Hồn Thiêng Sông Núi - Cầu Hiền Chiếu</span><span class="a">Xuân Phong - Nguyễn Huy Nguyên</span></span></button>
+        <button type="button" class="piece" data-i="77" data-full="img/950/950-120-lg.webp" data-title="Nhân Tài" data-author="Dương Minh Châu"><span class="frame"><img src="img/950/950-120.webp" alt="Nhân Tài" width="600" height="398" loading="lazy" draggable="false"></span><span class="label"><span class="t">Nhân Tài</span><span class="a">Dương Minh Châu</span></span></button>
+        <button type="button" class="piece" data-i="78" data-full="img/950/950-123-lg.webp" data-title="Lời Bác dạy" data-author="Nguyễn Anh Ngọc"><span class="frame"><img src="img/950/950-123.webp" alt="Lời Bác dạy" width="600" height="436" loading="lazy" draggable="false"></span><span class="label"><span class="t">Lời Bác dạy</span><span class="a">Nguyễn Anh Ngọc</span></span></button>
+        <button type="button" class="piece" data-i="79" data-full="img/950/950-127-lg.webp" data-title="Học tập theo Bác Hồ kính yêu" data-author="Nguyễn Anh Thập"><span class="frame"><img src="img/950/950-127.webp" alt="Học tập theo Bác Hồ kính yêu" width="450" height="600" loading="lazy" draggable="false"></span><span class="label"><span class="t">Học tập theo Bác Hồ kính yêu</span><span class="a">Nguyễn Anh Thập</span></span></button>
+        <button type="button" class="piece" data-i="80" data-full="img/950/950-129-lg.webp" data-title="Hiền tài nguyên khí Quốc gia" data-author="Nguyễn Anh Minh"><span class="frame"><img src="img/950/950-129.webp" alt="Hiền tài nguyên khí Quốc gia" width="450" height="600" loading="lazy" draggable="false"></span><span class="label"><span class="t">Hiền tài nguyên khí Quốc gia</span><span class="a">Nguyễn Anh Minh</span></span></button>
+        <button type="button" class="piece" data-i="81" data-full="img/950/950-132-lg.webp" data-title="Triện thư" data-author="Tác giả đang cập nhật"><span class="frame"><img src="img/950/950-132.webp" alt="Triện thư" width="337" height="600" loading="lazy" draggable="false"></span><span class="label"><span class="t">Triện thư</span><span class="a"><i>Tác giả đang cập nhật</i></span></span></button>
+        <button type="button" class="piece" data-i="82" data-full="img/950/950-134-lg.webp" data-title="Lan tỏa đạo học" data-author="Đặng Quang Dũng"><span class="frame"><img src="img/950/950-134.webp" alt="Lan tỏa đạo học" width="600" height="338" loading="lazy" draggable="false"></span><span class="label"><span class="t">Lan tỏa đạo học</span><span class="a">Đặng Quang Dũng</span></span></button>
+        <button type="button" class="piece" data-i="83" data-full="img/950/950-136-lg.webp" data-title="Việt Nam" data-author="Vũ Minh Hương"><span class="frame"><img src="img/950/950-136.webp" alt="Việt Nam" width="600" height="338" loading="lazy" draggable="false"></span><span class="label"><span class="t">Việt Nam</span><span class="a">Vũ Minh Hương</span></span></button>
+      </div></div>
     </div>
+    <div class="room" id="vd-chu-dep">
+      <div class="wrap room-head"><div><h3><span class="no">Phòng III</span>Chữ đẹp</h3><p>Nét chữ học trò, nắn nót từng con chữ.</p></div><span class="count">11 tác phẩm</span></div>
+      <div class="wall" data-dir="left" role="region" aria-label="Chữ đẹp"><div class="wall-track">
+        <button type="button" class="piece" data-i="84" data-full="img/950/950-008-lg.webp" data-title="Khuê Văn Các" data-author="Vũ Thị Hà"><span class="frame"><img src="img/950/950-008.webp" alt="Khuê Văn Các" width="600" height="421" loading="lazy" draggable="false"></span><span class="label"><span class="t">Khuê Văn Các</span><span class="a">Vũ Thị Hà</span></span></button>
+        <button type="button" class="piece" data-i="85" data-full="img/950/950-022-lg.webp" data-title="Tri ân thầy cô" data-author="Nguyễn Thị Thanh"><span class="frame"><img src="img/950/950-022.webp" alt="Tri ân thầy cô" width="337" height="600" loading="lazy" draggable="false"></span><span class="label"><span class="t">Tri ân thầy cô</span><span class="a">Nguyễn Thị Thanh</span></span></button>
+        <button type="button" class="piece" data-i="86" data-full="img/950/950-034-lg.webp" data-title="Hiền tài là nguyên khí của quốc gia" data-author="Bùi Thị Mỹ Ngân"><span class="frame"><img src="img/950/950-034.webp" alt="Hiền tài là nguyên khí của quốc gia" width="600" height="450" loading="lazy" draggable="false"></span><span class="label"><span class="t">Hiền tài là nguyên khí của quốc gia</span><span class="a">Bùi Thị Mỹ Ngân</span></span></button>
+        <button type="button" class="piece" data-i="87" data-full="img/950/950-038-lg.webp" data-title="950 năm Văn Miếu" data-author="Hà Tố Uyên"><span class="frame"><img src="img/950/950-038.webp" alt="950 năm Văn Miếu" width="450" height="600" loading="lazy" draggable="false"></span><span class="label"><span class="t">950 năm Văn Miếu</span><span class="a">Hà Tố Uyên</span></span></button>
+        <button type="button" class="piece" data-i="88" data-full="img/950/950-040-lg.webp" data-title="Truyền thống Hiếu học và Tôn sư trọng đạo" data-author="Nguyễn Phạm Bảo Linh"><span class="frame"><img src="img/950/950-040.webp" alt="Truyền thống Hiếu học và Tôn sư trọng đạo" width="419" height="600" loading="lazy" draggable="false"></span><span class="label"><span class="t">Truyền thống Hiếu học và Tôn sư trọng đạo</span><span class="a">Nguyễn Phạm Bảo Linh</span></span></button>
+        <button type="button" class="piece" data-i="89" data-full="img/950/950-041-lg.webp" data-title="Kỉ niệm 950 năm Văn Miếu" data-author="Nguyễn Diệp Chi"><span class="frame"><img src="img/950/950-041.webp" alt="Kỉ niệm 950 năm Văn Miếu" width="450" height="600" loading="lazy" draggable="false"></span><span class="label"><span class="t">Kỉ niệm 950 năm Văn Miếu</span><span class="a">Nguyễn Diệp Chi</span></span></button>
+        <button type="button" class="piece" data-i="90" data-full="img/950/950-043-lg.webp" data-title="Nước Đại Việt ta" data-author="Hà Tố Uyên"><span class="frame"><img src="img/950/950-043.webp" alt="Nước Đại Việt ta" width="389" height="600" loading="lazy" draggable="false"></span><span class="label"><span class="t">Nước Đại Việt ta</span><span class="a">Hà Tố Uyên</span></span></button>
+        <button type="button" class="piece" data-i="91" data-full="img/950/950-044-lg.webp" data-title="Nước Đại Việt ta" data-author="Vũ Bảo Lan"><span class="frame"><img src="img/950/950-044.webp" alt="Nước Đại Việt ta" width="413" height="600" loading="lazy" draggable="false"></span><span class="label"><span class="t">Nước Đại Việt ta</span><span class="a">Vũ Bảo Lan</span></span></button>
+        <button type="button" class="piece" data-i="92" data-full="img/950/950-045-lg.webp" data-title="Nước Đại Việt ta" data-author="Hà Tố Uyên"><span class="frame"><img src="img/950/950-045.webp" alt="Nước Đại Việt ta" width="600" height="423" loading="lazy" draggable="false"></span><span class="label"><span class="t">Nước Đại Việt ta</span><span class="a">Hà Tố Uyên</span></span></button>
+        <button type="button" class="piece" data-i="93" data-full="img/950/950-046-lg.webp" data-title="Đạo học ngàn năm" data-author="Nguyễn Diệp Chi"><span class="frame"><img src="img/950/950-046.webp" alt="Đạo học ngàn năm" width="450" height="600" loading="lazy" draggable="false"></span><span class="label"><span class="t">Đạo học ngàn năm</span><span class="a">Nguyễn Diệp Chi</span></span></button>
+        <button type="button" class="piece" data-i="94" data-full="img/950/950-047-lg.webp" data-title="Ảnh Bác" data-author="Phạm Hoàng Yến"><span class="frame"><img src="img/950/950-047.webp" alt="Ảnh Bác" width="450" height="600" loading="lazy" draggable="false"></span><span class="label"><span class="t">Ảnh Bác</span><span class="a">Phạm Hoàng Yến</span></span></button>
+      </div></div>
+    </div>
+    <div class="lightbox" id="expo-lightbox" role="dialog" aria-modal="true" aria-label="Vinh danh" hidden><button type="button" class="x" aria-label="Đóng">×</button><button type="button" class="pv" aria-label="Tác phẩm trước">‹</button><button type="button" class="nx" aria-label="Tác phẩm sau">›</button><figure><img alt=""></figure><div class="cap"><span class="t"></span><span class="a"></span></div></div>
+    <div style="height: 72px"></div>
+<script>
+// 950 Nét chữ gallery: walls drift slowly in a loop (paused on hover, focus, drag, or reduced motion); drag or swipe to browse; click a work for the lightbox
+(function () {
+  var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var walls = document.querySelectorAll('.wall');
+  walls.forEach(function (wall) {
+    var track = wall.querySelector('.wall-track');
+    var originals = Array.prototype.slice.call(track.children);
+    originals.forEach(function (el) { // a second copy makes the loop seamless
+      var c = el.cloneNode(true); c.setAttribute('aria-hidden', 'true'); c.tabIndex = -1; c.dataset.clone = '1';
+      track.appendChild(c);
+    });
+    var dir = wall.dataset.dir === 'right' ? -1 : 1, pos = 0, half = 0, paused = false, dragging = false, moved = 0;
+    function measure() { half = track.scrollWidth / 2; }
+    function start() { measure(); if (dir < 0) { pos = half; wall.scrollLeft = pos; } }
+    if (document.readyState === 'complete') start(); else window.addEventListener('load', start);
+    window.addEventListener('resize', measure);
+    var visible = true;
+    if ('IntersectionObserver' in window) new IntersectionObserver(function (en) { visible = en[0].isIntersecting; }).observe(wall);
+    var last = performance.now();
+    function tick(now) {
+      var dt = Math.min(now - last, 60); last = now;
+      if (!still && !paused && !dragging && visible && half) {
+        pos += dir * dt * 0.028;
+        wall.scrollLeft = pos;
+      } else { pos = wall.scrollLeft; }
+      if (half) { if (pos >= half) { pos -= half; wall.scrollLeft = pos; } else if (pos <= 0 && dir < 0) { pos += half; wall.scrollLeft = pos; } }
+      requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+    wall.addEventListener('mouseenter', function () { paused = true; });
+    wall.addEventListener('mouseleave', function () { paused = false; });
+    wall.addEventListener('focusin', function () { paused = true; });
+    wall.addEventListener('focusout', function () { paused = false; });
+    wall.addEventListener('touchstart', function () { paused = true; }, { passive: true });
+    wall.addEventListener('touchend', function () { setTimeout(function () { paused = false; }, 2500); }, { passive: true });
+    // mouse drag (touch uses native scrolling)
+    var sx = 0, sl = 0;
+    wall.addEventListener('pointerdown', function (e) {
+      if (e.pointerType !== 'mouse' || e.button !== 0) return;
+      dragging = true; moved = 0; sx = e.clientX; sl = wall.scrollLeft;
+    });
+    window.addEventListener('pointermove', function (e) {
+      if (!dragging) return;
+      moved = Math.max(moved, Math.abs(e.clientX - sx));
+      if (moved > 5) wall.classList.add('dragging');
+      wall.scrollLeft = sl - (e.clientX - sx);
+      if (half) { if (wall.scrollLeft >= half) { sl -= half; } else if (wall.scrollLeft <= 0) { sl += half; } }
+    });
+    window.addEventListener('pointerup', function () {
+      if (!dragging) return;
+      dragging = false; pos = wall.scrollLeft;
+      setTimeout(function () { wall.classList.remove('dragging'); }, 0);
+    });
+  });
+
+  // Lightbox
+  var box = document.getElementById('expo-lightbox');
+  if (!box) return;
+  document.body.appendChild(box); // above the sticky header
+  var img = box.querySelector('img'), t = box.querySelector('.cap .t'), a = box.querySelector('.cap .a');
+  var list = Array.prototype.slice.call(document.querySelectorAll('.piece:not([data-clone])'));
+  var cur = 0, opener = null;
+  function show(i) {
+    cur = (i + list.length) % list.length;
+    var p = list[cur];
+    img.src = p.dataset.full; img.alt = p.dataset.title;
+    t.textContent = p.dataset.title; a.textContent = p.dataset.author;
+  }
+  function open(i, from) { opener = from; show(i); box.hidden = false; document.body.style.overflow = 'hidden'; box.querySelector('.x').focus(); }
+  function close() { box.hidden = true; img.removeAttribute('src'); document.body.style.overflow = ''; if (opener) opener.focus(); }
+  document.querySelectorAll('.piece').forEach(function (p) {
+    p.addEventListener('click', function () {
+      var i = Number(p.dataset.i); open(i, p.dataset.clone ? list[i] : p);
+    });
+  });
+  box.querySelector('.x').addEventListener('click', close);
+  box.querySelector('.pv').addEventListener('click', function () { show(cur - 1); });
+  box.querySelector('.nx').addEventListener('click', function () { show(cur + 1); });
+  box.addEventListener('click', function (e) { if (e.target === box || e.target.tagName === 'FIGURE') close(); });
+  document.addEventListener('keydown', function (e) {
+    if (box.hidden) return;
+    if (e.key === 'Escape') close();
+    else if (e.key === 'ArrowLeft') show(cur - 1);
+    else if (e.key === 'ArrowRight') show(cur + 1);
+  });
+})();
+</script>
   </section>  <!-- honour:end -->
 
   <section class="wrap section stack center" style="gap: 40px">
@@ -559,71 +680,72 @@ body { margin: 0; }
       <a href="index.html#cac-mua"><span class="display">2024</span><span>Vietnam Pen Show 2024</span></a>
       <a href="index.html#cac-mua"><span class="display">2025</span><span>Vietnam Pen Show 2025</span></a>
     </div>
-    <div class="stack center" style="gap: 20px; margin-top: 16px">
-      <p class="script">Thương hiệu đồng hành</p>
+  </section>
+
+  <section class="wrap section stack center" style="padding-block: 88px">
+    <p class="script">Thương hiệu đồng hành</p>
+    <div class="brands">
+      <div class="brand"><img src="img/brands/vps-brand-sao-khue.webp" alt="Bút máy Sao Khuê" width="96" height="96" loading="lazy"><span>Bút máy Sao Khuê</span></div>
+      <div class="brand"><img src="img/brands/vps-brand-concopens.webp" alt="ConCoPens" width="96" height="96" loading="lazy"><span>ConCoPens</span></div>
+      <div class="brand"><img src="img/brands/vps-brand-canh-dieu.webp" alt="Cánh Diều" width="96" height="96" loading="lazy"><span>Cánh Diều</span></div>
+      <div class="brand"><img src="img/brands/vps-brand-vanderpens.webp" alt="Vanderpens" width="96" height="96" loading="lazy"><span>Vanderpens</span></div>
+      <div class="brand"><img src="img/brands/vps-brand-luxurypen.webp" alt="Luxurypen" width="96" height="96" loading="lazy"><span>Luxurypen</span></div>
+      <div class="brand"><img src="img/brands/vps-brand-ananjapan.webp" alt="Ananjapan" width="96" height="96" loading="lazy"><span>Ananjapan</span></div>
+      <div class="brand"><img src="img/brands/vps-brand-nhung-kien-khoa.webp?v=2" alt="Nhung Kiến Khoa" width="96" height="96" loading="lazy"><span>Nhung Kiến Khoa</span></div>
+      <div class="brand"><img src="img/brands/vps-brand-dotgrid.webp" alt="Dotgrid Notebooks" width="96" height="96" loading="lazy"><span>Dotgrid Notebooks</span></div>
+      <div class="brand"><img src="img/brands/vps-brand-hoa-do.webp" alt="Họa Dó" width="96" height="96" loading="lazy"><span>Họa Dó</span></div>
+      <div class="brand"><img src="img/brands/vps-brand-hoa-la-co.webp" alt="Hoa lá cỏ" width="96" height="96" loading="lazy"><span>Hoa lá cỏ</span></div>
+      <div class="brand"><img src="img/brands/vps-brand-napoland.webp" alt="Napoland" width="96" height="96" loading="lazy"><span>Napoland</span></div>
+      <div class="brand"><img src="img/brands/vps-brand-ut-chau.webp" alt="Út Châu Calligraphy" width="96" height="96" loading="lazy"><span>Út Châu Calligraphy</span></div>
+      <div class="brand"><img src="img/brands/vps-brand-blus-saigon.webp" alt="Blus Saigon" width="96" height="96" loading="lazy"><span>Blus Saigon</span></div>
+      <div class="brand"><img src="img/brands/vps-brand-moc-mien.webp?v=2" alt="Mộc Miên Calligraphy" width="96" height="96" loading="lazy"><span>Mộc Miên Calligraphy</span></div>
+      <div class="brand"><img src="img/brands/vps-brand-saigon-pen-coffee.webp" alt="Saigon Pen Coffee" width="96" height="96" loading="lazy"><span>Saigon Pen Coffee</span></div>
+      <div class="brand"><img src="img/brands/vps-brand-sailor.webp" alt="Sailor" width="96" height="96" loading="lazy"><span>Sailor</span></div>
+      <div class="brand"><img src="img/brands/vps-brand-queen.webp" alt="Queen" width="96" height="96" loading="lazy"><span>Queen</span></div>
+      <div class="brand"><img src="img/brands/vps-brand-pilot.webp" alt="Pilot Vietnam" width="96" height="96" loading="lazy"><span>Pilot Vietnam</span></div>
+      <div class="brand"><img src="img/brands/vps-brand-linh-phuong.webp" alt="Luyện chữ đẹp Linh Phượng" width="96" height="96" loading="lazy"><span>Luyện chữ đẹp Linh Phượng</span></div>
+      <div class="brand"><img src="img/brands/vps-brand-vpp-eras.webp" alt="VPP Eras" width="96" height="96" loading="lazy"><span>VPP Eras</span></div>
+      <div class="brand"><img src="img/brands/vps-brand-klong.webp" alt="KLONG" width="96" height="96" loading="lazy"><span>KLONG</span></div>
+      <div class="brand"><img src="img/brands/vps-brand-raw-formula.webp?v=2" alt="Raw Formula" width="96" height="96" loading="lazy"><span>Raw Formula</span></div>
+    </div>
+    <div class="distributors">
+      <div class="dist">
+      <p class="eyebrow">Phân phối bởi Vanderpens</p>
       <div class="brands">
-        <div class="brand"><img src="img/brands/vps-brand-sao-khue.webp" alt="Bút máy Sao Khuê" width="96" height="96" loading="lazy"><span>Bút máy Sao Khuê</span></div>
-        <div class="brand"><img src="img/brands/vps-brand-concopens.webp" alt="ConCoPens" width="96" height="96" loading="lazy"><span>ConCoPens</span></div>
-        <div class="brand"><img src="img/brands/vps-brand-canh-dieu.webp" alt="Cánh Diều" width="96" height="96" loading="lazy"><span>Cánh Diều</span></div>
-        <div class="brand"><img src="img/brands/vps-brand-vanderpens.webp" alt="Vanderpens" width="96" height="96" loading="lazy"><span>Vanderpens</span></div>
-        <div class="brand"><img src="img/brands/vps-brand-luxurypen.webp" alt="Luxurypen" width="96" height="96" loading="lazy"><span>Luxurypen</span></div>
-        <div class="brand"><img src="img/brands/vps-brand-ananjapan.webp" alt="Ananjapan" width="96" height="96" loading="lazy"><span>Ananjapan</span></div>
-        <div class="brand"><img src="img/brands/vps-brand-nhung-kien-khoa.webp?v=2" alt="Nhung Kiến Khoa" width="96" height="96" loading="lazy"><span>Nhung Kiến Khoa</span></div>
-        <div class="brand"><img src="img/brands/vps-brand-dotgrid.webp" alt="Dotgrid Notebooks" width="96" height="96" loading="lazy"><span>Dotgrid Notebooks</span></div>
-        <div class="brand"><img src="img/brands/vps-brand-hoa-do.webp" alt="Họa Dó" width="96" height="96" loading="lazy"><span>Họa Dó</span></div>
-        <div class="brand"><img src="img/brands/vps-brand-hoa-la-co.webp" alt="Hoa lá cỏ" width="96" height="96" loading="lazy"><span>Hoa lá cỏ</span></div>
-        <div class="brand"><img src="img/brands/vps-brand-napoland.webp" alt="Napoland" width="96" height="96" loading="lazy"><span>Napoland</span></div>
-        <div class="brand"><img src="img/brands/vps-brand-ut-chau.webp" alt="Út Châu Calligraphy" width="96" height="96" loading="lazy"><span>Út Châu Calligraphy</span></div>
-        <div class="brand"><img src="img/brands/vps-brand-blus-saigon.webp" alt="Blus Saigon" width="96" height="96" loading="lazy"><span>Blus Saigon</span></div>
-        <div class="brand"><img src="img/brands/vps-brand-moc-mien.webp?v=2" alt="Mộc Miên Calligraphy" width="96" height="96" loading="lazy"><span>Mộc Miên Calligraphy</span></div>
-        <div class="brand"><img src="img/brands/vps-brand-saigon-pen-coffee.webp" alt="Saigon Pen Coffee" width="96" height="96" loading="lazy"><span>Saigon Pen Coffee</span></div>
-        <div class="brand"><img src="img/brands/vps-brand-sailor.webp" alt="Sailor" width="96" height="96" loading="lazy"><span>Sailor</span></div>
-        <div class="brand"><img src="img/brands/vps-brand-queen.webp" alt="Queen" width="96" height="96" loading="lazy"><span>Queen</span></div>
-        <div class="brand"><img src="img/brands/vps-brand-pilot.webp" alt="Pilot Vietnam" width="96" height="96" loading="lazy"><span>Pilot Vietnam</span></div>
-        <div class="brand"><img src="img/brands/vps-brand-linh-phuong.webp" alt="Luyện chữ đẹp Linh Phượng" width="96" height="96" loading="lazy"><span>Luyện chữ đẹp Linh Phượng</span></div>
-        <div class="brand"><img src="img/brands/vps-brand-vpp-eras.webp" alt="VPP Eras" width="96" height="96" loading="lazy"><span>VPP Eras</span></div>
-        <div class="brand"><img src="img/brands/vps-brand-klong.webp" alt="KLONG" width="96" height="96" loading="lazy"><span>KLONG</span></div>
-        <div class="brand"><img src="img/brands/vps-brand-raw-formula.webp?v=2" alt="Raw Formula" width="96" height="96" loading="lazy"><span>Raw Formula</span></div>
+        <div class="brand"><img src="img/brands/vps-brand-visconti.webp" alt="Visconti" width="96" height="96" loading="lazy"><span>Visconti</span></div>
+        <div class="brand"><img src="img/brands/vps-brand-platinum.webp" alt="Platinum" width="96" height="96" loading="lazy"><span>Platinum</span></div>
+        <div class="brand"><img src="img/brands/vps-brand-delta.webp" alt="Delta" width="96" height="96" loading="lazy"><span>Delta</span></div>
+        <div class="brand"><img src="img/brands/vps-brand-leonardo.webp" alt="Leonardo Officina Italiana" width="96" height="96" loading="lazy"><span>Leonardo Officina Italiana</span></div>
+        <div class="brand"><img src="img/brands/vps-brand-yurie.webp" alt="Yurie" width="96" height="96" loading="lazy"><span>Yurie</span></div>
+        <div class="brand"><img src="img/brands/vps-brand-yard-o-led.webp" alt="Yard-O-Led" width="96" height="96" loading="lazy"><span>Yard-O-Led</span></div>
+        <div class="brand"><img src="img/brands/vps-brand-tomoe-river.webp" alt="Tomoe River Paper" width="96" height="96" loading="lazy"><span>Tomoe River Paper</span></div>
+        <div class="brand"><img src="img/brands/vps-brand-pininfarina.webp" alt="Pininfarina" width="96" height="96" loading="lazy"><span>Pininfarina</span></div>
+        <div class="brand"><img src="img/brands/vps-brand-dominant-industry.webp" alt="Dominant Industry" width="96" height="96" loading="lazy"><span>Dominant Industry</span></div>
+        <div class="brand"><img src="img/brands/vps-brand-silverleaf.webp" alt="Silverleaf" width="96" height="96" loading="lazy"><span>Silverleaf</span></div>
       </div>
-      <div class="distributors">
-        <div class="dist">
-        <p class="eyebrow">Phân phối bởi Vanderpens</p>
-        <div class="brands">
-          <div class="brand"><img src="img/brands/vps-brand-visconti.webp" alt="Visconti" width="96" height="96" loading="lazy"><span>Visconti</span></div>
-          <div class="brand"><img src="img/brands/vps-brand-platinum.webp" alt="Platinum" width="96" height="96" loading="lazy"><span>Platinum</span></div>
-          <div class="brand"><img src="img/brands/vps-brand-delta.webp" alt="Delta" width="96" height="96" loading="lazy"><span>Delta</span></div>
-          <div class="brand"><img src="img/brands/vps-brand-leonardo.webp" alt="Leonardo Officina Italiana" width="96" height="96" loading="lazy"><span>Leonardo Officina Italiana</span></div>
-          <div class="brand"><img src="img/brands/vps-brand-yurie.webp" alt="Yurie" width="96" height="96" loading="lazy"><span>Yurie</span></div>
-          <div class="brand"><img src="img/brands/vps-brand-yard-o-led.webp" alt="Yard-O-Led" width="96" height="96" loading="lazy"><span>Yard-O-Led</span></div>
-          <div class="brand"><img src="img/brands/vps-brand-tomoe-river.webp" alt="Tomoe River Paper" width="96" height="96" loading="lazy"><span>Tomoe River Paper</span></div>
-          <div class="brand"><img src="img/brands/vps-brand-pininfarina.webp" alt="Pininfarina" width="96" height="96" loading="lazy"><span>Pininfarina</span></div>
-          <div class="brand"><img src="img/brands/vps-brand-dominant-industry.webp" alt="Dominant Industry" width="96" height="96" loading="lazy"><span>Dominant Industry</span></div>
-          <div class="brand"><img src="img/brands/vps-brand-silverleaf.webp" alt="Silverleaf" width="96" height="96" loading="lazy"><span>Silverleaf</span></div>
-        </div>
-        </div>
-        <div class="dist">
-        <p class="eyebrow">Phân phối bởi Ananjapan</p>
-        <div class="brands">
-          <div class="brand"><img src="img/brands/vps-brand-kakimori.webp" alt="Kakimori" width="96" height="96" loading="lazy"><span>Kakimori</span></div>
-          <div class="brand"><img src="img/brands/vps-brand-lihit-lab.webp" alt="LIHIT LAB" width="96" height="96" loading="lazy"><span>LIHIT LAB</span></div>
-          <div class="brand"><img src="img/brands/vps-brand-nakabayashi.webp" alt="Nakabayashi" width="96" height="96" loading="lazy"><span>Nakabayashi</span></div>
-          <div class="brand"><img src="img/brands/vps-brand-rikagaku.webp" alt="Rikagaku" width="96" height="96" loading="lazy"><span>Rikagaku</span></div>
-          <div class="brand"><img src="img/brands/vps-brand-nippon-note.webp" alt="Nippon Note" width="96" height="96" loading="lazy"><span>Nippon Note</span></div>
-          <div class="brand"><img src="img/brands/vps-brand-ohto.webp" alt="OHTO" width="96" height="96" loading="lazy"><span>OHTO</span></div>
-          <div class="brand"><img src="img/brands/vps-brand-tachikawa.webp" alt="Tachikawa" width="96" height="96" loading="lazy"><span>Tachikawa</span></div>
-          <div class="brand"><img src="img/brands/vps-brand-taccia.webp" alt="Taccia" width="96" height="96" loading="lazy"><span>Taccia</span></div>
-          <div class="brand"><img src="img/brands/vps-brand-teranishi.webp" alt="Teranishi" width="96" height="96" loading="lazy"><span>Teranishi</span></div>
-          <div class="brand"><img src="img/brands/vps-brand-sailor.webp" alt="Sailor" width="96" height="96" loading="lazy"><span>Sailor</span></div>
-          <div class="brand"><img src="img/brands/vps-brand-caran-dache.webp" alt="Caran d&#39;Ache" width="96" height="96" loading="lazy"><span>Caran d’Ache</span></div>
-        </div>
-        </div>
-        <div class="dist">
-        <p class="eyebrow">Phân phối bởi Luxurypen</p>
-        <div class="brands">
-          <div class="brand"><img src="img/brands/vps-brand-parker.webp" alt="Parker" width="96" height="96" loading="lazy"><span>Parker</span></div>
-          <div class="brand"><img src="img/brands/vps-brand-waterman.webp" alt="Waterman" width="96" height="96" loading="lazy"><span>Waterman</span></div>
-        </div>
-        </div>
+      </div>
+      <div class="dist">
+      <p class="eyebrow">Phân phối bởi Ananjapan</p>
+      <div class="brands">
+        <div class="brand"><img src="img/brands/vps-brand-kakimori.webp" alt="Kakimori" width="96" height="96" loading="lazy"><span>Kakimori</span></div>
+        <div class="brand"><img src="img/brands/vps-brand-lihit-lab.webp" alt="LIHIT LAB" width="96" height="96" loading="lazy"><span>LIHIT LAB</span></div>
+        <div class="brand"><img src="img/brands/vps-brand-nakabayashi.webp" alt="Nakabayashi" width="96" height="96" loading="lazy"><span>Nakabayashi</span></div>
+        <div class="brand"><img src="img/brands/vps-brand-rikagaku.webp" alt="Rikagaku" width="96" height="96" loading="lazy"><span>Rikagaku</span></div>
+        <div class="brand"><img src="img/brands/vps-brand-nippon-note.webp" alt="Nippon Note" width="96" height="96" loading="lazy"><span>Nippon Note</span></div>
+        <div class="brand"><img src="img/brands/vps-brand-ohto.webp" alt="OHTO" width="96" height="96" loading="lazy"><span>OHTO</span></div>
+        <div class="brand"><img src="img/brands/vps-brand-tachikawa.webp" alt="Tachikawa" width="96" height="96" loading="lazy"><span>Tachikawa</span></div>
+        <div class="brand"><img src="img/brands/vps-brand-taccia.webp" alt="Taccia" width="96" height="96" loading="lazy"><span>Taccia</span></div>
+        <div class="brand"><img src="img/brands/vps-brand-teranishi.webp" alt="Teranishi" width="96" height="96" loading="lazy"><span>Teranishi</span></div>
+        <div class="brand"><img src="img/brands/vps-brand-sailor.webp" alt="Sailor" width="96" height="96" loading="lazy"><span>Sailor</span></div>
+        <div class="brand"><img src="img/brands/vps-brand-caran-dache.webp" alt="Caran d&#39;Ache" width="96" height="96" loading="lazy"><span>Caran d’Ache</span></div>
+      </div>
+      </div>
+      <div class="dist">
+      <p class="eyebrow">Phân phối bởi Luxurypen</p>
+      <div class="brands">
+        <div class="brand"><img src="img/brands/vps-brand-parker.webp" alt="Parker" width="96" height="96" loading="lazy"><span>Parker</span></div>
+        <div class="brand"><img src="img/brands/vps-brand-waterman.webp" alt="Waterman" width="96" height="96" loading="lazy"><span>Waterman</span></div>
+      </div>
       </div>
     </div>
   </section>
