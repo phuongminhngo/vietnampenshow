@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Triển lãm 950 Nét chữ · Hồ Văn 3D · Vietnam Pen Show 2026</title>
+<meta name="description" content="Dạo quanh Hồ Văn lúc chiều muộn và xem 95 tác phẩm tiêu biểu của cuộc thi 950 Nét chữ.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400&family=Be+Vietnam+Pro:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root { --ink: #231815; --paper: #FAF6EE; --red: #A8141C; --gold: #E9C987; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; overflow: hidden; background: #1a1d2b; color: var(--paper); font-family: 'Be Vietnam Pro', system-ui, sans-serif; }
+canvas#scene { position: fixed; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; }
+@media (pointer: fine) {
+  html { cursor: url("/img/cursor/pen.svg") 3 29, auto; }
+  a, button, canvas.hover { cursor: url("/img/cursor/pen-red.svg") 3 29, pointer !important; }
+}
+.ui { position: fixed; z-index: 5; pointer-events: none; }
+.ui > * { pointer-events: auto; }
+.top { top: 0; left: 0; right: 0; display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; padding: max(18px, env(safe-area-inset-top)) 22px 0; }
+.brand { text-decoration: none; color: var(--paper); text-shadow: 0 1px 12px rgba(0,0,0,.45); }
+.brand .k { display: block; font-size: 11px; font-weight: 600; letter-spacing: .28em; text-transform: uppercase; color: var(--gold); }
+.brand .t { display: block; font-family: 'Playfair Display', Georgia, serif; font-size: clamp(22px, 3vw, 34px); line-height: 1.1; margin-top: 4px; }
+.back { font-size: 12px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--paper); text-decoration: none; border: 1px solid rgba(250,246,238,.5); padding: 10px 14px; background: rgba(20,16,24,.35); backdrop-filter: blur(6px); white-space: nowrap; }
+.bottom { left: 0; right: 0; bottom: 0; display: flex; flex-direction: column; align-items: center; gap: 12px; padding: 0 16px max(18px, env(safe-area-inset-bottom)); }
+.boards { display: flex; gap: 6px; flex-wrap: wrap; justify-content: center; }
+.boards button, .walk button { font: inherit; font-size: 12px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--paper); background: rgba(20,16,24,.45); border: 1px solid rgba(250,246,238,.35); padding: 10px 14px; backdrop-filter: blur(6px); }
+.boards button.on { background: var(--paper); color: var(--ink); border-color: var(--paper); }
+.walk { display: flex; align-items: center; gap: 10px; }
+.walk button { width: 48px; height: 48px; padding: 0; font-size: 20px; letter-spacing: 0; }
+.hint .m { display: none; } @media (max-width: 640px) { .hint .m { display: inline; } }
+.hint { font-size: 13px; color: rgba(250,246,238,.85); text-shadow: 0 1px 8px rgba(0,0,0,.6); text-align: center; max-width: 420px; }
+.loading { position: fixed; inset: 0; z-index: 20; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; background: #1a1d2b; transition: opacity .8s ease; }
+.loading.done { opacity: 0; pointer-events: none; }
+.loading .t { font-family: 'Playfair Display', Georgia, serif; font-size: 30px; }
+.loading .bar { width: 200px; height: 1px; background: rgba(250,246,238,.2); }
+.loading .bar i { display: block; height: 100%; width: 0; background: var(--gold); transition: width .2s; }
+.loading .s { font-size: 13px; color: rgba(250,246,238,.7); }
+.box { position: fixed; inset: 0; z-index: 30; background: rgba(18,14,16,.94); display: grid; grid-template-rows: 1fr auto; padding: 56px 16px 22px; }
+.box[hidden] { display: none; }
+.box figure { min-height: 0; display: flex; align-items: center; justify-content: center; }
+.box img { max-width: min(100%, 1400px); max-height: 100%; object-fit: contain; background: #fff; padding: 10px; }
+.box .cap { text-align: center; padding-top: 16px; display: flex; flex-direction: column; gap: 4px; }
+.box .cap .t { font-family: 'Playfair Display', Georgia, serif; font-style: italic; font-size: clamp(20px, 2.4vw, 26px); }
+.box .cap .a { font-size: 13px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: #D8D2C8; }
+.box button { position: absolute; background: none; border: 0; color: var(--paper); font: inherit; min-width: 48px; min-height: 48px; font-size: 28px; }
+.box .x { top: 8px; right: 12px; } .box .pv { left: 8px; top: 50%; } .box .nx { right: 8px; top: 50%; }
+.nogl { position: fixed; inset: 0; display: none; align-items: center; justify-content: center; text-align: center; padding: 24px; z-index: 40; background: #1a1d2b; }
+@media (max-width: 640px) { .hint { font-size: 12px; } .hint .d { display: none; } .back { padding: 8px 10px; font-size: 11px; } .boards button { padding: 8px 9px; font-size: 10px; letter-spacing: .06em; } .boards button .l { display: none; } }
+</style>
+<script type="importmap">{ "imports": { "three": "/vendor/three/three.module.js", "three/addons/": "/vendor/three/addons/" } }</script>
+</head>
+<body>
+<canvas id="scene" aria-label="Không gian 3D Hồ Văn với 95 tác phẩm"></canvas>
+
+<div class="ui top">
+  <a class="brand" href="/2026.html#vinh-danh"><span class="k">Hồ Văn · Văn Miếu Quốc Tử Giám</span><span class="t">Triển lãm 950 Nét chữ</span></a>
+  <a class="back" href="/2026.html#vinh-danh">Về trang 2026</a>
+</div>
+
+<div class="ui bottom">
+  <div class="boards" role="group" aria-label="Đi tới bảng">
+    <button type="button" data-b="0">Bảng A<span class="l"> · Hán Nôm</span></button>
+    <button type="button" data-b="1">Bảng B<span class="l"> · Thư pháp Quốc ngữ</span></button>
+    <button type="button" data-b="2">Bảng C<span class="l"> · Nét chữ Trẻ</span></button>
+  </div>
+  <div class="walk">
+    <button type="button" id="prev" aria-label="Đi lùi">‹</button>
+    <p class="hint" id="hint"><span class="d">Cuộn hoặc bấm ‹ › để dạo quanh hồ. Kéo để nhìn xung quanh, bấm</span><span class="m">Vuốt để dạo quanh hồ, chạm</span> vào tác phẩm để xem lớn.</p>
+    <button type="button" id="next" aria-label="Đi tiếp">›</button>
+  </div>
+</div>
+
+<div class="loading" id="loading"><p class="t">Hồ Văn</p><div class="bar"><i id="bar"></i></div><p class="s">Đang thắp đèn hoa sen…</p></div>
+<div class="nogl" id="nogl"><p>Trình duyệt này chưa hỗ trợ 3D. <a href="/2026.html#vinh-danh" style="color:#E9C987">Xem 95 tác phẩm trên trang 2026</a>.</p></div>
+
+<div class="box" id="box" role="dialog" aria-modal="true" aria-label="Tác phẩm" hidden>
+  <button type="button" class="x" aria-label="Đóng">×</button>
+  <button type="button" class="pv" aria-label="Tác phẩm trước">‹</button>
+  <button type="button" class="nx" aria-label="Tác phẩm sau">›</button>
+  <figure><img alt=""></figure>
+  <div class="cap"><span class="t"></span><span class="a"></span></div>
+</div>
+
+<script id="works" type="application/json">[{"c":"950-054","b":0,"t":"Đạo Học Ngàn Năm","a":"Đoàn Thị Yến","w":447,"h":600},{"c":"950-055","b":0,"t":"Đức và Tài","a":"Nguyễn Thị Quế","w":424,"h":600},{"c":"950-056","b":0,"t":"Lễ và Văn","a":"Nguyễn Thị Quế","w":600,"h":424},{"c":"950-058","b":0,"t":"Hiền Tài","a":"Nguyễn Văn Khuê","w":450,"h":600},{"c":"950-059","b":0,"t":"Vượt vũ môn","a":"Nguyễn Văn Khuê","w":450,"h":600},{"c":"950-060","b":0,"t":"Ngàn Năm Văn Hiến","a":"Nguyễn Văn Khuê","w":384,"h":600},{"c":"950-061","b":0,"t":"Học không bao giờ cùng","a":"Hoàng Thái Ngọc","w":600,"h":416},{"c":"950-062","b":0,"t":"Học đi đôi với hành","a":"Hoàng Thái Ngọc","w":600,"h":421},{"c":"950-063","b":0,"t":"Hiền tài là nguyên khí của quốc gia","a":"Hoàng Thái Ngọc","w":188,"h":600},{"c":"950-065","b":0,"t":"Truyền – tâm truyền đạo sáng","a":"Nguyễn Thị Minh Ly","w":450,"h":600},{"c":"950-066","b":0,"t":"Mạch nguồn đạo học","a":"Nguyễn Thị Minh Ly","w":400,"h":600},{"c":"950-068","b":0,"t":"Nhàn","a":"Lộc Thị Thơ","w":600,"h":421},{"c":"950-069","b":0,"t":"Bình Ngô đại cáo","a":"Lộc Thị Thơ","w":600,"h":430},{"c":"950-070","b":0,"t":"Phụ nữ & Sự Học","a":"Đỗ Phương Thảo","w":428,"h":600},{"c":"950-071","b":0,"t":"Lê Triều Thánh Tông Thuần hoàng đế ngự chế khuyến học văn","a":"Vũ Thị Nương","w":600,"h":280},{"c":"950-072","b":0,"t":"Du Vân - 遊雲","a":"Phạm Phan Hiền","w":450,"h":600},{"c":"950-073","b":0,"t":"Văn Hiến Khởi Sắc","a":"Phạm Việt Đức","w":600,"h":458},{"c":"950-074","b":0,"t":"Nhân tài quốc gia chi nguyên khí, nguyên khí cố tắc quốc thế cường. Khoa mục sĩ tử chi chính lộ, chính lộ khai tắc thế đạo thái","a":"Trần Thị Loan Phượng","w":170,"h":600},{"c":"950-080","b":0,"t":"Quốc Học","a":"Trần Võ Hiệp","w":450,"h":600},{"c":"950-081","b":0,"t":"Khuyến Học","a":"Trần Võ Hiệp","w":600,"h":450},{"c":"950-082","b":0,"t":"Tiếng Mẹ Đẻ","a":"Ngô Quang Huy","w":450,"h":600},{"c":"950-083","b":0,"t":"Khí Vận","a":"Nguyễn Xuân Bá","w":600,"h":450},{"c":"950-084","b":0,"t":"Nhân Tài","a":"Nguyễn Xuân Bá","w":600,"h":278},{"c":"950-086","b":0,"t":"Tri ân","a":"Nguyễn Thị Thanh Nhàn","w":299,"h":600},{"c":"950-087","b":0,"t":"Sơn Hà","a":"Lương Minh Đức","w":450,"h":600},{"c":"950-089","b":0,"t":"Thương Ca Tiếng Việt","a":"Lê Thiên Long","w":422,"h":600},{"c":"950-090","b":0,"t":"Bình Ngô đại cáo","a":"Nguyễn Võ Thanh Hiệp","w":600,"h":443},{"c":"950-095","b":0,"t":"Chữ Học (學)","a":"Nguyễn Thuý Linh","w":274,"h":600},{"c":"950-096","b":0,"t":"Vạn Thế Sư Biểu (萬世師表)","a":"Nguyễn Thuý Linh","w":310,"h":600},{"c":"950-099","b":0,"t":"Quốc sách","a":"Bùi Chính Hưng","w":223,"h":600},{"c":"950-100","b":0,"t":"Chu Văn An","a":"Bùi Chính Hưng","w":326,"h":600},{"c":"950-101","b":0,"t":"Đất Nước Mình","a":"Nguyễn Thị Hà My","w":458,"h":600},{"c":"950-102","b":0,"t":"Đất nước","a":"Nguyễn Thị Hà My","w":512,"h":600},{"c":"950-105","b":0,"t":"Tác phẩm chủ đề “Đạo”","a":"Phạm Văn Chiến","w":600,"h":566},{"c":"950-109","b":0,"t":"Vi Sư","a":"Vũ Việt Anh","w":400,"h":600},{"c":"950-110","b":0,"t":"Thiện Tuệ","a":"Vũ Việt Anh","w":450,"h":600},{"c":"950-111","b":0,"t":"Bình Ngô Đại cáo","a":"Phan Thị Huế","w":450,"h":600},{"c":"950-114","b":0,"t":"Vịnh Chu Văn An","a":"Nguyễn Thuý Linh","w":450,"h":600},{"c":"950-115","b":0,"t":"Tinh thần hiếu học","a":"Nguyễn Thị Linh","w":403,"h":600},{"c":"950-116","b":0,"t":"Thanh Liên Hiền Tài","a":"Nguyễn Thị Thục Linh","w":593,"h":600},{"c":"950-117","b":0,"t":"Hiền Tài Quốc Gia Chi Nguyên Khí – Hiền Tài là Nguyên Khí của Quốc Gia","a":"Xuân Phong - Nguyễn Huy Nguyên","w":338,"h":600},{"c":"950-118","b":0,"t":"Hồn Thiêng Sông Núi - Cầu Hiền Chiếu","a":"Xuân Phong - Nguyễn Huy Nguyên","w":387,"h":600},{"c":"950-119","b":0,"t":"Học Vấn","a":"Ngô Vi Thành","w":540,"h":358},{"c":"950-120","b":0,"t":"Nhân Tài","a":"Dương Minh Châu","w":600,"h":398},{"c":"950-121","b":0,"t":"Trí","a":"Phạm Thị Bích Huyền","w":600,"h":447},{"c":"950-123","b":0,"t":"Lời Bác dạy","a":"Nguyễn Anh Ngọc","w":600,"h":436},{"c":"950-124","b":0,"t":"Đạo học","a":"Nguyễn Anh Ngọc","w":600,"h":450},{"c":"950-127","b":0,"t":"Học tập theo Bác Hồ kính yêu","a":"Nguyễn Anh Thập","w":450,"h":600},{"c":"950-128","b":0,"t":"Đức","a":"Nguyễn Anh Minh","w":450,"h":600},{"c":"950-129","b":0,"t":"Hiền tài nguyên khí Quốc gia","a":"Nguyễn Anh Minh","w":450,"h":600},{"c":"950-131","b":0,"t":"QTG - Ngàn năm thắp lửa tri ân","a":"Nguyễn Anh Minh","w":450,"h":600},{"c":"950-132","b":0,"t":"Triện thư","a":"Đặng Quang Dũng","w":337,"h":600},{"c":"950-133","b":0,"t":"Thư pháp chữ Hán","a":"Vũ Minh Hương","w":337,"h":600},{"c":"950-134","b":0,"t":"Lan tỏa đạo học","a":"Đặng Quang Dũng","w":600,"h":338},{"c":"950-135","b":0,"t":"Khải thư","a":"Đặng Quang Dũng","w":337,"h":600},{"c":"950-136","b":0,"t":"Việt Nam","a":"Vũ Minh Hương","w":600,"h":338},{"c":"950-001","b":1,"t":"Viết về cô giáo tôi","a":"Nguyễn Duy Hùng","w":450,"h":600},{"c":"950-002","b":1,"t":"Vịnh Văn Miếu Thành Thăng Long","a":"Phan Thị Huế","w":450,"h":600},{"c":"950-003","b":1,"t":"Thăng Long Quốc Học Khai Nguyên","a":"Lê Thị Thanh Huệ","w":590,"h":393},{"c":"950-004","b":1,"t":"Bình Ngô Đại Cáo","a":"Lương Thu Trang","w":443,"h":590},{"c":"950-005","b":1,"t":"Đạo học","a":"Lê Thụy Hồng Khả","w":600,"h":286},{"c":"950-006","b":1,"t":"Năm điều Bác Hồ dạy","a":"Dương Tuấn Minh","w":429,"h":600},{"c":"950-007","b":1,"t":"Tự miễn (Tự khuyên mình)","a":"Dương Tuấn Minh","w":421,"h":600},{"c":"950-009","b":1,"t":"Thứ vận tặng Thuỷ Vân đạo nhân","a":"Nguyễn Thị Hồng Hạnh","w":450,"h":600},{"c":"950-011","b":1,"t":"Đường Học","a":"Nguyễn Thiện Hân","w":600,"h":338},{"c":"950-012","b":1,"t":"Nguyên Khí Flow","a":"Trần Thị Tố Uyên","w":600,"h":412},{"c":"950-013","b":1,"t":"Tiếng Việt","a":"Lâm Ngọc Hân","w":408,"h":600},{"c":"950-014","b":1,"t":"Rùa thiêng gánh chở hồn dân tộc","a":"Nguyễn Thị Hồng Nhung","w":466,"h":600},{"c":"950-015","b":1,"t":"Văn Miếu Quốc Tử Giám","a":"Phạm Bảo Châu","w":399,"h":600},{"c":"950-016","b":1,"t":"Tôn sư trọng đạo","a":"Nguyễn Quỳnh Trâm","w":600,"h":443},{"c":"950-019","b":1,"t":"Văn dĩ tải đạo","a":"Phạm Thu Vân","w":450,"h":600},{"c":"950-020","b":1,"t":"Văn Miếu - Dấu xưa Quốc học","a":"Phạm Thu Vân","w":450,"h":600},{"c":"950-021","b":1,"t":"Nhất chi mai","a":"Phạm Thu Vân","w":600,"h":450},{"c":"950-023","b":1,"t":"Tri Ân thầy cô","a":"Nguyễn Thị Thanh","w":600,"h":513},{"c":"950-024","b":1,"t":"Nghìn năm đạo học","a":"Phạm Thị Bích Huyền","w":600,"h":378},{"c":"950-026","b":1,"t":"Nhân - Lễ - Nghĩa - Trí - Tín","a":"Phan Sỹ Cường","w":450,"h":600},{"c":"950-027","b":1,"t":"Dấu ấn Quốc Tử Giám - 950 năm đạo học","a":"Phan Sỹ Cường","w":600,"h":450},{"c":"950-028","b":1,"t":"Đò Chữ","a":"Phạm Thị Như Ý","w":600,"h":425},{"c":"950-029","b":1,"t":"Quê hương","a":"Hàn Minh Khôi","w":450,"h":600},{"c":"950-031","b":1,"t":"Khúc hát ru những em bé lớn trên lưng mẹ","a":"Phạm Hoàng Yến","w":437,"h":600},{"c":"950-032","b":1,"t":"Bài thơ “Nhớ Bắc”","a":"Lâm Nguyễn Bảo Ngọc","w":424,"h":600},{"c":"950-036","b":1,"t":"Đưa Con Thăm Văn Miếu","a":"Phan Ngân Anh","w":600,"h":450},{"c":"950-048","b":1,"t":"Lời hẹn với Văn Miếu","a":"Trần Thị Phương","w":450,"h":600},{"c":"950-051","b":1,"t":"Cánh rừng","a":"Vũ Phương Anh","w":450,"h":600},{"c":"950-008","b":2,"t":"Khuê Văn Các","a":"Vũ Thị Hà","w":600,"h":421},{"c":"950-022","b":2,"t":"Tri ân thầy cô","a":"Nguyễn Thị Thanh","w":337,"h":600},{"c":"950-034","b":2,"t":"Hiền tài là nguyên khí của quốc gia","a":"Bùi Thị Mỹ Ngân","w":600,"h":450},{"c":"950-038","b":2,"t":"950 năm Văn Miếu","a":"Hà Tố Uyên","w":450,"h":600},{"c":"950-040","b":2,"t":"Truyền thống Hiếu học và Tôn sư trọng đạo","a":"Nguyễn Phạm Bảo Linh","w":419,"h":600},{"c":"950-041","b":2,"t":"Kỉ niệm 950 năm Văn Miếu","a":"Nguyễn Diệp Chi","w":450,"h":600},{"c":"950-043","b":2,"t":"Nước Đại Việt ta","a":"Hà Tố Uyên","w":389,"h":600},{"c":"950-044","b":2,"t":"Nước Đại Việt ta","a":"Vũ Bảo Lan","w":413,"h":600},{"c":"950-045","b":2,"t":"Nước Đại Việt ta","a":"Hà Tố Uyên","w":600,"h":423},{"c":"950-046","b":2,"t":"Đạo học ngàn năm","a":"Nguyễn Diệp Chi","w":450,"h":600},{"c":"950-047","b":2,"t":"Ảnh Bác","a":"Phạm Hoàng Yến","w":450,"h":600}]</script>
+<script type="module">
+import * as THREE from 'three';
+import { Reflector } from 'three/addons/objects/Reflector.js';
+import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
+import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
+import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
+import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
+
+const WORKS = JSON.parse(document.getElementById('works').textContent);
+const BOARD = ['Bảng A · Hán Nôm', 'Bảng B · Thư pháp Quốc ngữ', 'Bảng C · Nét chữ Trẻ'];
+const canvas = document.getElementById('scene');
+let renderer;
+try { renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' }); }
+catch (e) { document.getElementById('nogl').style.display = 'flex'; throw e; }
+const small = Math.min(innerWidth, innerHeight) < 700;
+renderer.setPixelRatio(Math.min(devicePixelRatio, small ? 1.5 : 1.75));
+renderer.setSize(innerWidth, innerHeight);
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.05;
+
+// deterministic random so the scene looks the same for everyone
+let seed = 950; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+
+const scene = new THREE.Scene();
+const FOG = new THREE.Color('#5d5470');
+scene.fog = new THREE.Fog(FOG, 38, 150);
+const camera = new THREE.PerspectiveCamera(small ? 70 : 58, innerWidth / innerHeight, 0.1, 400);
+
+// ---------- sky: dusk gradient with a low warm sun ----------
+const sky = new THREE.Mesh(new THREE.SphereGeometry(300, 32, 16), new THREE.ShaderMaterial({
+  side: THREE.BackSide, depthWrite: false, fog: false,
+  uniforms: { sun: { value: new THREE.Vector3(-0.55, 0.08, -0.83).normalize() } },
+  vertexShader: 'varying vec3 v; void main(){ v = normalize(position); gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.); }',
+  fragmentShader: `varying vec3 v; uniform vec3 sun;
+    void main(){ float h = clamp(v.y, -0.2, 1.0);
+      vec3 top = vec3(0.10,0.13,0.27), mid = vec3(0.45,0.36,0.52), low = vec3(0.98,0.62,0.42);
+      vec3 c = mix(low, mid, smoothstep(0.0, 0.22, h)); c = mix(c, top, smoothstep(0.18, 0.75, h));
+      float s = max(dot(normalize(v), sun), 0.0);
+      c += vec3(1.0,0.72,0.45) * pow(s, 60.0) * 1.2 + vec3(1.0,0.55,0.35) * pow(s, 6.0) * 0.25;
+      gl_FragColor = vec4(c, 1.0); }`
+}));
+scene.add(sky);
+
+scene.add(new THREE.HemisphereLight('#d9c6e6', '#5a5038', 1.5));
+const sunLight = new THREE.DirectionalLight('#ffc38a', 1.6);
+sunLight.position.set(-60, 22, -90);
+scene.add(sunLight);
+
+// ---------- layout ----------
+const POND_R = 33, PATH_R = 38.5, WORK_R = 42.4;
+const water = new Reflector(new THREE.CircleGeometry(POND_R + 1, 96), {
+  textureWidth: Math.round(innerWidth * renderer.getPixelRatio() * 0.5),
+  textureHeight: Math.round(innerHeight * renderer.getPixelRatio() * 0.5),
+  color: new THREE.Color('#7d8a6c'), clipBias: 0.003
+});
+water.rotation.x = -Math.PI / 2; water.position.y = 0;
+scene.add(water);
+// thin murky film so the water reads green like the real Hồ Văn
+const film = new THREE.Mesh(new THREE.CircleGeometry(POND_R + 1, 96), new THREE.MeshBasicMaterial({ color: '#2f4a33', transparent: true, opacity: 0.32, depthWrite: false }));
+film.rotation.x = -Math.PI / 2; film.position.y = 0.01; scene.add(film);
+
+const stone = new THREE.MeshStandardMaterial({ color: '#b9ab96', roughness: 0.95 });
+const brick = new THREE.MeshStandardMaterial({ color: '#8e5a43', roughness: 0.9 });
+const grass = new THREE.MeshStandardMaterial({ color: '#46583a', roughness: 1 });
+const wood = new THREE.MeshStandardMaterial({ color: '#3b2419', roughness: 0.7 });
+const lacquer = new THREE.MeshStandardMaterial({ color: '#7a1a17', roughness: 0.55 });
+const tile = new THREE.MeshStandardMaterial({ color: '#5b3a2c', roughness: 0.8 });
+
+// low brick edge of the pond and the stone walkway
+const edge = new THREE.Mesh(new THREE.CylinderGeometry(POND_R + 1.6, POND_R + 1.6, 0.7, 128, 1, true), brick);
+edge.position.y = 0.1; scene.add(edge);
+const cap = new THREE.Mesh(new THREE.RingGeometry(POND_R + 1.0, POND_R + 1.9, 128), stone);
+cap.rotation.x = -Math.PI / 2; cap.position.y = 0.45; scene.add(cap);
+const walk = new THREE.Mesh(new THREE.RingGeometry(POND_R + 1.9, WORK_R + 1.6, 160), new THREE.MeshStandardMaterial({ color: '#b5ad9c', roughness: 1 }));
+walk.rotation.x = -Math.PI / 2; walk.position.y = 0.44; scene.add(walk);
+const lawn = new THREE.Mesh(new THREE.RingGeometry(WORK_R + 1.6, 160, 64), grass);
+lawn.rotation.x = -Math.PI / 2; lawn.position.y = 0.43; scene.add(lawn);
+
+// ---------- trees ----------
+const leafMats = ['#3d5a30', '#4a6a38', '#334d29', '#58783f'].map(c => new THREE.MeshStandardMaterial({ color: c, roughness: 1 }));
+const blob = new THREE.IcosahedronGeometry(1, 3);
+const trunkG = new THREE.CylinderGeometry(0.25, 0.4, 1, 6);
+function tree(x, z, s) {
+  const g = new THREE.Group();
+  const tr = new THREE.Mesh(trunkG, wood); tr.scale.set(s, 3.2 * s, s); tr.position.y = 1.6 * s; g.add(tr);
+  for (let i = 0; i < 9; i++) {
+    const m = new THREE.Mesh(blob, leafMats[(rnd() * 4) | 0]);
+    const r = (1.6 + rnd() * 1.6) * s; m.scale.set(r, r * (0.75 + rnd() * 0.3), r);
+    m.position.set((rnd() - .5) * 3.2 * s, (3.4 + rnd() * 2.4) * s, (rnd() - .5) * 3.2 * s);
+    g.add(m);
+  }
+  g.position.set(x, 0.4, z); scene.add(g);
+}
+for (let i = 0; i < 70; i++) {
+  const a = rnd() * Math.PI * 2, r = 55 + rnd() * 45;
+  tree(Math.cos(a) * r, Math.sin(a) * r, 1.1 + rnd() * 1.2);
+}
+// a few old trees leaning over the water, like the real banyans on the north bank
+for (let i = 0; i < 7; i++) { const a = -2.3 + i * 0.3; tree(Math.cos(a) * 55, Math.sin(a) * 55, 2.1); }
+
+// ---------- island with a small pavilion ----------
+const isle = new THREE.Mesh(new THREE.CylinderGeometry(6.5, 7.2, 0.8, 48), new THREE.MeshStandardMaterial({ color: '#6f6656', roughness: 1 }));
+isle.position.y = 0.05; scene.add(isle);
+function roof(w, y, lift) {
+  const g = new THREE.Group();
+  const shape = new THREE.Shape(); const h = w / 2;
+  shape.moveTo(-h - 0.6, 0); shape.quadraticCurveTo(-h * 0.6, 0.15, -h * 0.35, lift); shape.lineTo(h * 0.35, lift); shape.quadraticCurveTo(h * 0.6, 0.15, h + 0.6, 0); shape.lineTo(-h - 0.6, 0);
+  const geo = new THREE.ExtrudeGeometry(shape, { depth: w + 1.2, bevelEnabled: false }); geo.translate(0, 0, -(w + 1.2) / 2);
+  const a = new THREE.Mesh(geo, tile); const b = a.clone(); b.rotation.y = Math.PI / 2;
+  g.add(a, b); g.position.y = y;
+  const ridge = new THREE.Mesh(new THREE.BoxGeometry(w * 0.72, 0.18, 0.22), new THREE.MeshStandardMaterial({ color: '#c9a55a', roughness: 0.5, metalness: 0.4 }));
+  ridge.position.y = lift + 0.08; g.add(ridge);
+  return g;
+}
+const pav = new THREE.Group();
+const base = new THREE.Mesh(new THREE.BoxGeometry(6, 0.5, 6), stone); base.position.y = 0.7; pav.add(base);
+for (const x of [-2.4, 2.4]) for (const z of [-2.4, 2.4]) { const p = new THREE.Mesh(new THREE.CylinderGeometry(0.17, 0.2, 3.2, 10), lacquer); p.position.set(x, 2.55, z); pav.add(p); }
+pav.add(roof(5.6, 4.15, 1.25));
+const top = new THREE.Mesh(new THREE.BoxGeometry(2.4, 1.1, 2.4), lacquer); top.position.y = 5.7; pav.add(top);
+pav.add(roof(2.8, 6.25, 0.9));
+const lampIn = new THREE.PointLight('#ffb36b', 14, 14, 1.6); lampIn.position.y = 3; pav.add(lampIn);
+const glow = new THREE.Mesh(new THREE.SphereGeometry(0.42, 16, 12), new THREE.MeshBasicMaterial({ color: new THREE.Color(3, 2.1, 1.1) })); glow.position.y = 3.3; pav.add(glow);
+scene.add(pav);
+
+// ---------- lotus lanterns on the water ----------
+const petalShape = new THREE.Shape();
+petalShape.moveTo(0, 0); petalShape.bezierCurveTo(0.34, 0.18, 0.36, 0.7, 0, 1.08); petalShape.bezierCurveTo(-0.36, 0.7, -0.34, 0.18, 0, 0);
+const petalG = new THREE.ShapeGeometry(petalShape, 14);
+{ const p = petalG.attributes.position; for (let i = 0; i < p.count; i++) { const x = p.getX(i), y = p.getY(i); p.setZ(i, 0.55 * x * x + 0.12 * y * y); } petalG.computeVertexNormals(); }
+const petalM = [new THREE.MeshStandardMaterial({ color: '#f6a9c6', emissive: '#ff5f9a', emissiveIntensity: 1.8, roughness: 0.5, side: THREE.DoubleSide }),
+                new THREE.MeshStandardMaterial({ color: '#ffd1e2', emissive: '#ff8fb8', emissiveIntensity: 2.8, roughness: 0.5, side: THREE.DoubleSide })];
+const padM = new THREE.MeshStandardMaterial({ color: '#2f5a2c', roughness: 0.8, side: THREE.DoubleSide });
+const lotuses = [];
+function lotus(x, z, s, light) {
+  const g = new THREE.Group();
+  [[10, 0.55, 0], [8, 0.85, 0], [6, 1.15, 1]].forEach(([n, tilt, mi], layer) => {
+    for (let i = 0; i < n; i++) {
+      const p = new THREE.Mesh(petalG, petalM[mi]);
+      const a = (i / n) * Math.PI * 2 + layer * 0.3;
+      p.position.set(Math.cos(a) * 0.12, 0.05, Math.sin(a) * 0.12);
+      p.rotation.order = 'YXZ'; p.rotation.y = -a + Math.PI / 2; p.rotation.x = -(Math.PI / 2 - tilt * 1.1);
+      g.add(p);
+    }
+  });
+  const pad = new THREE.Mesh(new THREE.CircleGeometry(1.25, 20, 0.3, Math.PI * 1.85), padM); pad.rotation.x = -Math.PI / 2; pad.position.y = 0.02; g.add(pad);
+  if (light) { const l = new THREE.PointLight('#ff8fb8', 6 * s, 9 * s, 1.8); l.position.y = 0.6; g.add(l); }
+  g.scale.setScalar(s); g.position.set(x, 0.05, z); g.userData.ph = rnd() * 6.28;
+  scene.add(g); lotuses.push(g);
+}
+for (let i = 0; i < 18; i++) {
+  const a = rnd() * Math.PI * 2, r = 10 + rnd() * 19;
+  lotus(Math.cos(a) * r, Math.sin(a) * r, 1.3 + rnd() * 1.6, i < 7);
+}
+
+// ---------- walkway lamps ----------
+const lampG = new THREE.CylinderGeometry(0.12, 0.16, 0.9, 8), lampM = new THREE.MeshStandardMaterial({ color: '#2a1a14' });
+const bulbM = new THREE.MeshBasicMaterial({ color: new THREE.Color(1.9, 1.4, 0.8) });
+for (let i = 0; i < 48; i++) {
+  const a = (i / 48) * Math.PI * 2, r = POND_R + 2.4;
+  const post = new THREE.Mesh(lampG, lampM); post.position.set(Math.cos(a) * r, 0.9, Math.sin(a) * r); scene.add(post);
+  const bulb = new THREE.Mesh(new THREE.SphereGeometry(0.08, 10, 8), bulbM); bulb.position.set(Math.cos(a) * r, 1.4, Math.sin(a) * r); scene.add(bulb);
+}
+
+// ---------- works on easels around the pond ----------
+const loader = new THREE.TextureLoader();
+const frames = []; const artMeshes = [];
+const GAP_BOARD = 3; // empty slots before each board, for its sign
+const slots = WORKS.length + GAP_BOARD * 3;
+const STEP = (Math.PI * 2) / slots;
+const frameM = new THREE.MeshStandardMaterial({ color: '#2b1a12', roughness: 0.6 });
+const matM = new THREE.MeshStandardMaterial({ color: '#f7f2e8', roughness: 0.9 });
+function labelTex(title, author) {
+  const c = document.createElement('canvas'); c.width = 512; c.height = 150; const x = c.getContext('2d');
+  x.fillStyle = '#f3ecdf'; x.fillRect(0, 0, 512, 150);
+  x.fillStyle = '#231815'; x.textAlign = 'center';
+  x.font = 'italic 34px "Playfair Display", Georgia, serif';
+  let t = title; while (x.measureText(t).width > 470 && t.length > 4) t = t.slice(0, -2); if (t !== title) t = t.trimEnd() + '…';
+  x.fillText(t, 256, 62);
+  x.font = '600 20px "Be Vietnam Pro", sans-serif'; x.fillStyle = '#5e5650';
+  x.fillText((author || 'Tác giả đang cập nhật').toUpperCase(), 256, 108);
+  const tex = new THREE.CanvasTexture(c); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 4; return tex;
+}
+function signTex(text) {
+  const c = document.createElement('canvas'); c.width = 512; c.height = 768; const x = c.getContext('2d');
+  x.fillStyle = '#8f1a1a'; x.fillRect(0, 0, 512, 768);
+  x.strokeStyle = '#e2bd73'; x.lineWidth = 8; x.strokeRect(22, 22, 468, 724); x.lineWidth = 2; x.strokeRect(38, 38, 436, 692);
+  x.fillStyle = '#f6e3b8'; x.textAlign = 'center';
+  const [a, b] = text.split(' · ');
+  x.font = '600 34px "Be Vietnam Pro", sans-serif'; x.fillText(a.toUpperCase(), 256, 300);
+  x.font = '56px "Playfair Display", Georgia, serif';
+  const words = b.split(' '); let line = '', y = 400; const lines = [];
+  for (const w of words) { if (x.measureText(line + ' ' + w).width > 400) { lines.push(line); line = w; } else line = line ? line + ' ' + w : w; } lines.push(line);
+  lines.forEach((l, i) => x.fillText(l, 256, y + i * 70));
+  const tex = new THREE.CanvasTexture(c); tex.colorSpace = THREE.SRGBColorSpace; return tex;
+}
+const boardStart = [];
+let slot = 0, lastB = -1;
+const signs = [];
+WORKS.forEach((w, i) => {
+  if (w.b !== lastB) {
+    lastB = w.b; boardStart[w.b] = slot + 1;
+    const a = (slot + 1) * STEP;
+    const s = new THREE.Group();
+    const board = new THREE.Mesh(new THREE.PlaneGeometry(1.6, 2.4), new THREE.MeshStandardMaterial({ map: null, roughness: 0.8 }));
+    board.position.y = 2.1; s.add(board);
+    const back = new THREE.Mesh(new THREE.BoxGeometry(1.8, 2.6, 0.12), wood); back.position.set(0, 2.1, -0.08); s.add(back);
+    const leg = new THREE.Mesh(new THREE.BoxGeometry(0.14, 1.2, 0.14), wood); leg.position.y = 0.6; s.add(leg);
+    s.position.set(Math.cos(a) * WORK_R, 0.44, Math.sin(a) * WORK_R); s.lookAt(0, 0.44, 0);
+    scene.add(s); signs.push([board, BOARD[w.b]]);
+    slot += GAP_BOARD;
+  }
+  const a = slot * STEP; w.slot = slot; slot++;
+  const H = 1.5, W = Math.min(2.1, H * w.w / w.h), HH = W * w.h / w.w;
+  const g = new THREE.Group();
+  const fr = new THREE.Mesh(new THREE.BoxGeometry(W + 0.24, HH + 0.24, 0.08), frameM); fr.position.set(0, 1.25 + HH / 2, -0.03); g.add(fr);
+  const mat = new THREE.Mesh(new THREE.PlaneGeometry(W + 0.12, HH + 0.12), matM); mat.position.set(0, 1.25 + HH / 2, 0.015); g.add(mat);
+  const art = new THREE.Mesh(new THREE.PlaneGeometry(W, HH), new THREE.MeshStandardMaterial({ color: '#ddd', roughness: 0.85 }));
+  art.position.set(0, 1.25 + HH / 2, 0.02); art.userData.i = i; g.add(art); artMeshes.push(art);
+  for (const x of [-0.45, 0.45]) { const leg = new THREE.Mesh(new THREE.BoxGeometry(0.06, 1.3 + HH * 0.6, 0.06), wood); leg.position.set(x * Math.min(1, W), (1.3 + HH * 0.6) / 2, -0.12); leg.rotation.x = 0.06; g.add(leg); }
+  const lab = new THREE.Mesh(new THREE.PlaneGeometry(1.15, 0.34), new THREE.MeshStandardMaterial({ map: labelTex(w.t, w.a), roughness: 0.9 }));
+  lab.position.set(0, 0.95, 0.03); lab.rotation.x = -0.25; g.add(lab);
+  const spot = new THREE.Mesh(new THREE.CircleGeometry(1.3, 24), new THREE.MeshBasicMaterial({ color: '#ffcf86', transparent: true, opacity: 0.05, depthWrite: false }));
+  spot.rotation.x = -Math.PI / 2; spot.position.set(0, 0.02, 0.6); g.add(spot);
+  g.position.set(Math.cos(a) * WORK_R, 0.44, Math.sin(a) * WORK_R); g.lookAt(0, 0.44, 0);
+  scene.add(g); frames.push(g);
+});
+// warm lights spread along the gallery ring (few, for speed)
+for (let i = 0; i < 10; i++) { const a = (i / 10) * Math.PI * 2; const l = new THREE.PointLight('#ffd7a0', 16, 16, 1.6); l.position.set(Math.cos(a) * (WORK_R - 2.5), 4.2, Math.sin(a) * (WORK_R - 2.5)); scene.add(l); }
+
+// ---------- textures, loaded nearest first ----------
+const bar = document.getElementById('bar');
+let loaded = 0; const total = WORKS.length;
+function loadArt(i) {
+  return new Promise(res => loader.load(`/img/950/${WORKS[i].c}.webp`, t => {
+    t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = renderer.capabilities.getMaxAnisotropy();
+    artMeshes[i].material.map = t; artMeshes[i].material.color.set('#fff'); artMeshes[i].material.needsUpdate = true;
+    loaded++; bar.style.width = (loaded / total * 100) + '%'; res();
+  }, undefined, () => { loaded++; res(); }));
+}
+const firstBatch = [...Array(12).keys()];
+const fontsReady = document.fonts ? document.fonts.ready.catch(() => {}) : Promise.resolve();
+fontsReady.then(() => {
+  signs.forEach(([m, t]) => { m.material.map = signTex(t); m.material.color.set('#fff'); m.material.needsUpdate = true; });
+  frames.forEach((g, i) => { const lab = g.children.find(c => c.material && c.material.map && c.geometry.parameters && c.geometry.parameters.height === 0.34); if (lab) { lab.material.map.dispose(); lab.material.map = labelTex(WORKS[i].t, WORKS[i].a); } });
+});
+Promise.all(firstBatch.map(loadArt)).then(() => {
+  document.getElementById('loading').classList.add('done');
+  (async () => { for (let i = 12; i < total; i += 6) await Promise.all([...Array(Math.min(6, total - i)).keys()].map(k => loadArt(i + k))); })();
+});
+
+// ---------- post: soft bloom for the lanterns ----------
+const composer = new EffectComposer(renderer);
+composer.addPass(new RenderPass(scene, camera));
+const bloom = new UnrealBloomPass(new THREE.Vector2(innerWidth, innerHeight), 0.6, 0.55, 0.97);
+composer.addPass(bloom);
+composer.addPass(new OutputPass());
+
+// ---------- walking ----------
+let pos = (boardStart[0] - 0.6) * STEP, target = pos;   // angle along the path
+let yaw = 0, pitch = -0.04, yawT = 0.55, pitchT = -0.04; // yaw: 0 = along the path, + = toward the works
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+let idle = 0;
+function go(d) { target += d; idle = 0; }
+addEventListener('wheel', e => { if (!box.hidden) return; e.preventDefault(); go(e.deltaY * 0.00045 + e.deltaX * 0.00045); }, { passive: false });
+document.getElementById('next').onclick = () => go(STEP * 3);
+document.getElementById('prev').onclick = () => go(-STEP * 3);
+addEventListener('keydown', e => {
+  if (!box.hidden) return;
+  if (e.key === 'ArrowRight' || e.key === 'ArrowUp') go(STEP * 1.5);
+  if (e.key === 'ArrowLeft' || e.key === 'ArrowDown') go(-STEP * 1.5);
+});
+const boardBtns = [...document.querySelectorAll('.boards button')];
+boardBtns.forEach(b => b.onclick = () => { const s = boardStart[+b.dataset.b]; let t = (s + 1.5) * STEP; while (t < target - Math.PI) t += Math.PI * 2; while (t > target + Math.PI) t -= Math.PI * 2; target = t; yawT = 0.55; idle = 0; });
+
+let down = null, moved = 0;
+canvas.addEventListener('pointerdown', e => { down = { x: e.clientX, y: e.clientY, yaw: yawT, pitch: pitchT, t: target }; moved = 0; canvas.setPointerCapture(e.pointerId); idle = 0; });
+canvas.addEventListener('pointermove', e => {
+  if (!down) { hover(e); return; }
+  const dx = e.clientX - down.x, dy = e.clientY - down.y; moved = Math.max(moved, Math.hypot(dx, dy));
+  if (e.pointerType === 'touch') { target = down.t - dx * 0.0016; pitchT = THREE.MathUtils.clamp(down.pitch + dy * 0.002, -0.5, 0.35); }
+  else { yawT = THREE.MathUtils.clamp(down.yaw - dx * 0.0035, -1.9, 1.9); pitchT = THREE.MathUtils.clamp(down.pitch + dy * 0.0025, -0.5, 0.35); }
+});
+canvas.addEventListener('pointerup', e => { if (down && moved < 6) pick(e); down = null; });
+
+const ray = new THREE.Raycaster(), ndc = new THREE.Vector2();
+function hit(e) { ndc.set(e.clientX / innerWidth * 2 - 1, -(e.clientY / innerHeight) * 2 + 1); ray.setFromCamera(ndc, camera); const h = ray.intersectObjects(artMeshes, false)[0]; return h && h.distance < 18 ? h.object.userData.i : null; }
+function hover(e) { canvas.classList.toggle('hover', hit(e) !== null); }
+function pick(e) { const i = hit(e); if (i !== null) open(i); }
+
+// ---------- lightbox ----------
+const box = document.getElementById('box'), bImg = box.querySelector('img'), bT = box.querySelector('.cap .t'), bA = box.querySelector('.cap .a');
+let cur = 0;
+function show(i) { cur = (i + total) % total; const w = WORKS[cur]; bImg.src = `/img/950/${w.c}-lg.webp`; bImg.alt = w.t; bT.textContent = w.t; bA.textContent = (w.a || 'Tác giả đang cập nhật') + ' · ' + BOARD[w.b]; }
+function open(i) { show(i); box.hidden = false; box.querySelector('.x').focus(); }
+function close() { box.hidden = true; bImg.removeAttribute('src'); const s = WORKS[cur].slot; let t = s * STEP - 0.9 * STEP; while (t < target - Math.PI) t += Math.PI * 2; while (t > target + Math.PI) t -= Math.PI * 2; target = t; }
+box.querySelector('.x').onclick = close;
+box.querySelector('.pv').onclick = () => show(cur - 1);
+box.querySelector('.nx').onclick = () => show(cur + 1);
+addEventListener('keydown', e => { if (box.hidden) return; if (e.key === 'Escape') close(); if (e.key === 'ArrowLeft') show(cur - 1); if (e.key === 'ArrowRight') show(cur + 1); });
+
+// ---------- loop ----------
+const clock = new THREE.Clock();
+const fwd = new THREE.Vector3(), out = new THREE.Vector3(), look = new THREE.Vector3();
+function frame() {
+  const dt = Math.min(clock.getDelta(), 0.05), t = clock.elapsedTime;
+  idle += dt;
+  if (idle > 7 && !reduce && box.hidden && !down) target += dt * 0.012;   // drift slowly when nobody touches it
+  pos += (target - pos) * Math.min(1, dt * 3);
+  yaw += (yawT - yaw) * Math.min(1, dt * 4); pitch += (pitchT - pitch) * Math.min(1, dt * 4);
+  const x = Math.cos(pos) * PATH_R, z = Math.sin(pos) * PATH_R;
+  camera.position.set(x, 2.05 + Math.sin(t * 1.6) * 0.012, z);
+  fwd.set(-Math.sin(pos), 0, Math.cos(pos));          // along the path (counter-clockwise)
+  out.set(Math.cos(pos), 0, Math.sin(pos));           // toward the works
+  look.copy(fwd).multiplyScalar(Math.cos(yaw)).addScaledVector(out, Math.sin(yaw)).normalize();
+  look.y = Math.tan(pitch);
+  camera.lookAt(x + look.x, camera.position.y + look.y, z + look.z);
+  lotuses.forEach(l => { l.position.y = 0.05 + Math.sin(t * 0.9 + l.userData.ph) * 0.04; l.rotation.y += dt * 0.03; });
+  // which board are we at?
+  const sl = ((((pos / STEP) % slots) + slots) % slots);
+  let bi = 0; boardStart.forEach((s, k) => { if (sl >= s - 1.5) bi = k; }); if (sl > slots - 1.5) bi = 0;
+  boardBtns.forEach((b, k) => b.classList.toggle('on', k === bi));
+  composer.render();
+  requestAnimationFrame(frame);
+}
+frame();
+addEventListener('resize', () => {
+  camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix();
+  renderer.setSize(innerWidth, innerHeight); composer.setSize(innerWidth, innerHeight);
+  water.getRenderTarget().setSize(Math.round(innerWidth * renderer.getPixelRatio() * 0.5), Math.round(innerHeight * renderer.getPixelRatio() * 0.5));
+});
+</script>
+</body>
+</html>
