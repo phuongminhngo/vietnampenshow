@@ -10,69 +10,182 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400&family=Be+Vietnam+Pro:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root { --ink: #231815; --paper: #FAF6EE; --red: #A8141C; --gold: #E9C987; }
+:root { --ink: #231815; --muted: #6b605a; --paper: #FFFBF4; --line: #E3D8C8; --red: #A8141C; --gold: #C99A3A;
+  --shadow: 0 4px 14px rgba(40,20,20,.16); --disp: 'Playfair Display', Georgia, serif; }
 * { box-sizing: border-box; margin: 0; padding: 0; }
-html, body { height: 100%; overflow: hidden; background: #1a1d2b; color: var(--paper); font-family: 'Be Vietnam Pro', system-ui, sans-serif; }
+html, body { height: 100%; overflow: hidden; overscroll-behavior: none; background: #2a2636; color: var(--ink); font-family: 'Be Vietnam Pro', system-ui, sans-serif; }
+button { font: inherit; color: inherit; }
 canvas#scene { position: fixed; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; }
 @media (pointer: fine) {
   html { cursor: url("/img/cursor/pen.svg") 3 29, auto; }
-  a, button, canvas.hover { cursor: url("/img/cursor/pen-red.svg") 3 29, pointer !important; }
+  a, button, canvas.hover, [role="button"] { cursor: url("/img/cursor/pen-red.svg") 3 29, pointer !important; }
 }
-.ui { position: fixed; z-index: 5; pointer-events: none; }
-.ui > * { pointer-events: auto; }
-.top { top: 0; left: 0; right: 0; display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; padding: max(18px, env(safe-area-inset-top)) 22px 0; }
-.brand { text-decoration: none; color: var(--paper); text-shadow: 0 1px 12px rgba(0,0,0,.45); }
-.brand .k { display: block; font-size: 11px; font-weight: 600; letter-spacing: .28em; text-transform: uppercase; color: var(--gold); }
-.brand .t { display: block; font-family: 'Playfair Display', Georgia, serif; font-size: clamp(22px, 3vw, 34px); line-height: 1.1; margin-top: 4px; }
-.back { font-size: 12px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--paper); text-decoration: none; border: 1px solid rgba(250,246,238,.5); padding: 10px 14px; background: rgba(20,16,24,.35); backdrop-filter: blur(6px); white-space: nowrap; }
-.bottom { left: 0; right: 0; bottom: 0; display: flex; flex-direction: column; align-items: center; gap: 12px; padding: 0 16px max(18px, env(safe-area-inset-bottom)); }
-.boards { display: flex; gap: 6px; flex-wrap: wrap; justify-content: center; }
-.boards button, .walk button { font: inherit; font-size: 12px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--paper); background: rgba(20,16,24,.45); border: 1px solid rgba(250,246,238,.35); padding: 10px 14px; backdrop-filter: blur(6px); }
-.boards button.on { background: var(--paper); color: var(--ink); border-color: var(--paper); }
-.walk { display: flex; align-items: center; gap: 10px; }
-.walk button { width: 48px; height: 48px; padding: 0; font-size: 20px; letter-spacing: 0; }
-.hint .m { display: none; } @media (max-width: 640px) { .hint .m { display: inline; } }
-.hint { font-size: 13px; color: rgba(250,246,238,.85); text-shadow: 0 1px 8px rgba(0,0,0,.6); text-align: center; max-width: 420px; }
-.loading { position: fixed; inset: 0; z-index: 20; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; background: #1a1d2b; transition: opacity .8s ease; }
+.pnl { background: rgba(255,251,244,.96); border: 1.5px solid var(--line); box-shadow: var(--shadow); }
+
+/* top left: title card + contents */
+.side { position: fixed; z-index: 6; left: max(16px, env(safe-area-inset-left)); top: max(14px, env(safe-area-inset-top)); width: 270px; display: flex; flex-direction: column; gap: 10px; max-height: calc(100% - 130px); }
+.brand { border-radius: 16px; padding: 12px 14px; display: flex; align-items: center; gap: 12px; text-decoration: none; color: var(--ink); }
+.brand .ic { flex: none; width: 46px; height: 46px; border-radius: 10px; background: var(--red); color: #F6E3B8; display: grid; place-items: center; font-family: var(--disp); font-size: 22px; box-shadow: inset 0 0 0 2px var(--red), inset 0 0 0 4px #F6E3B8; }
+.brand b { display: block; font-family: var(--disp); font-weight: 500; font-size: 19px; line-height: 1.1; }
+.brand small { display: block; font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); margin-top: 3px; }
+.brand .menu { margin-left: auto; display: none; width: 38px; height: 38px; border-radius: 50%; border: 1.5px solid var(--line); background: #fff; font-size: 16px; }
+.toc { border-radius: 16px; padding: 10px; display: flex; flex-direction: column; min-height: 0; }
+.tabs { display: flex; gap: 6px; margin-bottom: 8px; }
+.tabs button { flex: 1; border: 0; border-radius: 10px; padding: 8px; font-size: 12px; font-weight: 600; letter-spacing: .06em; background: none; color: var(--muted); }
+.tabs button.on { background: var(--red); color: #fff; }
+.pane { overflow-y: auto; min-height: 0; padding: 2px 4px 4px; scrollbar-width: thin; }
+.pane[hidden] { display: none; }
+.grp + .grp { border-top: 1px solid var(--line); margin-top: 8px; padding-top: 8px; }
+.grp > button { width: 100%; display: flex; align-items: baseline; gap: 8px; border: 0; background: none; text-align: left; padding: 4px 2px; }
+.grp > button .n { font-family: var(--disp); color: var(--red); font-size: 18px; }
+.grp > button .h { font-size: 12px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; }
+.grp > button .s { display: block; font-size: 11px; color: var(--muted); letter-spacing: 0; text-transform: none; font-weight: 400; }
+.grp ol { list-style: none; margin: 4px 0 0 26px; }
+.grp ol[hidden] { display: none; }
+.grp li button { width: 100%; text-align: left; border: 0; background: none; padding: 5px 4px; border-bottom: 1px dotted var(--line); display: grid; gap: 1px; border-radius: 4px; }
+.grp li button:hover, .grp li button:focus-visible { background: #F6EEE2; outline: none; }
+.grp li b { font-family: var(--disp); font-style: italic; font-weight: 400; font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.grp li small { font-size: 10.5px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.legend h5 { font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--red); margin: 8px 0 4px; }
+.legend ul { list-style: none; }
+.legend li { display: flex; justify-content: space-between; gap: 10px; font-size: 12.5px; padding: 4px 0; border-bottom: 1px dotted var(--line); }
+.legend li span:first-child { font-weight: 600; }
+.legend li span:last-child { color: var(--muted); text-align: right; }
+
+/* top centre pill */
+.pill { position: fixed; z-index: 5; top: max(18px, env(safe-area-inset-top)); left: 50%; transform: translateX(-50%); border-radius: 999px; padding: 6px 6px 6px 18px; display: flex; align-items: center; gap: 12px; white-space: nowrap; font-size: 13px; }
+.pill b { font-weight: 600; color: var(--red); }
+.pill a { text-decoration: none; color: var(--ink); background: #F3E6D2; border-radius: 999px; padding: 8px 14px; font-size: 12px; font-weight: 600; }
+
+/* top right minimap */
+.mini { position: fixed; z-index: 5; right: max(16px, env(safe-area-inset-right)); top: max(14px, env(safe-area-inset-top)); width: 156px; height: 156px; border-radius: 50%; overflow: hidden; border: 3px solid #fff; box-shadow: var(--shadow), 0 0 0 1.5px var(--line); background: #44583a; }
+.mini canvas { width: 100%; height: 100%; display: block; }
+
+/* bottom right: compass, 2D, zoom */
+.gm { position: fixed; z-index: 5; right: max(16px, env(safe-area-inset-right)); bottom: calc(100px + env(safe-area-inset-bottom)); display: flex; flex-direction: column; align-items: center; gap: 10px; }
+.genav { position: relative; width: 96px; height: 96px; }
+.ring { position: absolute; inset: 0; border-radius: 50%; background: rgba(255,251,244,.96); border: 1.5px solid var(--line); box-shadow: var(--shadow); touch-action: none; }
+.ring::after { content: ""; position: absolute; inset: 22px; border-radius: 50%; border: 1px dashed rgba(35,24,21,.2); }
+.ring .n { position: absolute; left: 50%; top: 2px; transform: translateX(-50%); font-size: 11px; font-weight: 700; color: var(--red); }
+.ring .t { position: absolute; left: 50%; top: 50%; width: 2px; height: 7px; margin: -3.5px -1px; background: rgba(35,24,21,.35); transform: rotate(var(--r)) translateY(-41px); }
+.ga { position: absolute; width: 22px; height: 20px; display: grid; place-items: center; border: 0; border-radius: 6px; background: none; font-size: 10px; touch-action: none; }
+.ga:hover { background: rgba(168,20,28,.1); }
+.gu { left: 37px; top: 15px; } .gd { left: 37px; bottom: 15px; } .gl { left: 14px; top: 38px; } .gr { right: 14px; top: 38px; }
+.gmb { width: 44px; height: 44px; display: grid; place-items: center; border-radius: 50%; border: 1.5px solid var(--line); background: rgba(255,251,244,.96); font-size: 20px; box-shadow: var(--shadow); }
+.genav .gcomp { position: absolute; left: 28px; top: 28px; width: 40px; height: 40px; box-shadow: none; touch-action: none; }
+.g2d { font-size: 13px; font-weight: 700; }
+.gzoom { display: flex; flex-direction: column; background: rgba(255,251,244,.96); border: 1.5px solid var(--line); border-radius: 14px; overflow: hidden; box-shadow: var(--shadow); }
+.gzoom .gmb { border: 0; border-radius: 0; box-shadow: none; background: none; }
+.gzoom .gmb + .gmb { border-top: 1px solid var(--line); }
+:focus-visible { outline: 2px solid var(--red); outline-offset: 2px; }
+
+/* bottom carousel of places */
+.car { position: fixed; z-index: 5; left: 0; right: 0; bottom: 0; display: flex; gap: 10px; justify-content: center; overflow-x: auto; scroll-snap-type: x mandatory; padding: 10px 16px calc(12px + env(safe-area-inset-bottom)); scrollbar-width: none; }
+.car::-webkit-scrollbar { display: none; }
+.cc { flex: 0 0 232px; scroll-snap-align: center; border-radius: 18px; display: flex; align-items: center; gap: 6px; padding: 8px 8px 8px 10px; min-width: 0; transition: transform .2s, border-color .2s; }
+.cc.on { border-color: var(--red); transform: translateY(-4px); }
+.cc-go { flex: 1; min-width: 0; display: flex; align-items: center; gap: 10px; background: none; border: 0; padding: 0; text-align: left; }
+.cc-ic { flex: none; width: 46px; height: 46px; border-radius: 12px; display: grid; place-items: center; font-family: var(--disp); font-size: 22px; background: var(--red); color: #F6E3B8; box-shadow: inset 0 0 0 2px var(--red), inset 0 0 0 4px #F6E3B8; }
+.cc-ic.lake { background: #3e6a52; box-shadow: inset 0 0 0 2px #3e6a52, inset 0 0 0 4px #F6E3B8; }
+.cc-go span { min-width: 0; display: grid; line-height: 1.2; }
+.cc-go b { font-family: var(--disp); font-weight: 500; font-size: 17px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.cc-go small { font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.cc-in { flex: none; border: 0; border-radius: 999px; padding: 9px 12px; background: var(--red); color: #fff; font-size: 12px; font-weight: 600; white-space: nowrap; }
+
+/* walking bar */
+.inbar { position: fixed; z-index: 6; left: 50%; top: max(18px, env(safe-area-inset-top)); transform: translateX(-50%); border-radius: 999px; padding: 6px 16px 6px 6px; display: flex; align-items: center; gap: 12px; white-space: nowrap; }
+.inbar[hidden], .walk[hidden], .pill[hidden], .gm[hidden] { display: none; }
+.inbar button { border: 0; border-radius: 999px; padding: 9px 14px; background: var(--ink); color: #fff; font-size: 12px; font-weight: 600; }
+.inbar span { font-family: var(--disp); font-size: 17px; }
+.walk { position: fixed; z-index: 5; left: 50%; transform: translateX(-50%); bottom: calc(96px + env(safe-area-inset-bottom)); display: flex; align-items: center; gap: 10px; }
+.walk button { width: 48px; height: 48px; border-radius: 50%; font-size: 22px; }
+.walk p { font-size: 13px; color: #fff; text-shadow: 0 1px 8px rgba(0,0,0,.7); text-align: center; max-width: 360px; }
+
+.tip { position: fixed; z-index: 7; pointer-events: none; border-radius: 10px; padding: 6px 10px; font-size: 13px; transform: translate(-50%, calc(-100% - 14px)); white-space: nowrap; }
+.tip[hidden] { display: none; }
+.tip b { font-family: var(--disp); font-style: italic; font-weight: 400; }
+.tip small { display: block; font-size: 10.5px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+
+.loading { position: fixed; inset: 0; z-index: 20; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; background: #2a2636; color: #FFF6E8; transition: opacity .8s ease; }
 .loading.done { opacity: 0; pointer-events: none; }
-.loading .t { font-family: 'Playfair Display', Georgia, serif; font-size: 30px; }
-.loading .bar { width: 200px; height: 1px; background: rgba(250,246,238,.2); }
-.loading .bar i { display: block; height: 100%; width: 0; background: var(--gold); transition: width .2s; }
-.loading .s { font-size: 13px; color: rgba(250,246,238,.7); }
-.box { position: fixed; inset: 0; z-index: 30; background: rgba(18,14,16,.94); display: grid; grid-template-rows: 1fr auto; padding: 56px 16px 22px; }
+.loading .t { font-family: var(--disp); font-size: 30px; }
+.loading .bar { width: 200px; height: 1px; background: rgba(255,246,232,.2); }
+.loading .bar i { display: block; height: 100%; width: 0; background: #E9C987; transition: width .2s; }
+.loading .s { font-size: 13px; opacity: .7; }
+.box { position: fixed; inset: 0; z-index: 30; background: rgba(18,14,16,.94); color: #FAF6EE; display: grid; grid-template-rows: 1fr auto; padding: 56px 16px 22px; }
 .box[hidden] { display: none; }
 .box figure { min-height: 0; display: flex; align-items: center; justify-content: center; }
 .box img { max-width: min(100%, 1400px); max-height: 100%; object-fit: contain; background: #fff; padding: 10px; }
 .box .cap { text-align: center; padding-top: 16px; display: flex; flex-direction: column; gap: 4px; }
-.box .cap .t { font-family: 'Playfair Display', Georgia, serif; font-style: italic; font-size: clamp(20px, 2.4vw, 26px); }
+.box .cap .t { font-family: var(--disp); font-style: italic; font-size: clamp(20px, 2.4vw, 26px); }
 .box .cap .a { font-size: 13px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: #D8D2C8; }
-.box button { position: absolute; background: none; border: 0; color: var(--paper); font: inherit; min-width: 48px; min-height: 48px; font-size: 28px; }
+.box > button { position: absolute; background: none; border: 0; color: #FAF6EE; min-width: 48px; min-height: 48px; font-size: 28px; }
 .box .x { top: 8px; right: 12px; } .box .pv { left: 8px; top: 50%; } .box .nx { right: 8px; top: 50%; }
-.nogl { position: fixed; inset: 0; display: none; align-items: center; justify-content: center; text-align: center; padding: 24px; z-index: 40; background: #1a1d2b; }
-@media (max-width: 640px) { .hint { font-size: 12px; } .hint .d { display: none; } .back { padding: 8px 10px; font-size: 11px; } .boards button { padding: 8px 9px; font-size: 10px; letter-spacing: .06em; } .boards button .l { display: none; } }
+.nogl { position: fixed; inset: 0; display: none; align-items: center; justify-content: center; text-align: center; padding: 24px; z-index: 40; background: #2a2636; color: #fff; }
+
+@media (max-width: 1100px) { .pill .wide { display: none; } }
+@media (max-width: 900px) {
+  .pill { display: none; }
+  .car { justify-content: flex-start; }
+  .car::before, .car::after { content: ""; flex: 0 0 calc(50vw - 140px); }
+}
+@media (max-width: 760px) {
+  .side { width: auto; right: calc(16px + 92px); }
+  .brand .menu { display: grid; place-items: center; }
+  .toc { display: none; max-height: 58vh; }
+  .side.open .toc { display: flex; }
+  .mini { width: 84px; height: 84px; }
+  .gzoom { display: none; }
+  .gm { bottom: calc(94px + env(safe-area-inset-bottom)); }
+  .genav { transform: scale(.85); transform-origin: bottom right; }
+  .cc { flex-basis: 250px; }
+  .walk p { display: none; }
+  .inbar { top: auto; bottom: calc(160px + env(safe-area-inset-bottom)); }
+}
+@media (prefers-reduced-motion: reduce) { .cc { transition: none; } }
 </style>
 <script type="importmap">{ "imports": { "three": "/vendor/three/three.module.js", "three/addons/": "/vendor/three/addons/" } }</script>
 </head>
 <body>
-<canvas id="scene" aria-label="Không gian 3D Hồ Văn với 95 tác phẩm"></canvas>
+<canvas id="scene" aria-label="Hồ Văn 3D: kéo để di chuyển, cuộn hoặc chụm để phóng to, bấm vào tác phẩm để xem"></canvas>
 
-<div class="ui top">
-  <a class="brand" href="/2026.html#vinh-danh"><span class="k">Hồ Văn · Văn Miếu Quốc Tử Giám</span><span class="t">Triển lãm 950 Nét chữ</span></a>
-  <a class="back" href="/2026.html#vinh-danh">Về trang 2026</a>
-</div>
-
-<div class="ui bottom">
-  <div class="boards" role="group" aria-label="Đi tới bảng">
-    <button type="button" data-b="0">Bảng A<span class="l"> · Hán Nôm</span></button>
-    <button type="button" data-b="1">Bảng B<span class="l"> · Thư pháp Quốc ngữ</span></button>
-    <button type="button" data-b="2">Bảng C<span class="l"> · Nét chữ Trẻ</span></button>
-  </div>
-  <div class="walk">
-    <button type="button" id="prev" aria-label="Đi lùi">‹</button>
-    <p class="hint" id="hint"><span class="d">Cuộn hoặc bấm ‹ › để dạo quanh hồ. Kéo để nhìn xung quanh, bấm</span><span class="m">Vuốt để dạo quanh hồ, chạm</span> vào tác phẩm để xem lớn.</p>
-    <button type="button" id="next" aria-label="Đi tiếp">›</button>
+<div class="side" id="side">
+  <div class="brand pnl"><span class="ic" aria-hidden="true">筆</span><a href="/2026.html#vinh-danh" style="text-decoration:none;color:inherit"><b>Triển lãm 950 Nét chữ</b><small>Hồ Văn · Văn Miếu</small></a><button class="menu" id="bmenu" aria-expanded="false" aria-controls="toc" aria-label="Mục lục">☰</button></div>
+  <div class="toc pnl" id="toc">
+    <div class="tabs" role="tablist"><button type="button" class="on" data-p="pl">Mục lục</button><button type="button" data-p="pg">Cách xem</button></div>
+    <div class="pane" id="pl"></div>
+    <div class="pane legend" id="pg" hidden>
+      <h5>Chuột</h5><ul><li><span>Kéo</span><span>di chuyển</span></li><li><span>Cuộn</span><span>phóng to, thu nhỏ</span></li><li><span>Chuột phải + kéo</span><span>xoay, nghiêng</span></li><li><span>Bấm tác phẩm</span><span>xem lớn</span></li></ul>
+      <h5>Trackpad</h5><ul><li><span>Bấm và kéo</span><span>di chuyển</span></li><li><span>Chụm 2 ngón</span><span>phóng to, thu nhỏ</span></li><li><span>Shift + kéo</span><span>xoay, nghiêng</span></li></ul>
+      <h5>Cảm ứng</h5><ul><li><span>1 ngón</span><span>di chuyển</span></li><li><span>2 ngón</span><span>phóng to, xoay</span></li></ul>
+      <h5>Bàn phím</h5><ul><li><span id="kmove">Mũi tên · W A S D</span><span>di chuyển</span></li><li><span id="krot">Q · E</span><span>xoay</span></li><li><span>+ · −</span><span>phóng to, thu nhỏ</span></li></ul>
+      <h5>Khi dạo bộ</h5><ul><li><span>Cuộn · ‹ ›</span><span>đi dọc lối dạo</span></li><li><span>Kéo</span><span>nhìn quanh</span></li></ul>
+    </div>
   </div>
 </div>
+
+<div class="pill pnl" id="pill"><span><b>Vietnam Pen Show 2026</b><span class="wide"> · Hồ Văn, 05 &amp; 06.12</span></span><a href="/2026.html#vinh-danh">Về trang 2026</a></div>
+<div class="inbar pnl" id="inbar" hidden><button type="button" id="inexit">← Toàn cảnh hồ</button><span id="inname"></span></div>
+
+<div class="mini" id="mini" role="button" tabindex="0" aria-label="Bản đồ nhỏ: bấm để bay tới chỗ đó"><canvas id="minic" width="312" height="312"></canvas></div>
+
+<div class="gm" id="gm">
+  <div class="genav">
+    <div class="ring" id="ring" title="Kéo vòng để xoay"><span class="n">B</span><span class="t" style="--r:90deg"></span><span class="t" style="--r:180deg"></span><span class="t" style="--r:270deg"></span></div>
+    <button type="button" class="ga gu" data-t="-1" aria-label="Nghiêng lên">▲</button>
+    <button type="button" class="ga gl" data-r="-1" aria-label="Xoay trái">◀</button>
+    <button type="button" class="ga gr" data-r="1" aria-label="Xoay phải">▶</button>
+    <button type="button" class="ga gd" data-t="1" aria-label="Nghiêng xuống">▼</button>
+    <button type="button" class="gmb gcomp" id="bcomp" aria-label="La bàn: bấm để quay về hướng Bắc" title="Bấm để quay về hướng Bắc"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><g id="needle"><path d="M12 3l3.5 9h-7z" fill="#A8141C"/><path d="M12 21l3.5-9h-7z" fill="#9a9086"/></g></svg></button>
+  </div>
+  <button type="button" class="gmb g2d" id="b2d" aria-label="Chuyển giữa nhìn từ trên xuống và 3D">2D</button>
+  <div class="gzoom"><button type="button" class="gmb" id="zin" aria-label="Phóng to">+</button><button type="button" class="gmb" id="zout" aria-label="Thu nhỏ">−</button></div>
+</div>
+
+<div class="walk" id="walk" hidden><button type="button" class="pnl" id="prev" aria-label="Đi lùi">‹</button><p>Cuộn hoặc bấm ‹ › để đi dọc lối dạo, kéo để nhìn quanh.</p><button type="button" class="pnl" id="next" aria-label="Đi tiếp">›</button></div>
+
+<div class="car" id="car" role="list"></div>
+<div class="tip pnl" id="tip" hidden></div>
 
 <div class="loading" id="loading"><p class="t">Hồ Văn</p><div class="bar"><i id="bar"></i></div><p class="s">Đang thắp đèn hoa sen…</p></div>
 <div class="nogl" id="nogl"><p>Trình duyệt này chưa hỗ trợ 3D. <a href="/2026.html#vinh-danh" style="color:#E9C987">Xem 95 tác phẩm trên trang 2026</a>.</p></div>
@@ -96,23 +209,23 @@ import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 
 const WORKS = JSON.parse(document.getElementById('works').textContent);
 const BOARD = ['Bảng A · Hán Nôm', 'Bảng B · Thư pháp Quốc ngữ', 'Bảng C · Nét chữ Trẻ'];
-const canvas = document.getElementById('scene');
+const BSUB = ['Thư pháp Hán Nôm', 'Thư pháp chữ Quốc ngữ', 'Tác giả dưới 18 tuổi'];
+const $ = id => document.getElementById(id);
+const canvas = $('scene');
 let renderer;
 try { renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' }); }
-catch (e) { document.getElementById('nogl').style.display = 'flex'; throw e; }
+catch (e) { $('nogl').style.display = 'flex'; throw e; }
 const small = Math.min(innerWidth, innerHeight) < 700;
 renderer.setPixelRatio(Math.min(devicePixelRatio, small ? 1.5 : 1.75));
 renderer.setSize(innerWidth, innerHeight);
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
 renderer.toneMappingExposure = 1.05;
 
-// deterministic random so the scene looks the same for everyone
 let seed = 950; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
-
 const scene = new THREE.Scene();
-const FOG = new THREE.Color('#5d5470');
-scene.fog = new THREE.Fog(FOG, 38, 150);
-const camera = new THREE.PerspectiveCamera(small ? 70 : 58, innerWidth / innerHeight, 0.1, 400);
+const FOG = new THREE.Color('#6a5f78');
+scene.fog = new THREE.Fog(FOG, 90, 260);
+const camera = new THREE.PerspectiveCamera(small ? 62 : 50, innerWidth / innerHeight, 0.1, 700);
 
 // ---------- sky: dusk gradient with a low warm sun ----------
 const sky = new THREE.Mesh(new THREE.SphereGeometry(300, 32, 16), new THREE.ShaderMaterial({
@@ -161,7 +274,7 @@ const cap = new THREE.Mesh(new THREE.RingGeometry(POND_R + 1.0, POND_R + 1.9, 12
 cap.rotation.x = -Math.PI / 2; cap.position.y = 0.45; scene.add(cap);
 const walk = new THREE.Mesh(new THREE.RingGeometry(POND_R + 1.9, WORK_R + 1.6, 160), new THREE.MeshStandardMaterial({ color: '#b5ad9c', roughness: 1 }));
 walk.rotation.x = -Math.PI / 2; walk.position.y = 0.44; scene.add(walk);
-const lawn = new THREE.Mesh(new THREE.RingGeometry(WORK_R + 1.6, 160, 64), grass);
+const lawn = new THREE.Mesh(new THREE.RingGeometry(WORK_R + 1.6, 290, 64), grass);
 lawn.rotation.x = -Math.PI / 2; lawn.position.y = 0.43; scene.add(lawn);
 
 // ---------- trees ----------
@@ -343,79 +456,311 @@ const bloom = new UnrealBloomPass(new THREE.Vector2(innerWidth, innerHeight), 0.
 composer.addPass(bloom);
 composer.addPass(new OutputPass());
 
-// ---------- walking ----------
-let pos = (boardStart[0] - 0.6) * STEP, target = pos;   // angle along the path
-let yaw = 0, pitch = -0.04, yawT = 0.55, pitchT = -0.04; // yaw: 0 = along the path, + = toward the works
-const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+// ---------- board labels floating above each section (seen from the map) ----------
+const boardRange = [0, 1, 2].map(b => { const ws = WORKS.filter(w => w.b === b); return [ws[0].slot - 2, ws[ws.length - 1].slot]; });
+const boardMid = boardRange.map(([a, z]) => (a + z) / 2 * STEP);
+function tagTex(b) {
+  const c = document.createElement('canvas'); c.width = 1024; c.height = 256; const x = c.getContext('2d');
+  x.fillStyle = '#8f1a1a'; x.beginPath(); x.roundRect(8, 8, 1008, 240, 120); x.fill();
+  x.strokeStyle = '#e2bd73'; x.lineWidth = 6; x.beginPath(); x.roundRect(22, 22, 980, 212, 106); x.stroke();
+  x.fillStyle = '#f6e3b8'; x.textAlign = 'center';
+  const [a, t] = BOARD[b].split(' · ');
+  x.font = '600 50px "Be Vietnam Pro", sans-serif'; x.fillText(a.toUpperCase(), 512, 108);
+  x.font = '72px "Playfair Display", Georgia, serif'; x.fillText(t, 512, 192);
+  const tex = new THREE.CanvasTexture(c); tex.colorSpace = THREE.SRGBColorSpace; return tex;
+}
+const tags = [0, 1, 2].map(b => {
+  const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: tagTex(b), depthTest: false, transparent: true, fog: false }));
+  const a = boardMid[b]; sp.position.set(Math.cos(a) * (WORK_R + 2), 9, Math.sin(a) * (WORK_R + 2)); sp.scale.set(14, 3.5, 1); sp.renderOrder = 5;
+  scene.add(sp); return sp;
+});
+fontsReady.then(() => tags.forEach((sp, b) => { sp.material.map.dispose(); sp.material.map = tagTex(b); }));
+{ const ob = water.onBeforeRender; water.onBeforeRender = function (...args) { const v = tags.map(t => t.visible); tags.forEach(t => t.visible = false); ob.apply(this, args); tags.forEach((t, k) => t.visible = v[k]); }; }
+
+// ---------- camera: a map you can pan / rotate / tilt / zoom, or a walk along the path ----------
+// az: 0 means north (−z) is up on screen; tilt: 0 = straight down, ~1.3 = near the horizon
+const homeD = () => Math.min(165, Math.max(100, 96 / (2 * Math.tan(THREE.MathUtils.degToRad(camera.fov) / 2) * camera.aspect) * 1.05));
+const M = { x: 0, z: 0, d: homeD(), az: 0.35, tilt: 0.92 };
+const MT = { ...M };
+const LIM = { r: 58, dMin: 14, dMax: 170, tMin: 0.02, tMax: 1.32 };
+let mode = 'map';
+let W = { pos: 0, target: 0, yaw: 0.55, yawT: 0.55, pitch: -0.04, pitchT: -0.04, board: 0 };
+const camPos = new THREE.Vector3(), camLook = new THREE.Vector3();
+const wantPos = new THREE.Vector3(), wantLook = new THREE.Vector3();
+let flying = 1;                         // 0..1, eases the camera between modes
+const clampMap = () => {
+  const r = Math.hypot(MT.x, MT.z); if (r > LIM.r) { MT.x *= LIM.r / r; MT.z *= LIM.r / r; }
+  MT.d = THREE.MathUtils.clamp(MT.d, LIM.dMin, LIM.dMax); MT.tilt = THREE.MathUtils.clamp(MT.tilt, LIM.tMin, LIM.tMax);
+};
+function nearAz(a) { while (a - M.az > Math.PI) a -= 2 * Math.PI; while (a - M.az < -Math.PI) a += 2 * Math.PI; return a; }
+function flyTo(x, z, d, az, tilt) { MT.x = x; MT.z = z; if (d != null) MT.d = d; if (az != null) MT.az = nearAz(az); if (tilt != null) MT.tilt = tilt; clampMap(); idle = 0; }
+function home() { flyTo(0, 0, homeD(), 0.35, 0.92); }
+function lookAtBoard(b) { const a = boardMid[b]; const r = WORK_R + 1; flyTo(Math.cos(a) * r, Math.sin(a) * r, 30, Math.atan2(-Math.cos(a), -Math.sin(a)), 0.78); setActive(b + 1); }
+function lookAtWork(i) { const g = frames[i]; const a = Math.atan2(g.position.z, g.position.x); flyTo(g.position.x * 0.9, g.position.z * 0.9, 12, Math.atan2(-Math.cos(a), -Math.sin(a)), 1.12); }
+
+function enterWalk(b, slotAt) {
+  mode = 'walk'; flying = 0;
+  const s = slotAt != null ? slotAt : WORKS.find(w => w.b === b).slot - 0.6;
+  let t = s * STEP; W.pos = W.target = t; W.yaw = W.yawT = 0.55; W.pitch = W.pitchT = -0.04; W.board = b;
+  $('inname').textContent = BOARD[b]; $('inbar').hidden = false; $('walk').hidden = false; $('pill').hidden = true; $('gm').hidden = true;
+  setActive(b + 1);
+}
+function exitWalk() {
+  const a = W.pos, x = Math.cos(a) * (WORK_R - 5), z = Math.sin(a) * (WORK_R - 5);
+  mode = 'map'; flying = 0;
+  M.x = MT.x = x; M.z = MT.z = z; M.d = MT.d = 6; M.tilt = MT.tilt = 1.25; M.az = MT.az = Math.atan2(-Math.cos(a), -Math.sin(a));
+  flyTo(x, z, 40, null, 0.85);
+  $('inbar').hidden = true; $('walk').hidden = true; $('pill').hidden = false; $('gm').hidden = false;
+}
+$('inexit').onclick = exitWalk;
+
+// map vectors for the current azimuth
+const rightV = (az) => [Math.cos(az), -Math.sin(az)];
+const upV = (az) => [-Math.sin(az), -Math.cos(az)];
+function pan(dx, dy) {     // screen pixels
+  const k = 2 * MT.d * Math.tan(THREE.MathUtils.degToRad(camera.fov) / 2) / innerHeight;
+  const ky = k / Math.max(0.35, Math.cos(MT.tilt));
+  const [rx, rz] = rightV(MT.az), [ux, uz] = upV(MT.az);
+  MT.x -= rx * dx * k - ux * dy * ky; MT.z -= rz * dx * k - uz * dy * ky; clampMap();
+}
+const zoomBy = f => { MT.d *= f; clampMap(); idle = 0; };
+const rotBy = a => { MT.az += a; idle = 0; };
+const tiltBy = t => { MT.tilt += t; clampMap(); idle = 0; };
+
+// ---------- input ----------
 let idle = 0;
-function go(d) { target += d; idle = 0; }
-addEventListener('wheel', e => { if (!box.hidden) return; e.preventDefault(); go(e.deltaY * 0.00045 + e.deltaX * 0.00045); }, { passive: false });
-document.getElementById('next').onclick = () => go(STEP * 3);
-document.getElementById('prev').onclick = () => go(-STEP * 3);
-addEventListener('keydown', e => {
-  if (!box.hidden) return;
-  if (e.key === 'ArrowRight' || e.key === 'ArrowUp') go(STEP * 1.5);
-  if (e.key === 'ArrowLeft' || e.key === 'ArrowDown') go(-STEP * 1.5);
+const ptrs = new Map(); let drag = null, moved = 0;
+canvas.addEventListener('contextmenu', e => e.preventDefault());
+canvas.addEventListener('pointerdown', e => {
+  canvas.setPointerCapture(e.pointerId); ptrs.set(e.pointerId, { x: e.clientX, y: e.clientY }); idle = 0; moved = 0;
+  const rot = e.button === 2 || e.shiftKey;
+  drag = { x: e.clientX, y: e.clientY, rot, pinch: null };
+  if (ptrs.size === 2) { const [a, b] = [...ptrs.values()]; drag.pinch = { d: Math.hypot(a.x - b.x, a.y - b.y), ang: Math.atan2(b.y - a.y, b.x - a.x), md: MT.d, maz: MT.az, wt: W.target }; }
+  $('tip').hidden = true;
 });
-const boardBtns = [...document.querySelectorAll('.boards button')];
-boardBtns.forEach(b => b.onclick = () => { const s = boardStart[+b.dataset.b]; let t = (s + 1.5) * STEP; while (t < target - Math.PI) t += Math.PI * 2; while (t > target + Math.PI) t -= Math.PI * 2; target = t; yawT = 0.55; idle = 0; });
-
-let down = null, moved = 0;
-canvas.addEventListener('pointerdown', e => { down = { x: e.clientX, y: e.clientY, yaw: yawT, pitch: pitchT, t: target }; moved = 0; canvas.setPointerCapture(e.pointerId); idle = 0; });
 canvas.addEventListener('pointermove', e => {
-  if (!down) { hover(e); return; }
-  const dx = e.clientX - down.x, dy = e.clientY - down.y; moved = Math.max(moved, Math.hypot(dx, dy));
-  if (e.pointerType === 'touch') { target = down.t - dx * 0.0016; pitchT = THREE.MathUtils.clamp(down.pitch + dy * 0.002, -0.5, 0.35); }
-  else { yawT = THREE.MathUtils.clamp(down.yaw - dx * 0.0035, -1.9, 1.9); pitchT = THREE.MathUtils.clamp(down.pitch + dy * 0.0025, -0.5, 0.35); }
+  if (!ptrs.has(e.pointerId)) { hover(e); return; }
+  const prev = ptrs.get(e.pointerId); const dx = e.clientX - prev.x, dy = e.clientY - prev.y;
+  ptrs.set(e.pointerId, { x: e.clientX, y: e.clientY });
+  moved += Math.abs(dx) + Math.abs(dy);
+  if (ptrs.size === 2 && drag.pinch) {
+    const [a, b] = [...ptrs.values()]; const d = Math.hypot(a.x - b.x, a.y - b.y), ang = Math.atan2(b.y - a.y, b.x - a.x);
+    if (mode === 'map') { MT.d = drag.pinch.md * drag.pinch.d / Math.max(20, d); MT.az = drag.pinch.maz + (ang - drag.pinch.ang); clampMap(); }
+    return;
+  }
+  if (ptrs.size > 1) return;
+  if (mode === 'map') {
+    if (drag.rot) { MT.az -= dx * 0.006; MT.tilt -= dy * 0.005; clampMap(); }
+    else pan(dx, dy);
+  } else {
+    if (e.pointerType === 'touch') { W.target -= dx * 0.0016; W.pitchT = THREE.MathUtils.clamp(W.pitchT + dy * 0.002, -0.5, 0.35); }
+    else { W.yawT = THREE.MathUtils.clamp(W.yawT - dx * 0.0035, -1.9, 1.9); W.pitchT = THREE.MathUtils.clamp(W.pitchT + dy * 0.0025, -0.5, 0.35); }
+  }
 });
-canvas.addEventListener('pointerup', e => { if (down && moved < 6) pick(e); down = null; });
+const endPtr = e => { const wasClick = ptrs.size === 1 && moved < 7; ptrs.delete(e.pointerId); if (wasClick) pick(e); if (!ptrs.size) drag = null; };
+canvas.addEventListener('pointerup', endPtr);
+canvas.addEventListener('pointercancel', e => { ptrs.delete(e.pointerId); drag = null; });
+addEventListener('wheel', e => {
+  if (!$('box').hidden || e.target.closest('.toc, .car')) return;
+  e.preventDefault(); idle = 0;
+  if (mode === 'map') zoomBy(Math.exp(e.deltaY * (e.ctrlKey ? 0.01 : 0.0012)));
+  else W.target += (e.deltaY + e.deltaX) * 0.00045;
+}, { passive: false });
 
+// keys are read by position, so AZERTY gets ZQSD and QWERTY gets WASD
+const held = new Set();
+addEventListener('keydown', e => {
+  if (!$('box').hidden || e.target.closest('input, textarea')) return;
+  const c = e.code;
+  if (mode === 'walk') {
+    if (c === 'ArrowRight' || c === 'ArrowUp' || c === 'KeyD' || c === 'KeyW') W.target += STEP * 1.5;
+    if (c === 'ArrowLeft' || c === 'ArrowDown' || c === 'KeyA' || c === 'KeyS') W.target -= STEP * 1.5;
+    if (c === 'Escape') exitWalk();
+    return;
+  }
+  if (['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'KeyW', 'KeyA', 'KeyS', 'KeyD'].includes(c)) { held.add(c); e.preventDefault(); }
+  if (c === 'KeyQ') rotBy(-Math.PI / 8); if (c === 'KeyE') rotBy(Math.PI / 8);
+  if (c === 'KeyR') tiltBy(-0.15); if (c === 'KeyF') tiltBy(0.15);
+  if (e.key === '+' || e.key === '=') zoomBy(1 / 1.2); if (e.key === '-') zoomBy(1.2);
+});
+addEventListener('keyup', e => held.delete(e.code));
+if (navigator.keyboard && navigator.keyboard.getLayoutMap) navigator.keyboard.getLayoutMap().then(m => {
+  const g = k => (m.get(k) || '').toUpperCase(); $('kmove').textContent = 'Mũi tên · ' + ['KeyW', 'KeyA', 'KeyS', 'KeyD'].map(g).join(' '); $('krot').textContent = g('KeyQ') + ' · ' + g('KeyE');
+}).catch(() => {});
+
+// compass pad
+$('zin').onclick = () => zoomBy(1 / 1.35); $('zout').onclick = () => zoomBy(1.35);
+document.querySelectorAll('.ga').forEach(b => b.onclick = () => { if (b.dataset.r) rotBy(+b.dataset.r * Math.PI / 4); if (b.dataset.t) tiltBy(+b.dataset.t * 0.22); });
+$('bcomp').onclick = () => { MT.az = nearAz(0); idle = 0; };
+$('b2d').onclick = () => { if (MT.tilt > 0.2) { MT.tilt = 0.02; MT.az = nearAz(0); } else MT.tilt = 0.92; idle = 0; };
+{ const ring = $('ring'); let rg = null;
+  ring.addEventListener('pointerdown', e => { const r = ring.getBoundingClientRect(); rg = { cx: r.left + r.width / 2, cy: r.top + r.height / 2 }; rg.a = Math.atan2(e.clientY - rg.cy, e.clientX - rg.cx); ring.setPointerCapture(e.pointerId); });
+  ring.addEventListener('pointermove', e => { if (!rg) return; const a = Math.atan2(e.clientY - rg.cy, e.clientX - rg.cx); MT.az += a - rg.a; rg.a = a; idle = 0; });
+  ring.addEventListener('pointerup', () => rg = null); }
+
+// walking buttons
+$('next').onclick = () => { W.target += STEP * 3; idle = 0; };
+$('prev').onclick = () => { W.target -= STEP * 3; idle = 0; };
+
+// ---------- picking + tooltip ----------
 const ray = new THREE.Raycaster(), ndc = new THREE.Vector2();
-function hit(e) { ndc.set(e.clientX / innerWidth * 2 - 1, -(e.clientY / innerHeight) * 2 + 1); ray.setFromCamera(ndc, camera); const h = ray.intersectObjects(artMeshes, false)[0]; return h && h.distance < 18 ? h.object.userData.i : null; }
-function hover(e) { canvas.classList.toggle('hover', hit(e) !== null); }
-function pick(e) { const i = hit(e); if (i !== null) open(i); }
+function hit(x, y) { ndc.set(x / innerWidth * 2 - 1, -(y / innerHeight) * 2 + 1); ray.setFromCamera(ndc, camera); const h = ray.intersectObjects(artMeshes, false)[0]; return h ? h.object.userData.i : null; }
+let hovT = 0;
+function hover(e) {
+  if (e.pointerType !== 'mouse') return; const now = performance.now(); if (now - hovT < 50) return; hovT = now;
+  const i = hit(e.clientX, e.clientY); canvas.classList.toggle('hover', i !== null);
+  const tip = $('tip');
+  if (i === null) { tip.hidden = true; return; }
+  tip.innerHTML = `<b></b><small></small>`; tip.querySelector('b').textContent = WORKS[i].t; tip.querySelector('small').textContent = WORKS[i].a || 'Tác giả đang cập nhật';
+  tip.style.left = e.clientX + 'px'; tip.style.top = e.clientY + 'px'; tip.hidden = false;
+}
+function pick(e) { const i = hit(e.clientX, e.clientY); if (i !== null) open(i); }
 
 // ---------- lightbox ----------
-const box = document.getElementById('box'), bImg = box.querySelector('img'), bT = box.querySelector('.cap .t'), bA = box.querySelector('.cap .a');
+const box = $('box'), bImg = box.querySelector('img'), bT = box.querySelector('.cap .t'), bA = box.querySelector('.cap .a');
 let cur = 0;
 function show(i) { cur = (i + total) % total; const w = WORKS[cur]; bImg.src = `/img/950/${w.c}-lg.webp`; bImg.alt = w.t; bT.textContent = w.t; bA.textContent = (w.a || 'Tác giả đang cập nhật') + ' · ' + BOARD[w.b]; }
-function open(i) { show(i); box.hidden = false; box.querySelector('.x').focus(); }
-function close() { box.hidden = true; bImg.removeAttribute('src'); const s = WORKS[cur].slot; let t = s * STEP - 0.9 * STEP; while (t < target - Math.PI) t += Math.PI * 2; while (t > target + Math.PI) t -= Math.PI * 2; target = t; }
+function open(i) { show(i); box.hidden = false; $('tip').hidden = true; box.querySelector('.x').focus(); }
+function close() {
+  box.hidden = true; bImg.removeAttribute('src');
+  if (mode === 'walk') { let t = WORKS[cur].slot * STEP - 0.9 * STEP; while (t < W.target - Math.PI) t += Math.PI * 2; while (t > W.target + Math.PI) t -= Math.PI * 2; W.target = t; }
+  else lookAtWork(cur);
+}
 box.querySelector('.x').onclick = close;
 box.querySelector('.pv').onclick = () => show(cur - 1);
 box.querySelector('.nx').onclick = () => show(cur + 1);
 addEventListener('keydown', e => { if (box.hidden) return; if (e.key === 'Escape') close(); if (e.key === 'ArrowLeft') show(cur - 1); if (e.key === 'ArrowRight') show(cur + 1); });
 
+// ---------- contents panel ----------
+{ const pl = $('pl');
+  [0, 1, 2].forEach(b => {
+    const g = document.createElement('div'); g.className = 'grp';
+    const h = document.createElement('button'); h.type = 'button'; h.setAttribute('aria-expanded', false);
+    const [k, t] = BOARD[b].split(' · ');
+    h.innerHTML = `<span class="n">0${b + 1}</span><span class="h">${k} · ${t}<span class="s">${BSUB[b]}</span></span>`;
+    const ol = document.createElement('ol'); ol.hidden = true;
+    WORKS.forEach((w, i) => { if (w.b !== b) return; const li = document.createElement('li'); const bt = document.createElement('button'); bt.type = 'button';
+      bt.innerHTML = '<b></b><small></small>'; bt.querySelector('b').textContent = w.t; bt.querySelector('small').textContent = w.a || 'Tác giả đang cập nhật';
+      bt.onclick = () => { if (mode === 'walk') exitWalk(); lookAtWork(i); setTimeout(() => open(i), 700); if (innerWidth <= 760) toggleMenu(false); };
+      li.appendChild(bt); ol.appendChild(li); });
+    h.onclick = () => { const o = ol.hidden; document.querySelectorAll('.grp ol').forEach(x => x.hidden = true); document.querySelectorAll('.grp > button').forEach(x => x.setAttribute('aria-expanded', false)); ol.hidden = !o; h.setAttribute('aria-expanded', o); if (o) { if (mode === 'walk') exitWalk(); lookAtBoard(b); } };
+    g.append(h, ol); pl.appendChild(g);
+  });
+  document.querySelectorAll('.tabs button').forEach(t => t.onclick = () => { document.querySelectorAll('.tabs button').forEach(x => x.classList.toggle('on', x === t)); ['pl', 'pg'].forEach(id => $(id).hidden = id !== t.dataset.p); });
+}
+function toggleMenu(open) { const s = $('side'); const o = open ?? !s.classList.contains('open'); s.classList.toggle('open', o); $('bmenu').setAttribute('aria-expanded', o); }
+$('bmenu').onclick = () => toggleMenu();
+
+// ---------- carousel of places ----------
+const PLACES = [
+  { ic: '湖', lake: true, t: 'Toàn cảnh', s: 'Hồ Văn', go: home, btn: 'Xem ▸', inn: home },
+  ...[0, 1, 2].map(b => ({ ic: 'ABC'[b], t: BOARD[b].split(' · ')[1], s: BOARD[b].split(' · ')[0], go: () => { if (mode === 'walk') exitWalk(); lookAtBoard(b); }, btn: 'Vào xem ▸', inn: () => enterWalk(b) }))
+];
+const cards = PLACES.map((p, k) => {
+  const c = document.createElement('div'); c.className = 'cc pnl'; c.setAttribute('role', 'listitem');
+  c.innerHTML = `<button type="button" class="cc-go"><i class="cc-ic${p.lake ? ' lake' : ''}" aria-hidden="true"></i><span><b></b><small></small></span></button><button type="button" class="cc-in"></button>`;
+  c.querySelector('.cc-ic').textContent = p.ic; c.querySelector('b').textContent = p.t; c.querySelector('small').textContent = p.s; c.querySelector('.cc-in').textContent = p.btn;
+  c.querySelector('.cc-go').onclick = () => { if (k === 0 && mode === 'walk') exitWalk(); p.go(); setActive(k); };
+  c.querySelector('.cc-in').onclick = () => { if (k === 0 && mode === 'walk') exitWalk(); p.inn(); setActive(k); };
+  $('car').appendChild(c); return c;
+});
+let active = -1;
+function setActive(k) { if (k === active) return; active = k; cards.forEach((c, j) => c.classList.toggle('on', j === k)); if (innerWidth <= 900) cards[k].scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' }); }
+setActive(0);
+
+// ---------- minimap ----------
+const mc = $('minic'), mx = mc.getContext('2d'); const MS = mc.width, MR = 60, ms = (MS / 2) / MR;
+const mp = (x, z) => [MS / 2 + x * ms, MS / 2 + z * ms];
+const bCol = ['#c23a3a', '#d89a2c', '#5a8fd0'];
+function drawMini() {
+  mx.fillStyle = '#4a5e3d'; mx.fillRect(0, 0, MS, MS);
+  mx.fillStyle = '#b8ae9c'; mx.beginPath(); mx.arc(MS / 2, MS / 2, (WORK_R + 1.6) * ms, 0, 7); mx.fill();
+  mx.fillStyle = '#3f6a5a'; mx.beginPath(); mx.arc(MS / 2, MS / 2, (POND_R + 1) * ms, 0, 7); mx.fill();
+  mx.fillStyle = '#8a7f6c'; mx.beginPath(); mx.arc(MS / 2, MS / 2, 7 * ms, 0, 7); mx.fill();
+  mx.fillStyle = '#7a1a17'; mx.fillRect(MS / 2 - 3 * ms, MS / 2 - 3 * ms, 6 * ms, 6 * ms);
+  lotuses.forEach(l => { const [x, y] = mp(l.position.x, l.position.z); mx.fillStyle = '#ffb3cf'; mx.beginPath(); mx.arc(x, y, 3.5, 0, 7); mx.fill(); });
+  frames.forEach((g, i) => { const [x, y] = mp(g.position.x, g.position.z); mx.fillStyle = bCol[WORKS[i].b]; mx.fillRect(x - 2.5, y - 2.5, 5, 5); });
+  // what the camera is looking at
+  const gx = camera.position.x, gz = camera.position.z;
+  mx.save(); mx.strokeStyle = '#fff'; mx.fillStyle = 'rgba(255,255,255,.22)'; mx.lineWidth = 2.5;
+  if (mode === 'map') {
+    const [tx, ty] = mp(M.x, M.z); const span = Math.min(MR * 1.2, M.d * Math.tan(THREE.MathUtils.degToRad(camera.fov) / 2) * camera.aspect) * ms;
+    mx.translate(tx, ty); mx.rotate(-M.az); mx.beginPath(); mx.rect(-span, -span * 0.62, span * 2, span * 1.24); mx.fill(); mx.stroke();
+    mx.beginPath(); mx.moveTo(0, -span * 0.62 - 10); mx.lineTo(-7, -span * 0.62 - 2); mx.lineTo(7, -span * 0.62 - 2); mx.closePath(); mx.fillStyle = '#fff'; mx.fill();
+  } else {
+    const [x, y] = mp(gx, gz); const d = camLook.clone().sub(camera.position); const a = Math.atan2(d.z, d.x);
+    mx.translate(x, y); mx.rotate(a); mx.beginPath(); mx.moveTo(0, 0); mx.arc(0, 0, 40, -0.5, 0.5); mx.closePath(); mx.fill(); mx.beginPath(); mx.arc(0, 0, 7, 0, 7); mx.fillStyle = '#A8141C'; mx.fill(); mx.stroke();
+  }
+  mx.restore();
+}
+$('mini').addEventListener('click', e => {
+  const r = mc.getBoundingClientRect(); const x = ((e.clientX - r.left) / r.width * MS - MS / 2) / ms, z = ((e.clientY - r.top) / r.height * MS - MS / 2) / ms;
+  if (mode === 'walk') { const a = Math.atan2(z, x); let t = a; while (t < W.target - Math.PI) t += 2 * Math.PI; while (t > W.target + Math.PI) t -= 2 * Math.PI; W.target = t; return; }
+  flyTo(x, z, Math.min(MT.d, 50));
+});
+
 // ---------- loop ----------
-const clock = new THREE.Clock();
+let last = performance.now();
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const fwd = new THREE.Vector3(), out = new THREE.Vector3(), look = new THREE.Vector3();
-function frame() {
-  const dt = Math.min(clock.getDelta(), 0.05), t = clock.elapsedTime;
-  idle += dt;
-  if (idle > 7 && !reduce && box.hidden && !down) target += dt * 0.012;   // drift slowly when nobody touches it
-  pos += (target - pos) * Math.min(1, dt * 3);
-  yaw += (yawT - yaw) * Math.min(1, dt * 4); pitch += (pitchT - pitch) * Math.min(1, dt * 4);
-  const x = Math.cos(pos) * PATH_R, z = Math.sin(pos) * PATH_R;
-  camera.position.set(x, 2.05 + Math.sin(t * 1.6) * 0.012, z);
-  fwd.set(-Math.sin(pos), 0, Math.cos(pos));          // along the path (counter-clockwise)
-  out.set(Math.cos(pos), 0, Math.sin(pos));           // toward the works
-  look.copy(fwd).multiplyScalar(Math.cos(yaw)).addScaledVector(out, Math.sin(yaw)).normalize();
-  look.y = Math.tan(pitch);
-  camera.lookAt(x + look.x, camera.position.y + look.y, z + look.z);
-  lotuses.forEach(l => { l.position.y = 0.05 + Math.sin(t * 0.9 + l.userData.ph) * 0.04; l.rotation.y += dt * 0.03; });
-  // which board are we at?
-  const sl = ((((pos / STEP) % slots) + slots) % slots);
-  let bi = 0; boardStart.forEach((s, k) => { if (sl >= s - 1.5) bi = k; }); if (sl > slots - 1.5) bi = 0;
-  boardBtns.forEach((b, k) => b.classList.toggle('on', k === bi));
+let tAcc = 0, miniT = 0;
+camPos.set(0, 160, 140); camLook.set(0, 0, 0);
+function frame(now) {
+  const dt = Math.min((now - last) / 1000, 0.05); last = now; tAcc += dt; idle += dt;
+  // held keys pan the map
+  if (mode === 'map' && held.size) {
+    const sp = 600 * dt; let dx = 0, dy = 0;
+    if (held.has('ArrowLeft') || held.has('KeyA')) dx += sp; if (held.has('ArrowRight') || held.has('KeyD')) dx -= sp;
+    if (held.has('ArrowUp') || held.has('KeyW')) dy += sp; if (held.has('ArrowDown') || held.has('KeyS')) dy -= sp;
+    pan(dx, dy); idle = 0;
+  }
+  if (mode === 'map') {
+    if (idle > 10 && !reduce && box.hidden && !drag) MT.az += dt * 0.03;   // slow turn when nobody touches it
+    const k = Math.min(1, dt * 4.5);
+    for (const key of ['x', 'z', 'd', 'az', 'tilt']) M[key] += (MT[key] - M[key]) * k;
+    const st = Math.sin(M.tilt), ct = Math.cos(M.tilt);
+    wantPos.set(M.x + Math.sin(M.az) * st * M.d, Math.max(1.6, ct * M.d + 0.5), M.z + Math.cos(M.az) * st * M.d);
+    wantLook.set(M.x, 0.5, M.z);
+    // which place is in view
+    const r = Math.hypot(M.x, M.z);
+    if (M.d > 70 || r < 16) setActive(0); else { const a = ((Math.atan2(M.z, M.x) / STEP) % slots + slots) % slots; let b = 0; boardRange.forEach(([s], k) => { if (a >= s - 1) b = k; }); if (a > slots - 1.5) b = 0; setActive(b + 1); }
+  } else {
+    if (idle > 8 && !reduce && box.hidden && !drag) W.target += dt * 0.012;
+    W.pos += (W.target - W.pos) * Math.min(1, dt * 3);
+    W.yaw += (W.yawT - W.yaw) * Math.min(1, dt * 4); W.pitch += (W.pitchT - W.pitch) * Math.min(1, dt * 4);
+    const x = Math.cos(W.pos) * PATH_R, z = Math.sin(W.pos) * PATH_R;
+    wantPos.set(x, 2.05 + Math.sin(tAcc * 1.6) * 0.012, z);
+    fwd.set(-Math.sin(W.pos), 0, Math.cos(W.pos)); out.set(Math.cos(W.pos), 0, Math.sin(W.pos));
+    look.copy(fwd).multiplyScalar(Math.cos(W.yaw)).addScaledVector(out, Math.sin(W.yaw)).normalize(); look.y = Math.tan(W.pitch);
+    wantLook.set(x + look.x * 6, wantPos.y + look.y * 6, z + look.z * 6);
+    const sl = (((W.pos / STEP) % slots) + slots) % slots; let b = 0; boardRange.forEach(([s], k) => { if (sl >= s - 1) b = k; }); if (sl > slots - 1.5) b = 0;
+    if (b !== W.board) { W.board = b; $('inname').textContent = BOARD[b]; } setActive(b + 1);
+  }
+  // fly smoothly after a mode change, then follow tightly
+  flying = Math.min(1, flying + dt * 0.7);
+  const f = flying < 1 ? Math.min(1, dt * (1.5 + flying * 6)) : 1;
+  camPos.lerp(wantPos, f); camLook.lerp(wantLook, f);
+  camera.position.copy(camPos); camera.lookAt(camLook);
+  // haze scales with how far we stand
+  const dist = camPos.distanceTo(camLook);
+  scene.fog.near = mode === 'walk' ? 38 : Math.min(170, Math.max(40, dist * 0.9)); scene.fog.far = mode === 'walk' ? 150 : Math.min(275, Math.max(150, dist * 2.6));
+  tags.forEach(t => { t.visible = mode === 'map' && dist > 26; const s = THREE.MathUtils.clamp(dist / 100, 0.45, 1.3); t.scale.set(14 * s, 3.5 * s, 1); t.position.y = 6 + 6 * s; });
+  lotuses.forEach(l => { l.position.y = 0.05 + Math.sin(tAcc * 0.9 + l.userData.ph) * 0.04; l.rotation.y += dt * 0.03; });
+  $('needle').setAttribute('transform', `rotate(${(M.az * 180 / Math.PI).toFixed(1)} 12 12)`);
+  $('b2d').textContent = MT.tilt > 0.2 ? '2D' : '3D';
+  miniT += dt; if (miniT > 0.08) { miniT = 0; drawMini(); }
   composer.render();
   requestAnimationFrame(frame);
 }
-frame();
+requestAnimationFrame(frame);
 addEventListener('resize', () => {
   camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix();
   renderer.setSize(innerWidth, innerHeight); composer.setSize(innerWidth, innerHeight);
   water.getRenderTarget().setSize(Math.round(innerWidth * renderer.getPixelRatio() * 0.5), Math.round(innerHeight * renderer.getPixelRatio() * 0.5));
 });
+// deep links: #a, #b, #c open a board, #di-a etc. start walking there
+{ const h = location.hash.slice(1); const m = { a: 0, b: 1, c: 2 }; if (h in m) setTimeout(() => lookAtBoard(m[h]), 600); if (h.startsWith('di-') && h.slice(3) in m) setTimeout(() => enterWalk(m[h.slice(3)]), 600); }
 </script>
 </body>
 </html>
