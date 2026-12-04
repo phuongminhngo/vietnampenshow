@@ -316,6 +316,12 @@ button.edition[aria-expanded="true"] .toggle-icon::after { transform: rotate(0de
 .season-gallery a { display: block; }
 .season-gallery img { display: block; width: 100%; aspect-ratio: 3 / 2; object-fit: cover; border: 1px solid var(--ink); background: var(--tint); }
 @media (max-width: 520px) { .season-panel { padding: 16px; } }
+/* Fountain pen cursor (mouse and trackpad only; nib tip is the hotspot). Red pen over things you can click. */
+@media (pointer: fine) {
+  html { cursor: url("/img/cursor/pen.svg") 3 29, auto; }
+  a, button, [role="button"], summary, label, select, .piece, .brand { cursor: url("/img/cursor/pen-red.svg") 3 29, pointer !important; }
+  input, textarea, [contenteditable="true"] { cursor: text; }
+}
 </style>
 </head>
 <body>

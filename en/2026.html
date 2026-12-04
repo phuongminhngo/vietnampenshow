@@ -336,6 +336,12 @@ footer a { color: var(--muted); }
 
 :root { padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px); }
 body { margin: 0; }
+/* Fountain pen cursor (mouse and trackpad only; nib tip is the hotspot). Red pen over things you can click. */
+@media (pointer: fine) {
+  html { cursor: url("/img/cursor/pen.svg") 3 29, auto; }
+  a, button, [role="button"], summary, label, select, .piece, .brand { cursor: url("/img/cursor/pen-red.svg") 3 29, pointer !important; }
+  input, textarea, [contenteditable="true"] { cursor: text; }
+}
 </style>
 </head>
 <body>
