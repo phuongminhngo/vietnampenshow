@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Vietnam Pen Show</title>
+<title>Vietnam Pen Show, trang chính bản ghép</title>
 <meta name="description" content="Ngày hội thường niên của những người yêu bút và chữ viết, tại Hà Nội từ 2015.">
 <link rel="alternate" hreflang="vi" href="https://vietnampenshow.com/index.html">
 <link rel="alternate" hreflang="en" href="https://vietnampenshow.com/en/index.html">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400&family=Ballet:opsz@16..72&family=Be+Vietnam+Pro:wght@300;400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Playfair+Display:ital,wght@0,400;0,500;1,400&family=Ballet:opsz@16..72&family=Be+Vietnam+Pro:wght@300;400;600;700&display=swap" rel="stylesheet">
 <style>
 /* Layout: a printed invitation on white paper. Centered serif titles, Ballet script as section names, thin ink rules, red only for the current season. */
 :root {
@@ -349,6 +349,367 @@ button.edition[aria-expanded="true"] .toggle-icon::after { transform: rotate(0de
   a, button, [role="button"], summary, label, select, .piece, .brand { cursor: url("/img/cursor/pen-red.svg") 3 29, pointer !important; }
   input, textarea, [contenteditable="true"] { cursor: text; }
 }
+
+/* ===== Ghép từ bản thử Awsmd (05.12.2026): giữ font, mực và đỏ son của site; góc vuông, viền mực như bản in ===== */
+.aw-dark { background: var(--ink); color: var(--on-ink); }
+.aw-dark a { color: var(--on-ink); }
+.aw-dark .script { color: var(--on-ink); }
+.aw-dark .sub { color: var(--on-ink-muted); }
+.aw-head { font-family: var(--f-display); font-weight: 400; font-size: clamp(30px, 4.6vw, 58px); line-height: 1.18; text-wrap: balance; max-width: 19em; }
+.aw-head .thumb { display: inline-block; width: clamp(70px, 8vw, 124px); height: clamp(38px, 4.4vw, 62px); border-radius: 999px; overflow: hidden; vertical-align: -0.14em; margin-inline: .06em; border: 1px solid currentColor; }
+.aw-head .thumb img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.aw-head em { color: var(--red); }
+.aw-dark .aw-head em { color: #E8A0A0; }
+.aw-svc { width: 100%; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1px solid #5a4d48; border-left: 1px solid #5a4d48; margin-top: 56px; text-align: left; }
+.aw-svc article { border-right: 1px solid #5a4d48; border-bottom: 1px solid #5a4d48; padding: 30px 26px; display: flex; flex-direction: column; gap: 12px; min-height: 250px; transition: background .3s; }
+.aw-svc article:hover { background: #2f2320; }
+.aw-svc .n { display: flex; justify-content: space-between; font-family: var(--f-display); font-style: italic; font-size: 36px; line-height: 1; }
+.aw-svc .n span:last-child { font-style: normal; font-size: 20px; color: var(--on-ink-muted); }
+.aw-svc h3 { font-weight: 700; font-size: 15px; letter-spacing: .06em; text-transform: uppercase; line-height: 1.4; }
+.aw-svc p { font-size: 15px; font-weight: 300; color: var(--on-ink-muted); }
+.aw-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: auto; }
+.aw-tags span { font-size: 12px; padding: 5px 10px; border: 1px solid currentColor; border-radius: 999px; white-space: nowrap; }
+.aw-svc .aw-tags span { color: var(--on-ink-muted); }
+@media (max-width: 900px) { .aw-svc { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .aw-svc { grid-template-columns: 1fr; } .aw-svc article { min-height: 0; } }
+
+.aw-ticker { overflow: hidden; border-bottom: 1px solid var(--ink); padding-block: clamp(22px, 3.5vw, 44px); background: var(--paper); }
+.aw-ticker .track { display: flex; width: max-content; animation: aw-slide 48s linear infinite; }
+.aw-ticker span { font-family: var(--f-display); font-size: clamp(52px, 9vw, 136px); line-height: 1; white-space: nowrap; padding-right: .35em; }
+.aw-ticker i { color: var(--red); }
+@keyframes aw-slide { to { transform: translateX(-50%); } }
+
+.aw-prog { width: 100%; display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.3fr); gap: clamp(24px, 4vw, 56px); text-align: left; align-items: start; }
+.aw-zones { border-top: 1px solid var(--ink); }
+.aw-zones div { display: flex; gap: 16px; align-items: baseline; padding: 16px 0; border-bottom: 1px solid var(--rule-soft); }
+.aw-zones b { flex: none; width: 2.2em; font-family: var(--f-display); font-style: italic; font-weight: 400; font-size: 26px; line-height: 1; color: var(--red); }
+.aw-zones h3 { font-weight: 700; font-size: 15px; letter-spacing: .06em; text-transform: uppercase; }
+.aw-zones p { font-size: 15px; font-weight: 300; color: var(--muted); }
+.aw-tabs { display: flex; flex-wrap: wrap; border: 1.5px solid var(--ink); width: fit-content; max-width: 100%; }
+.aw-tabs button { min-height: 48px; padding: 0 20px; font: inherit; font-weight: 600; font-size: 13px; letter-spacing: .08em; text-transform: uppercase; background: var(--paper); color: var(--ink); border: 0; cursor: pointer; }
+.aw-tabs button + button { border-left: 1.5px solid var(--ink); }
+.aw-tabs button[aria-selected="true"] { background: var(--ink); color: var(--on-ink); }
+.aw-day { background: var(--paper); border: 1px solid var(--ink); border-top: 0; padding: clamp(20px, 3vw, 32px); animation: aw-fade .5s ease; }
+@keyframes aw-fade { from { opacity: 0; transform: translateY(8px); } }
+.aw-day h3 { font-weight: 700; font-size: 18px; }
+.aw-day .q { font-family: var(--f-display); font-style: italic; font-size: 22px; margin: 2px 0 14px; color: var(--red); }
+.aw-slot { display: grid; grid-template-columns: 9.5em minmax(0, 1fr); gap: 16px; padding: 11px 0; border-top: 1px solid var(--rule-soft); }
+.aw-slot time { font-weight: 700; font-size: 15px; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.aw-slot small { display: block; color: var(--muted); font-weight: 300; font-size: 14px; }
+.aw-slot.hl div { font-weight: 700; color: var(--red); }
+@media (max-width: 860px) { .aw-prog { grid-template-columns: 1fr; } }
+@media (max-width: 440px) { .aw-slot { grid-template-columns: 1fr; gap: 2px; } }
+
+.aw-world { width: 100%; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; text-align: left; }
+.aw-topic { position: relative; min-height: 240px; display: flex; flex-direction: column; overflow: hidden; border: 1px solid var(--ink); background: var(--tint); text-decoration: none; transition: transform .35s cubic-bezier(.2,.7,.2,1), box-shadow .35s cubic-bezier(.2,.7,.2,1); }
+.aw-topic.big { grid-column: span 2; grid-row: span 2; }
+.aw-topic img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 1.1s cubic-bezier(.2,.7,.2,1); }
+.aw-topic .bar { position: relative; margin: auto 10px 10px; background: var(--paper); border: 1px solid var(--ink); padding: 12px 14px; display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+.aw-topic .bar i { display: block; font-family: var(--f-display); color: var(--red); font-size: 15px; }
+.aw-topic .bar h3 { font-weight: 600; font-size: 16px; line-height: 1.3; }
+.aw-topic.big .bar h3 { font-family: var(--f-display); font-weight: 400; font-size: 24px; }
+.aw-topic .bar p { font-size: 14px; font-weight: 300; color: var(--muted); margin-top: 4px; }
+.aw-topic .go { flex: none; width: 38px; height: 38px; display: grid; place-items: center; background: var(--ink); color: var(--on-ink); transition: background .3s, transform .3s; }
+@media (hover: hover) {
+  .aw-topic:hover { transform: translate(-4px, -4px); box-shadow: 6px 6px 0 var(--ink); }
+  .aw-topic:hover img { transform: scale(1.06); }
+  .aw-topic:hover .go { background: var(--red); transform: rotate(45deg); }
+}
+@media (max-width: 900px) { .aw-world { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 520px) { .aw-world { grid-template-columns: 1fr; } .aw-topic.big { grid-column: auto; grid-row: auto; min-height: 300px; } }
+
+
+/* ===== Mùa 2026 dạng tạp chí: lật từng trang đôi (trên điện thoại: từng trang đơn) ===== */
+.mg-sec { background: var(--tint); border-bottom: 1px solid var(--ink); overflow: hidden; }
+.mg-sec .mg-top { padding-block: 72px 8px; }
+.mg-bar { display: flex; align-items: center; justify-content: center; gap: 14px; flex-wrap: wrap; }
+.mg-bar button { width: 48px; height: 48px; border: 1.5px solid var(--ink); background: var(--paper); color: var(--ink); font-size: 18px; cursor: pointer; }
+.mg-bar button:hover { background: var(--ink); color: var(--on-ink); }
+.mg-bar button:disabled { opacity: .3; cursor: default; background: var(--paper); color: var(--ink); }
+.mg-count { min-width: 9em; text-align: center; font-size: 13px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; font-variant-numeric: tabular-nums; }
+.mg-track { position: relative; display: flex; gap: 48px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; padding: 28px max(6vw, 24px) 64px; outline: none; }
+.mg-track::-webkit-scrollbar { display: none; }
+.mg-spread { flex: none; width: min(1180px, 100%, calc((100svh - 190px) * 1.6)); min-width: 300px; aspect-ratio: 8 / 5; display: grid; grid-template-columns: 1fr 1fr; scroll-snap-align: center; position: relative; box-shadow: 0 28px 50px rgba(35,24,21,.28), 0 2px 0 rgba(35,24,21,.15); }
+.mg-spread::after { content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 4;
+  background: linear-gradient(90deg, transparent 46%, rgba(35,24,21,.10) 49%, rgba(35,24,21,.28) 50%, rgba(255,255,255,.12) 50.4%, transparent 54%); }
+.mg-pg { position: relative; container-type: inline-size; padding: 8cqi 7.5cqi 10cqi; display: flex; flex-direction: column; gap: 2.4cqi; background: #F7F2E8; color: var(--ink); min-width: 0; }
+.mg-pg.mg-red { background: var(--red); color: #fff; }
+.mg-pg.mg-green { background: #2E4636; color: #F7F2E8; }
+.mg-pg.mg-black { background: #1C1513; color: #F7F2E8; }
+.mg-pg.mg-dots { background: radial-gradient(circle, rgba(35,24,21,.85) 1.3px, transparent 1.6px) 0 0 / 20px 20px, #F7F2E8; }
+.mg-pg.mg-photo { padding: 0; }
+.mg-pg .fill { position: absolute; inset: 0; overflow: hidden; }
+.mg-pg .fill img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.mg-folio { position: absolute; left: 7.5cqi; right: 7.5cqi; bottom: 3.6cqi; display: flex; justify-content: space-between; font-size: clamp(9px, 1.7cqi, 11px); font-weight: 600; letter-spacing: .14em; text-transform: uppercase; opacity: .7; z-index: 2; }
+.mg-k { font-size: clamp(10px, 1.9cqi, 12px); font-weight: 600; letter-spacing: .16em; text-transform: uppercase; }
+.mg-t { font-family: var(--f-display); font-weight: 400; font-size: clamp(28px, 8cqi, 58px); line-height: 1.02; text-wrap: balance; }
+.mg-t i { color: var(--red); }
+.mg-red .mg-t i, .mg-black .mg-t i, .mg-green .mg-t i { color: inherit; }
+.mg-s { font-family: var(--f-script); font-size: clamp(36px, 9cqi, 66px); line-height: 1.1; }
+.mg-q { font-family: var(--f-display); font-style: italic; font-size: clamp(17px, 3.6cqi, 24px); line-height: 1.35; }
+.mg-p { font-size: clamp(13px, 2.4cqi, 15.5px); line-height: 1.6; font-weight: 300; }
+.mg-p b { font-weight: 600; }
+.mg-rule { height: 1px; background: currentColor; opacity: .5; border: 0; margin: 0; }
+
+/* bìa */
+.mg-cover { color: #fff; justify-content: flex-start; }
+.mg-cover .mg-lines { margin-top: auto; }
+.mg-cover::before { content: ""; position: absolute; inset: 0; z-index: 1; background: linear-gradient(180deg, rgba(20,12,10,.7), rgba(20,12,10,.15) 38%, rgba(20,12,10,0) 55%, rgba(20,12,10,.75)); }
+.mg-cover > :not(.fill) { position: relative; z-index: 2; }
+.mg-mast { font-family: var(--f-display); font-size: clamp(30px, 10.5cqi, 74px); line-height: .9; letter-spacing: .01em; text-align: center; }
+.mg-issue { display: flex; justify-content: space-between; font-size: clamp(9px, 1.8cqi, 12px); font-weight: 600; letter-spacing: .16em; text-transform: uppercase; border-block: 1px solid rgba(255,255,255,.7); padding-block: 1.2cqi; }
+.mg-lines { display: grid; gap: 1.6cqi; }
+.mg-lines p { font-family: var(--f-display); font-size: clamp(15px, 3.6cqi, 25px); line-height: 1.2; }
+.mg-lines p small { display: block; font-family: var(--f-body); font-size: clamp(10px, 1.9cqi, 12px); font-weight: 600; letter-spacing: .14em; text-transform: uppercase; opacity: .85; }
+
+/* lời ngỏ */
+.mg-round { float: right; width: 34cqi; aspect-ratio: 3 / 4; border-radius: 999px 999px 0 0; overflow: hidden; margin: 0 0 2cqi 3cqi; border: 1px solid var(--ink); }
+.mg-round img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.mg-sign { font-family: var(--f-script); font-size: clamp(28px, 6.5cqi, 44px); margin-top: auto; }
+
+/* mục lục */
+.mg-toc { list-style: none; padding: 0; margin: 2cqi 0 0; display: grid; border-top: 1px solid rgba(247,242,232,.5); }
+.mg-toc button { width: 100%; display: grid; grid-template-columns: 4.2em minmax(0, 1fr); gap: 3cqi; align-items: baseline; text-align: left; padding: 2.6cqi 0; background: none; border: 0; border-bottom: 1px solid rgba(247,242,232,.5); color: inherit; font: inherit; cursor: pointer; min-height: 44px; }
+.mg-toc b { font-family: var(--f-display); font-weight: 400; font-style: italic; font-size: clamp(22px, 5cqi, 36px); line-height: 1; }
+.mg-toc span { font-family: var(--f-display); font-size: clamp(16px, 3.6cqi, 24px); line-height: 1.2; }
+.mg-toc small { display: block; font-family: var(--f-body); font-size: clamp(12px, 2.2cqi, 14px); font-weight: 300; opacity: .8; margin-top: 2px; }
+.mg-toc button:hover span { text-decoration: underline; text-underline-offset: 4px; }
+.mg-stripes { position: absolute; inset: 0; padding: 6cqi; background: repeating-linear-gradient(90deg, #2E4636 0 3.2cqi, #F7F2E8 3.2cqi 6.4cqi); }
+.mg-stripes figure { margin: 0; height: 100%; background: #F7F2E8; padding: 2.4cqi 2.4cqi 0; display: flex; flex-direction: column; }
+.mg-stripes img { flex: 1; min-height: 0; width: 100%; object-fit: cover; display: block; }
+.mg-stripes figcaption { padding: 2cqi 0; font-family: var(--f-display); font-style: italic; font-size: clamp(13px, 2.6cqi, 17px); text-align: center; }
+
+/* năm không gian */
+.mg-zones { display: grid; gap: 0; border-top: 1px solid var(--ink); margin-top: 1cqi; }
+.mg-zones div { display: grid; grid-template-columns: 2.4em minmax(0, 1fr); gap: 2.4cqi; padding: 2.1cqi 0; border-bottom: 1px solid var(--rule-soft); }
+.mg-zones b { font-family: var(--f-display); font-style: italic; font-weight: 400; color: var(--red); font-size: clamp(18px, 4cqi, 28px); line-height: 1; }
+.mg-zones h3 { font-size: clamp(12px, 2.2cqi, 14px); font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+.mg-zones p { font-size: clamp(13px, 2.3cqi, 15px); font-weight: 300; color: var(--muted); }
+.mg-grid { position: absolute; inset: 6cqi 6cqi 10cqi; display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1.25fr 1fr; gap: 2.6cqi; }
+.mg-grid figure { margin: 0; display: flex; flex-direction: column; min-height: 0; }
+.mg-grid img { flex: 1; min-height: 0; width: 100%; object-fit: cover; display: block; border: 1px solid var(--ink); }
+.mg-grid figcaption { font-size: clamp(10px, 1.9cqi, 12px); color: var(--muted); padding-top: 1cqi; }
+
+/* chương trình */
+.mg-rows { display: grid; border-top: 1px solid currentColor; }
+.mg-rows div { display: grid; grid-template-columns: 8.2em minmax(0, 1fr); gap: 2.6cqi; padding: 1.7cqi 0; border-bottom: 1px solid rgba(255,255,255,.35); font-size: clamp(12.5px, 2.35cqi, 15px); line-height: 1.4; }
+.mg-cream .mg-rows div, .mg-pg:not(.mg-red):not(.mg-green):not(.mg-black) .mg-rows div { border-bottom-color: var(--rule-soft); }
+.mg-rows time { font-weight: 700; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.mg-rows .hl { font-weight: 700; }
+.mg-note { margin-top: auto; font-family: var(--f-script); font-size: clamp(26px, 6cqi, 42px); line-height: 1.1; color: var(--red); }
+
+/* 950 nét chữ */
+.mg-box { background: #F7F2E8; border: 1px solid var(--ink); padding: 4.6cqi; display: flex; flex-direction: column; gap: 2.2cqi; }
+.mg-box .logo { width: 62cqi; max-width: 100%; display: block; margin: 0 auto 1cqi; mix-blend-mode: multiply; }
+.mg-boards { display: grid; gap: 0; border-top: 1px solid var(--ink); }
+.mg-boards div { padding: 1.7cqi 0; border-bottom: 1px solid var(--rule-soft); font-size: clamp(12.5px, 2.25cqi, 14.5px); font-weight: 300; line-height: 1.45; }
+.mg-boards b { font-weight: 700; }
+.mg-pol { position: absolute; background: #fff; padding: 2.4cqi 2.4cqi 0; box-shadow: 0 10px 22px rgba(0,0,0,.35); transform: rotate(var(--r, 0deg)); width: var(--w, 46cqi); z-index: 1; }
+.mg-pol::before { content: ""; position: absolute; top: -2.2cqi; left: 50%; width: 15cqi; height: 4.4cqi; transform: translateX(-50%) rotate(-3deg); background: rgba(240,232,205,.75); box-shadow: 0 1px 2px rgba(0,0,0,.15); }
+.mg-pol img { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; }
+.mg-pol figcaption { color: var(--ink); font-family: var(--f-script); font-size: clamp(18px, 4.2cqi, 28px); text-align: center; padding: 1cqi 0 1.6cqi; line-height: 1.2; }
+.mg-hand { position: absolute; left: 7.5cqi; right: 7.5cqi; bottom: 11cqi; font-family: var(--f-script); font-size: clamp(28px, 7cqi, 50px); line-height: 1.15; z-index: 2; }
+.mg-stamp { position: absolute; right: 8cqi; top: 8cqi; width: 19cqi; aspect-ratio: 1; border-radius: 50%; border: 2px solid var(--red); color: var(--red); display: grid; place-items: center; text-align: center; font-family: var(--f-display); font-size: clamp(16px, 4.4cqi, 30px); line-height: 1; transform: rotate(-12deg); z-index: 2; background: rgba(28,21,19,.6); }
+.mg-stamp small { display: block; font-family: var(--f-body); font-size: clamp(8px, 1.5cqi, 10px); letter-spacing: .14em; font-weight: 700; margin-top: .4em; }
+
+/* thông tin: vé */
+.mg-ticket { position: relative; border: 1.5px solid var(--ink); background: var(--paper); display: grid; grid-template-columns: minmax(0, 1fr) 24cqi; margin-top: 1cqi; }
+.mg-ticket > div { padding: 4cqi; display: grid; gap: 1.8cqi; align-content: start; }
+.mg-ticket > div + div { border-left: 2px dashed var(--ink); text-align: center; align-content: center; }
+.mg-ticket::before, .mg-ticket::after { content: ""; position: absolute; right: calc(24cqi - 2.2cqi); width: 4.4cqi; height: 4.4cqi; border-radius: 50%; background: #F7F2E8; border: 1.5px solid var(--ink); }
+.mg-ticket::before { top: -2.4cqi; } .mg-ticket::after { bottom: -2.4cqi; }
+.mg-ticket dl { margin: 0; display: grid; gap: 1.4cqi; }
+.mg-ticket dt { font-size: clamp(9px, 1.7cqi, 11px); font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+.mg-ticket dd { margin: 0; font-size: clamp(13px, 2.4cqi, 15px); font-weight: 600; line-height: 1.35; }
+.mg-ticket .big { font-family: var(--f-display); font-size: clamp(22px, 5.4cqi, 38px); line-height: 1; }
+.mg-pg .btns { justify-content: flex-start; margin-top: auto; }
+.mg-pg .btn.sm { min-height: 44px; }
+
+@media (max-width: 760px) {
+  .mg-track { gap: 14px; padding-inline: 7vw; scroll-padding-inline: 7vw; }
+  .mg-spread { display: contents; }
+  .mg-spread::after { display: none; }
+  .mg-pg { flex: none; width: 86vw; min-height: 560px; scroll-snap-align: center; box-shadow: 0 18px 36px rgba(35,24,21,.25); padding: 30px 24px 48px; gap: 12px; }
+  .mg-pg.mg-photo { padding: 0; }
+  .mg-folio { left: 24px; right: 24px; bottom: 16px; }
+  .mg-mast { font-size: 44px; }
+  .mg-ticket { grid-template-columns: 1fr; }
+  .mg-ticket > div + div { border-left: 0; border-top: 2px dashed var(--ink); }
+  .mg-ticket::before, .mg-ticket::after { display: none; }
+  .mg-rows div { grid-template-columns: 1fr; gap: 2px; }
+}
+@media (prefers-reduced-motion: reduce) { .mg-track { scroll-behavior: auto; } }
+
+/* Trang trượt lên để lộ footer */
+main { position: relative; z-index: 2; background: var(--paper); border-bottom: 1.5px solid var(--ink); box-shadow: 0 24px 48px rgba(35, 24, 21, .16); }
+footer.aw-foot { overflow: hidden; position: sticky; bottom: 0; z-index: 1; border-top: 0; background: var(--tint); padding: clamp(56px, 7vw, 96px) 0 24px; }
+footer.aw-foot .wrap { display: block; padding-block: 0; color: var(--ink); font-size: 15px; }
+.aw-foot .grid { display: grid; grid-template-columns: minmax(0, 1.4fr) repeat(2, minmax(0, 1fr)); gap: 28px; }
+.aw-foot .script { font-size: clamp(36px, 4.6vw, 52px); line-height: 1.2; }
+.aw-foot h4 { margin: 0 0 10px; font-size: 12px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+.aw-foot nav { display: flex; flex-direction: column; gap: 0; }
+.aw-foot nav a { color: var(--ink); text-decoration: none; padding: 6px 0; }
+.aw-foot nav a:hover { color: var(--red); }
+.aw-foot .word { font-family: var(--f-display); font-size: clamp(34px, 7.6vw, 112px); line-height: .95; letter-spacing: .01em; margin-top: 48px; white-space: nowrap; }
+.aw-foot .end { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--ink); font-size: 14px; color: var(--muted); }
+@media (max-width: 700px) { .aw-foot .grid { grid-template-columns: 1fr 1fr; } .aw-foot .grid > :first-child { grid-column: 1 / -1; } .aw-foot .word { white-space: normal; } }
+@media (max-height: 640px) { footer.aw-foot { position: static; } }
+@media (prefers-reduced-motion: reduce) { .aw-ticker .track, .aw-col { animation: none; } .aw-day { animation: none; } }
+
+/* ===== Kiểu tạp chí nghệ thuật (05.12.2026): đầu trang PEN SHOW, chữ giãn rộng, ghi chú viết tay, số liệu, chữ đỏ cuối trang ===== */
+.tc-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.tc-track { display: block; width: 100%; margin: 0; font-size: clamp(9px, 1vw, 13px); font-weight: 600; letter-spacing: .9em; text-transform: uppercase; text-align: justify; text-align-last: justify; white-space: nowrap; overflow: hidden; }
+
+.tc-hero { position: relative; background: #FFEFAE; padding: 26px max(24px, 4vw) 30px; overflow: hidden; }
+.tc-word { --m: clamp(70px, 9.5vw, 150px); position: relative; display: flex; justify-content: space-between; align-items: center; margin: var(--m) 0; font-family: 'Anton', Impact, 'Arial Narrow', sans-serif; color: var(--red); font-size: clamp(96px, 23.5vw, 420px); line-height: .82; text-transform: uppercase; user-select: none; }
+.tc-w { display: block; will-change: transform; }
+.tc-frame { position: absolute; left: 50%; top: 50%; z-index: 2; width: clamp(150px, 19vw, 300px); aspect-ratio: 9 / 18.5; transform: translate(-50%, -50%); display: flex; flex-direction: column; overflow: hidden; background: #fff; color: var(--ink); font-family: var(--f-body); line-height: 1.4; text-transform: none; border: 3px solid var(--ink); border-radius: clamp(22px, 2.6vw, 38px); box-shadow: 0 30px 60px -20px rgba(80,20,20,.35); animation: tc-rise 1.2s cubic-bezier(.2,.7,.2,1) both .2s; }
+.tc-frame::before { content: ""; position: absolute; top: 8px; left: 50%; z-index: 3; width: 32%; height: 14px; transform: translateX(-50%); background: var(--ink); border-radius: 99px; }
+.tc-fbar { display: flex; justify-content: space-between; padding: 28px 12px 8px; font-size: 8px; font-weight: 700; letter-spacing: .12em; }
+.tc-frame .slideshow { flex: 1; aspect-ratio: auto; margin: 0 8px; border: 0; border-radius: 10px; }
+.tc-frame .ss-arrow { display: none !important; }
+.tc-frame .ss-nav { bottom: 4px; gap: 0; }
+.tc-frame .ss-dot { width: 16px; height: 20px; }
+.tc-frame .ss-dot::before { width: 5px; height: 5px; }
+.tc-fcap { display: flex; flex-direction: column; gap: 3px; padding: 10px 12px 14px; text-decoration: none; color: var(--ink); }
+.tc-fcap b { font-family: 'Anton', Impact, sans-serif; font-weight: 400; font-size: clamp(16px, 1.6vw, 24px); line-height: 1; }
+.tc-fcap span { font-size: 8px; color: var(--muted); letter-spacing: .08em; text-transform: uppercase; }
+.tc-fcap i { align-self: flex-start; margin-top: 6px; font-style: normal; font-size: 8px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; border: 1px solid var(--ink); border-radius: 99px; padding: 4px 9px; }
+.tc-fcap:hover i { background: var(--red); border-color: var(--red); color: #fff; }
+@keyframes tc-rise { from { opacity: 0; transform: translate(-50%, -40%) rotate(-4deg); } to { opacity: 1; transform: translate(-50%, -50%); } }
+.tc-th { position: absolute; z-index: 1; width: clamp(48px, 5.4vw, 84px); display: flex; flex-direction: column; gap: 5px; text-decoration: none; font-family: var(--f-body); line-height: 1.3; }
+.tc-th img { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; filter: grayscale(1) contrast(1.05); transition: filter .4s, transform .4s; }
+.tc-th:hover img { filter: none; transform: scale(1.08) rotate(-3deg); }
+.tc-th span { font-size: 9px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.tc-th.r { align-items: flex-end; text-align: right; }
+.tc-foot { display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 12px 24px; }
+.tc-hero .script { font-size: clamp(30px, 3.4vw, 48px); line-height: 1.15; text-align: left; }
+.tc-hero .tagline { max-width: 34ch; font-size: 13px; font-weight: 400; letter-spacing: .02em; color: var(--muted); text-align: right; }
+.tc-hero .btns { justify-content: flex-start; margin-top: 18px; }
+#su-menh .pillars.tc-track { font-size: 12px; }
+
+.tc-note { position: absolute; z-index: 1; font-family: var(--f-script); color: #A39891; font-size: clamp(24px, 2.6vw, 36px); line-height: 1.2; white-space: nowrap; pointer-events: none; }
+.aw-dark .tc-note { color: #8F807A; }
+main > section { position: relative; }
+
+.tc-stats-sec { padding-block: clamp(56px, 7vw, 96px); }
+.tc-stats { display: grid; grid-template-columns: 1.25fr repeat(3, minmax(0, 1fr)); border-top: 1px solid var(--ink); border-bottom: 1px solid var(--ink); }
+.tc-stats > div { display: flex; flex-direction: column; gap: 8px; padding: clamp(22px, 3vw, 36px) clamp(16px, 2vw, 26px); border-right: 1px solid var(--ink); }
+.tc-stats > div:last-child { border-right: 0; }
+.tc-stats .big { font-family: var(--f-display); color: var(--red); font-size: clamp(88px, 11vw, 160px); line-height: .85; font-variant-numeric: tabular-nums; }
+.tc-stats .n { font-family: var(--f-display); font-size: clamp(40px, 4.4vw, 62px); line-height: 1; font-variant-numeric: tabular-nums; }
+.tc-stats p { font-size: 14px; font-weight: 300; color: var(--muted); max-width: 30ch; }
+
+.aw-foot .word { font-family: 'Anton', Impact, 'Arial Narrow', sans-serif; color: var(--red); text-transform: uppercase; font-size: clamp(48px, 10.6vw, 148px); line-height: .9; letter-spacing: 0; }
+
+@media (max-width: 760px) {
+  .tc-note { display: none; }
+  .tc-stats { grid-template-columns: 1fr 1fr; }
+  .tc-stats > div:first-child { grid-column: 1 / -1; border-right: 0; border-bottom: 1px solid var(--ink); }
+  .tc-stats > div:nth-child(3) { border-right: 0; }
+  .tc-stats > div:nth-child(4) { grid-column: 1 / -1; border-right: 0; border-top: 1px solid var(--ink); }
+}
+@media (max-width: 640px) {
+  .tc-track { letter-spacing: .32em; }
+  .tc-word { --m: 112px; }
+  .tc-frame { width: 31vw; border-width: 2px; border-radius: 18px; }
+  .tc-frame::before { top: 5px; height: 8px; }
+  .tc-fbar { padding: 18px 7px 5px; font-size: 6px; }
+  .tc-frame .slideshow { margin: 0 5px; border-radius: 6px; }
+  .tc-fcap { padding: 6px 7px 9px; }
+  .tc-fcap b { font-size: 12px; }
+  .tc-fcap span, .tc-fcap i { display: none; }
+  .tc-th.in { display: none; }
+  .tc-th span { font-size: 8px; }
+  .tc-hero .tagline { text-align: left; }
+}
+@media (prefers-reduced-motion: reduce) { .tc-frame { animation: none; } .tc-w { transform: none !important; } }
+
+/* Khung ảnh ngang cho hero: máy tính xách tay hoặc bảng LED (thay điện thoại, vì ảnh sự kiện đều là ảnh ngang) */
+.tc-frame.laptop, .tc-frame.led { width: clamp(250px, 34vw, 560px); aspect-ratio: auto; overflow: visible; background: none; border: 0; border-radius: 0; box-shadow: none; display: block; }
+.tc-frame.laptop::before, .tc-frame.led::before { content: none; }
+.tc-scr { position: relative; display: flex; flex-direction: column; }
+.tc-frame.laptop .slideshow, .tc-frame.led .slideshow { flex: none; margin: 0; aspect-ratio: 16 / 10; }
+.tc-frame .tc-url { display: none; }
+
+/* máy tính */
+.laptop .tc-scr { background: var(--ink); padding: clamp(6px, .8vw, 11px); border-radius: clamp(10px, 1.2vw, 16px) clamp(10px, 1.2vw, 16px) 3px 3px; box-shadow: 0 34px 60px -24px rgba(80,20,20,.45); }
+.laptop .tc-fbar { display: flex; align-items: center; gap: 8px; padding: 6px 10px; background: #3a2f2b; color: #E9DDD5; border-radius: 6px 6px 0 0; font-size: clamp(8px, .7vw, 10px); font-weight: 500; letter-spacing: .04em; }
+.laptop .tc-fbar > span { display: none; }
+.laptop .tc-fbar .tc-url { display: flex; align-items: center; gap: 8px; flex: 1; }
+.laptop .tc-url i { width: 7px; height: 7px; border-radius: 50%; background: #E8655A; box-shadow: 11px 0 0 #E8B54A, 22px 0 0 #6CBF6A; margin-right: 26px; flex: none; }
+.laptop .tc-url em { font-style: normal; flex: 1; text-align: center; background: rgba(255,255,255,.08); border-radius: 99px; padding: 2px 10px; }
+.laptop .slideshow { border-radius: 0 0 3px 3px; }
+.laptop .ss-nav { top: 8px; bottom: auto; }
+.laptop .tc-fcap { position: absolute; z-index: 2; left: clamp(6px, .8vw, 11px); right: clamp(6px, .8vw, 11px); bottom: clamp(6px, .8vw, 11px); flex-direction: row; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 4px 12px; padding: 34px 14px 12px; color: #fff; background: linear-gradient(transparent, rgba(20,12,10,.8)); border-radius: 0 0 3px 3px; }
+.laptop .tc-fcap b { color: #fff; }
+.laptop .tc-fcap span { color: rgba(255,255,255,.82); order: 3; flex-basis: 100%; }
+.laptop .tc-fcap i { border-color: #fff; color: #fff; margin: 0; }
+.laptop .tc-base { position: relative; height: clamp(9px, 1vw, 15px); margin: 0 -9%; background: linear-gradient(#E3DBD5, #A79D96); border-radius: 0 0 50% 50% / 0 0 100% 100%; box-shadow: 0 16px 24px -14px rgba(80,20,20,.5); }
+.laptop .tc-base::before { content: ""; position: absolute; left: 41%; width: 18%; top: 0; height: 45%; background: #8F857E; border-radius: 0 0 8px 8px; }
+
+/* bảng LED */
+.led .tc-scr { background: #120D0C; padding: clamp(6px, .7vw, 10px); border: clamp(5px, .7vw, 9px) solid #2B2220; border-radius: 4px; box-shadow: 0 0 0 2px var(--ink), 0 34px 60px -24px rgba(80,20,20,.5); }
+.led .tc-fbar { padding: 0 2px 6px; color: #FFB020; font-family: var(--f-body); font-weight: 700; font-size: clamp(12px, 1.2vw, 18px); letter-spacing: .14em; filter: drop-shadow(0 0 4px rgba(255,160,20,.7)); }
+.led .tc-fbar, .led .tc-fcap b { -webkit-mask: radial-gradient(circle, #000 1.1px, rgba(0,0,0,.25) 1.5px) 0 0 / 3px 3px; mask: radial-gradient(circle, #000 1.1px, rgba(0,0,0,.25) 1.5px) 0 0 / 3px 3px; }
+.led .slideshow { border-radius: 2px; }
+.led .slideshow::after { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; background: radial-gradient(circle, transparent 1.15px, rgba(12,8,8,.5) 1.6px) 0 0 / 4px 4px; }
+.led .ss-nav { z-index: 2; }
+.led .tc-fcap { flex-direction: row; align-items: center; justify-content: space-between; gap: 10px; padding: 7px 2px 0; color: #FFB020; overflow: hidden; }
+.led .tc-fcap b { font-family: var(--f-body); font-weight: 700; font-size: clamp(15px, 1.6vw, 24px); line-height: 1.2; color: #FFB020; text-shadow: 0 0 8px rgba(255,160,20,.8); white-space: nowrap; overflow: hidden; flex: 1; letter-spacing: .06em; }
+.led .tc-fcap b br { display: none; }
+.led .tc-fcap b span { display: inline-block; padding-left: 100%; animation: tc-led 14s linear infinite; font-size: inherit; color: inherit; letter-spacing: inherit; text-transform: none; }
+.led .tc-fcap > span { display: none; }
+.led .tc-fcap i { border-color: #FFB020; color: #FFB020; margin: 0; flex: none; }
+.led .tc-fcap:hover i { background: #FFB020; color: #120D0C; border-color: #FFB020; }
+@keyframes tc-led { to { transform: translateX(-100%); } }
+.led .tc-base { height: clamp(18px, 2.2vw, 34px); margin: 0 22%; border-left: clamp(5px, .6vw, 9px) solid #2B2220; border-right: clamp(5px, .6vw, 9px) solid #2B2220; }
+
+@media (max-width: 640px) {
+  .tc-frame.laptop, .tc-frame.led { width: 58vw; }
+  .laptop .tc-fcap { padding: 18px 8px 7px; }
+  .laptop .tc-fcap i, .led .tc-fcap i { display: none; }
+  .laptop .tc-url em { display: none; }
+  .led .tc-fbar { font-size: 9px; white-space: nowrap; letter-spacing: .06em; }
+}
+@media (prefers-reduced-motion: reduce) { .led .tc-fcap b span { animation: none; padding-left: 0; } }
+
+/* Nền trắng toàn trang (05.12.2026): mọi dải nền màu chuyển thành trắng, phân tách bằng nét mực; trang tạp chí giữ màu riêng */
+.band, .tc-hero, .mg-sec, footer.aw-foot { background: #fff; }
+footer.aw-foot { border-top: 1px solid var(--ink); }
+.aw-dark { background: #fff; color: var(--ink); border-top: 1px solid var(--ink); border-bottom: 1px solid var(--ink); }
+.aw-dark a, .aw-dark .script { color: var(--ink); }
+.aw-dark .sub { color: var(--muted); }
+.aw-dark .aw-head em { color: var(--red); }
+.aw-dark .tc-note { color: #A39891; }
+.aw-svc { border-top-color: var(--ink); border-left-color: var(--ink); }
+.aw-svc article { border-right-color: var(--ink); border-bottom-color: var(--ink); }
+.aw-svc article:hover { background: var(--paper-2); }
+.aw-svc p, .aw-svc .n span:last-child, .aw-svc .aw-tags span { color: var(--muted); }
+
+/* Tạp chí thành cuốn sách lật trang (máy tính): trang phải lật quanh gáy sách bằng 3D; điện thoại vẫn vuốt từng trang */
+.bk { display: none; position: relative; z-index: 2; width: min(1180px, 92vw); margin: 16px auto 0; perspective: 2800px; outline: none; }
+.bk-in { position: relative; width: 100%; aspect-ratio: 1.42; transform-style: preserve-3d; }
+.bk-in::before { content: ""; position: absolute; inset: 0; box-shadow: 0 32px 60px rgba(35,24,21,.28), 0 2px 0 rgba(35,24,21,.15); pointer-events: none; }
+.bk-side { position: absolute; top: 0; width: 50%; height: 100%; overflow: hidden; background: #F7F2E8; }
+.bk-l { left: 0; } .bk-r { left: 50%; }
+.bk-leaf { position: absolute; top: 0; left: 50%; width: 50%; height: 100%; transform-origin: 0 50%; transform-style: preserve-3d; transition: transform .95s cubic-bezier(.45,.05,.25,1); cursor: pointer; }
+.bk-leaf.flipped { transform: rotateY(-180deg); }
+.bk-leaf.next:not(.flipped):hover { transform: rotateY(-8deg); }
+.bk-l:hover ~ .bk-leaf.prev.flipped, .bk-leaf.prev.flipped:hover { transform: rotateY(-172deg); }
+.bk-face { position: absolute; inset: 0; overflow: hidden; backface-visibility: hidden; -webkit-backface-visibility: hidden; background: #F7F2E8; }
+.bk-back { transform: rotateY(180deg); }
+.bk .mg-pg { position: absolute; inset: 0; width: 100%; height: 100%; min-height: 0; overflow: hidden; box-shadow: none; }
+.bk-face::after, .bk-side::after { content: ""; position: absolute; inset: 0; z-index: 6; pointer-events: none; }
+.bk-r::after, .bk-front::after { background: linear-gradient(90deg, rgba(35,24,21,.24), rgba(35,24,21,.06) 4%, transparent 9%); }
+.bk-l::after, .bk-back::after { background: linear-gradient(270deg, rgba(35,24,21,.24), rgba(35,24,21,.06) 4%, transparent 9%); }
+.bk-l { cursor: pointer; }
+.bk-hint { display: none; text-align: center; font-size: 13px; color: var(--muted); margin: 18px 0 64px; position: relative; z-index: 2; }
+@media (min-width: 761px) {
+  .bk, .bk-hint { display: block; }
+  #mg-track { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { .bk-leaf { transition: none; } }
 </style>
 <link rel="stylesheet" href="fx.css">
 </head>
@@ -367,6 +728,7 @@ button.edition[aria-expanded="true"] .toggle-icon::after { transform: rotate(0de
     <nav class="nav" aria-label="Điều hướng chính">
       <a href="#su-menh">Về chúng tôi</a>
       <a href="#cac-mua">Các mùa</a>
+      <a href="#chuong-trinh">Chương trình</a>
       <a href="#the-gioi-but">Thế giới bút</a>
       <a href="#cong-dong">Cộng đồng</a>
       <a href="#doi-tac">Đối tác</a>
@@ -379,19 +741,22 @@ button.edition[aria-expanded="true"] .toggle-icon::after { transform: rotate(0de
 </header>
 
 <main>
-  <section id="top" class="wrap hero">
-    <div class="stack center">
-      <p class="eyebrow">Từ 2015 · Hà Nội</p>
-      <h1>VIETNAM PEN SHOW</h1>
-      <p class="tagline">NGÀY HỘI THƯỜNG NIÊN CỦA NHỮNG NGƯỜI YÊU BÚT VÀ CHỮ VIẾT</p>
-      <p class="script">Kết nối bằng cây bút, lưu giữ bằng nét chữ</p>
-      <div class="btns" style="margin-top: 8px">
-        <a class="btn" href="2026.html">Khám phá mùa 2026</a>
-        <a class="btn ghost" href="#nhan-tin">Nhận tin các mùa tới</a>
-      </div>
-    </div>
-  </section>
-  <div class="wrap" style="padding-bottom: 96px">
+  <section id="top" class="hero tc-hero">
+    <p class="tc-track">Từ 2015 · Hà Nội · Mùa 2026 · 950 năm Văn Miếu</p>
+    <h1><span class="tc-sr">VIETNAM PEN SHOW</span></h1>
+    <div class="tc-word">
+      <span class="tc-w" data-drift="-1" aria-hidden="true">PEN</span><span class="tc-w" data-drift="1" aria-hidden="true">SHOW</span>
+      <a class="tc-th" href="#trai-nghiem" tabindex="-1" aria-hidden="true" style="left: 0; top: calc(var(--m) * -1 + 6px)"><img src="img/vps-fb-2024-pens.jpg" alt="" loading="lazy"><span>Bảo tàng bút</span></a>
+      <a class="tc-th r" href="#trai-nghiem" tabindex="-1" aria-hidden="true" style="right: 0; top: calc(var(--m) * -1 + 6px)"><img src="img/vps-fb-2025-pens.jpg" alt="" loading="lazy"><span>Pen Clinic</span></a>
+      <a class="tc-th" href="#trai-nghiem" tabindex="-1" aria-hidden="true" style="left: 0; bottom: calc(var(--m) * -1 + 6px)"><img src="img/vps-community-2.jpg" alt="" loading="lazy"><span>Workshop chữ viết</span></a>
+      <a class="tc-th r" href="#trai-nghiem" tabindex="-1" aria-hidden="true" style="right: 0; bottom: calc(var(--m) * -1 + 6px)"><img src="img/vps-fb-2025-talk.jpg" alt="" loading="lazy"><span>Talkshow và gặp gỡ</span></a>
+      <a class="tc-th in" href="#trai-nghiem" tabindex="-1" aria-hidden="true" style="left: 28%; top: calc(var(--m) * -1 + 14px)"><img src="img/vps-fb-2024-tables.jpg" alt="" loading="lazy"></a>
+      <a class="tc-th r in" href="#trai-nghiem" tabindex="-1" aria-hidden="true" style="right: 28%; top: calc(var(--m) * -1 + 14px)"><img src="img/vps-2026-van-mieu-1.jpg" alt="" loading="lazy"></a>
+      <a class="tc-th in" href="#trai-nghiem" tabindex="-1" aria-hidden="true" style="left: 28%; bottom: calc(var(--m) * -1 + 14px)"><img src="img/vps-fb-2024-talk.jpg" alt="" loading="lazy"></a>
+      <a class="tc-th r in" href="#trai-nghiem" tabindex="-1" aria-hidden="true" style="right: 28%; bottom: calc(var(--m) * -1 + 14px)"><img src="img/vps-community-3.jpg" alt="" loading="lazy"></a>
+      <div class="tc-frame laptop">
+        <div class="tc-scr">
+        <div class="tc-fbar" aria-hidden="true"><span>VPS 2026</span><span>05–06.12 · HỒ VĂN</span><span class="tc-url"><i></i><em>vietnampenshow.com/2026</em></span></div>
     <div class="photo slideshow" data-slideshow role="region" aria-roledescription="carousel" aria-label="Hình ảnh các mùa Vietnam Pen Show">
       <div class="slide on"><img src="img/vps-fb-2025-group.jpg" alt="Ban tổ chức và khách mời, Vietnam Pen Show 2025" width="2048" height="1365" fetchpriority="high"></div>
       <div class="slide" aria-hidden="true"><img src="img/vps-hero.jpg" alt="Khách tham quan thử bút và mực tại Vietnam Pen Show, Văn Miếu Quốc Tử Giám" width="1600" height="1066" loading="lazy"></div>
@@ -402,36 +767,223 @@ button.edition[aria-expanded="true"] .toggle-icon::after { transform: rotate(0de
       <div class="slide" aria-hidden="true"><img src="img/vps-fb-2024-workshop.jpg" alt="Workshop chữ viết dưới backdrop Hành trình qua nét bút, 2024" width="2048" height="1150" loading="lazy"></div>
       <div class="slide" aria-hidden="true"><img src="img/vps-fb-early-group.jpg" alt="Những người yêu bút trong buổi gặp mặt Mini Pen Show đầu tiên" width="2048" height="1365" loading="lazy"></div>
     </div>
-  </div>
+        <a class="tc-fcap" href="2026.html"><b>Lưu nét xưa,<br>viết ngày mai</b><span>Hồ Văn · Văn Miếu Quốc Tử Giám</span><i>Xem chương trình →</i></a>
+        </div>
+        <div class="tc-base" aria-hidden="true"></div>
+      </div>
+    </div>
+    <div class="tc-foot">
+      <p class="script">Kết nối bằng cây bút,<br>lưu giữ bằng nét chữ</p>
+      <p class="tagline">Ngày hội thường niên của những người yêu bút và chữ viết, tại Hà Nội từ 2015.</p>
+    </div>
+    <div class="btns">
+      <a class="btn" href="2026.html">Khám phá mùa 2026</a>
+      <a class="btn ghost" href="#nhan-tin">Nhận tin các mùa tới</a>
+    </div>
+    <p class="tc-track" aria-hidden="true" style="margin-top: 22px">Bút · Mực · Giấy · Con người · Văn hóa viết</p>
+  </section>
+
+  <!-- MÙA 2026 dạng tạp chí. Sau mùa có thể bỏ section này (đến dòng "HẾT TẠP CHÍ 2026"). -->
+  <section id="mua-2026" class="mg-sec" aria-label="Tạp chí Mùa 2026">
+    <span class="tc-note" aria-hidden="true" style="left: 6%; top: 84px; transform: rotate(-7deg)">lật từng trang nhé</span>
+    <div class="wrap mg-top stack center" style="gap: 14px">
+      <p class="script">Mùa 2026</p>
+      <p class="sub">Số đặc biệt kỷ niệm 950 năm Văn Miếu, Quốc Tử Giám. Lật từng trang.</p>
+      <div class="mg-bar">
+        <button type="button" id="mg-prev" aria-label="Trang trước">←</button>
+        <span class="mg-count" id="mg-count" aria-live="polite">Bìa</span>
+        <button type="button" id="mg-next" aria-label="Trang sau">→</button>
+      </div>
+    </div>
+    <div class="mg-track" id="mg-track" tabindex="0" aria-label="Các trang tạp chí, dùng phím mũi tên để lật">
+
+      <div class="mg-spread">
+        <article class="mg-pg mg-photo mg-cover" data-p="1" style="padding: 7cqi 7cqi 7cqi">
+          <div class="fill"><img src="img/vps-hero-alt.jpg" alt="Khách viết thư pháp tại Văn Miếu Quốc Tử Giám" loading="lazy"></div>
+          <div class="mg-issue"><span>Số đặc biệt</span><span>05 đến 06.12.2026</span></div>
+          <p class="mg-mast">VIETNAM<br>PEN SHOW</p>
+          <div class="mg-lines">
+            <p><small>Kỷ niệm</small>950 năm Văn Miếu, Quốc Tử Giám</p>
+            <p><small>Chủ đề</small>Lưu nét xưa, Viết ngày mai</p>
+            <p><small>Vinh danh</small>95 tác phẩm “950 Nét chữ”</p>
+          </div>
+        </article>
+        <article class="mg-pg" data-p="2">
+          <p class="mg-k">Lời ngỏ</p>
+          <p class="mg-s">Câu chuyện</p>
+          <p class="mg-q">Con người đã dùng chữ viết để lưu giữ tri thức như thế nào, và trong thời đại số, chúng ta gìn giữ văn hóa viết tay ra sao?</p>
+          <div class="mg-p"><span class="mg-round"><img src="img/vps-community-1.jpg" alt="Nghệ nhân cao tuổi viết thư pháp" loading="lazy"></span>Văn Miếu, Quốc Tử Giám là biểu tượng của truyền thống học tập và chữ nghĩa. Năm 1076, triều Lý lập Quốc Tử Giám, trường Quốc học đầu tiên của Việt Nam. Gần một thiên niên kỷ sau, “Hiền tài là nguyên khí của quốc gia” vẫn là lời nhắn gửi tới mỗi thế hệ người học. Nhân dịp 950 năm, Trung tâm Hoạt động Văn hóa Khoa học Văn Miếu, Quốc Tử Giám cùng Vietnam Pen Show đưa Hồ Văn trở thành nơi gặp gỡ của người viết, nhà sưu tầm, nghệ nhân, thương hiệu và cộng đồng bút quốc tế.</div>
+          <p class="mg-sign">Vietnam Pen Show</p>
+          <div class="mg-folio"><span>Vietnam Pen Show · Số 2026</span><span>02</span></div>
+        </article>
+      </div>
+
+      <div class="mg-spread">
+        <article class="mg-pg mg-green" data-p="3">
+          <p class="mg-k">Trong số này</p>
+          <p class="mg-t">Mục lục</p>
+          <ul class="mg-toc">
+            <li><button type="button" data-go="5"><b>05</b><span>Năm không gian<small>Đi một vòng quanh Hồ Văn</small></span></button></li>
+            <li><button type="button" data-go="7"><b>07</b><span>Hai ngày ở Hồ Văn<small>Chương trình Thứ Bảy và Chủ Nhật</small></span></button></li>
+            <li><button type="button" data-go="9"><b>09</b><span>950 Nét chữ<small>Cuộc thi và tác phẩm viết tập thể</small></span></button></li>
+            <li><button type="button" data-go="11"><b>11</b><span>Thông tin<small>Giờ mở cửa, địa điểm, vé vào cửa</small></span></button></li>
+          </ul>
+          <div class="mg-folio"><span>03</span><span>Vietnam Pen Show · Số 2026</span></div>
+        </article>
+        <article class="mg-pg mg-photo" data-p="4">
+          <div class="mg-stripes"><figure><img src="img/vps-hero.jpg" alt="Khách tham quan thử bút và mực tại Vietnam Pen Show, Văn Miếu Quốc Tử Giám" loading="lazy"><figcaption>Thử bút, thử mực tại Văn Miếu Quốc Tử Giám</figcaption></figure></div>
+        </article>
+      </div>
+
+      <div class="mg-spread">
+        <article class="mg-pg" data-p="5">
+          <p class="mg-k">Không gian</p>
+          <p class="mg-t">Đi một vòng, mang về một thứ <i>do chính tay bạn viết</i></p>
+          <div class="mg-zones">
+            <div><b>I</b><span><h3>Di sản của nét viết</h3><p>Lịch sử bút từ Nhật, Âu Mỹ, Trung Quốc đến Việt Nam.</p></span></div>
+            <div><b>II</b><span><h3>Cây bút hôm nay</h3><p>Pilot, Sailor, Cánh Diều, Con Cò Pen và nhiều thương hiệu khác.</p></span></div>
+            <div><b>III</b><span><h3>Bàn tay người làm bút</h3><p>Chỉnh ngòi, pha mực, cá nhân hóa bút, sơn mài.</p></span></div>
+            <div><b>IV</b><span><h3>Từ cây bút đến nét chữ</h3><p>Calligraphy, thư pháp Việt, Hán Nôm, làm sổ tay.</p></span></div>
+            <div><b>V</b><span><h3>950 Nét chữ</h3><p>Tác phẩm dự thi và tác phẩm viết tập thể.</p></span></div>
+          </div>
+          <div class="mg-folio"><span>05</span><span>Vietnam Pen Show · Số 2026</span></div>
+        </article>
+        <article class="mg-pg" data-p="6">
+          <div class="mg-grid">
+            <figure style="grid-column: 1 / -1"><img src="img/vps-fb-2025-crowd.jpg" alt="Khách tham quan quanh các gian bút, Vietnam Pen Show 2025" loading="lazy"><figcaption>Quanh các gian bút, mùa 2025</figcaption></figure>
+            <figure><img src="img/vps-fb-2025-non-la.jpg" alt="Nón lá vẽ tay tại Vietnam Pen Show 2025" loading="lazy"><figcaption>Nón lá vẽ tay, 2025</figcaption></figure>
+            <figure><img src="img/vps-fb-2024-workshop.jpg" alt="Workshop chữ viết, 2024" loading="lazy"><figcaption>Workshop chữ viết, 2024</figcaption></figure>
+          </div>
+          <div class="mg-folio"><span>Vietnam Pen Show · Số 2026</span><span>06</span></div>
+        </article>
+      </div>
+
+      <div class="mg-spread">
+        <article class="mg-pg mg-red" data-p="7">
+          <p class="mg-k">Thứ Bảy 05.12 · Ngày của bút và sưu tầm</p>
+          <p class="mg-t">“Cây bút có gì thú vị?”</p>
+          <div class="mg-rows">
+            <div><time>08:30 đến 09:00</time><span>Đón tiếp đại biểu, khách mời</span></div>
+            <div><time>09:00 đến 09:10</time><span>Biểu diễn nghệ thuật chèo</span></div>
+            <div><time>09:17 đến 09:25</time><span>Phát biểu khai mạc</span></div>
+            <div><time>09:25 đến 10:15</time><span>Tổng kết “950 Nét chữ”, vinh danh và trao giải</span></div>
+            <div><time>10:35 đến 10:45</time><span>Nghi thức khai bút</span></div>
+            <div><time>13:30 đến 17:00</time><span>Pen Clinic, pha mực, bút custom, International Pen Talk</span></div>
+            <div><time>Từ 17:00</time><span class="hl">Gặp gỡ cộng đồng bút</span></div>
+          </div>
+          <div class="mg-folio"><span>07</span><span>Vietnam Pen Show · Số 2026</span></div>
+        </article>
+        <article class="mg-pg" data-p="8">
+          <p class="mg-k">Chủ Nhật 06.12 · Ngày của chữ viết và văn hóa</p>
+          <p class="mg-t">“Bút dùng để <i>làm gì?</i>”</p>
+          <div class="mg-rows">
+            <div><time>08:30 đến 09:00</time><span>Đón tiếp đại biểu, khách mời</span></div>
+            <div><time>09:00 đến 10:30</time><span>Talkshow về lịch sử, cấu tạo bút máy; chia sẻ kinh nghiệm sưu tầm và sửa bút</span></div>
+            <div><time>Từ 10:30</time><span>Đấu giá</span></div>
+            <div><time>13:30 đến 17:00</time><span>Pen Clinic, pha mực, bút custom, International Pen Talk</span></div>
+            <div><time>Từ 17:00</time><span class="hl">Gặp gỡ cộng đồng bút</span></div>
+          </div>
+          <p class="mg-note">Không cần đăng ký trước, mời bạn ghé thăm</p>
+          <a class="mg-k" href="2026.html#chuong-trinh" style="color: inherit">Chương trình đầy đủ →</a>
+          <div class="mg-folio"><span>Vietnam Pen Show · Số 2026</span><span>08</span></div>
+        </article>
+      </div>
+
+      <div class="mg-spread">
+        <article class="mg-pg mg-dots" data-p="9">
+          <div class="mg-box">
+            <img class="logo" src="img/950-net-chu.png" alt="950 Nét chữ, Vietnam Pen Show 2026" loading="lazy">
+            <p class="mg-p">Mỗi khách tham dự viết một chữ, một câu ngắn hay một lời nhắn về học tập và tri thức. Cuối hai ngày, tất cả trở thành một tác phẩm tập thể của năm 2026.</p>
+            <p class="mg-p"><b>95 tác phẩm tiêu biểu</b> của cuộc thi được Ban giám khảo chọn để vinh danh và trưng bày.</p>
+            <div class="mg-boards">
+              <div><b>Bảng A · Hán Nôm.</b> Không giới hạn độ tuổi, dành cho thư pháp Hán Nôm.</div>
+              <div><b>Bảng B · Thư pháp Quốc ngữ.</b> Không giới hạn độ tuổi, với các dụng cụ viết khác nhau.</div>
+              <div><b>Bảng C · Nét chữ Trẻ.</b> Dành cho người dưới 18 tuổi.</div>
+            </div>
+          </div>
+          <div class="mg-folio"><span>09</span><span>Vietnam Pen Show · Số 2026</span></div>
+        </article>
+        <article class="mg-pg mg-black" data-p="10">
+          <span class="mg-stamp">950<small>NĂM</small></span>
+          <figure class="mg-pol" style="--r:-6deg; --w:50cqi; left: 8cqi; top: 7%"><img src="img/vps-fb-2024-young.jpg" alt="Các bạn trẻ cùng luyện chữ tại Văn Miếu, 2024" loading="lazy"><figcaption>luyện chữ</figcaption></figure>
+          <figure class="mg-pol" style="--r:5deg; --w:48cqi; right: 8cqi; top: 40%"><img src="img/vps-fb-2024-calligrapher.jpg" alt="Cụ ông viết thư pháp giữa vòng người xem, 2024" loading="lazy"><figcaption>nét xưa</figcaption></figure>
+          <p class="mg-hand">Lưu nét xưa,<br>viết ngày mai.</p>
+          <div class="mg-folio"><span>Vietnam Pen Show · Số 2026</span><span>10</span></div>
+        </article>
+      </div>
+
+      <div class="mg-spread">
+        <article class="mg-pg mg-green" data-p="11">
+          <figure class="mg-pol" style="--r:-4deg; --w:56cqi; left: 7cqi; top: 7%"><img src="img/vps-2026-van-mieu-2.jpg" alt="Thương hiệu và khách mời tại Văn Miếu Quốc Tử Giám" loading="lazy"><figcaption>Văn Miếu</figcaption></figure>
+          <figure class="mg-pol" style="--r:6deg; --w:50cqi; right: 7cqi; top: 46%"><img src="img/vps-fb-2025-group.jpg" alt="Ban tổ chức và khách mời, Vietnam Pen Show 2025" loading="lazy"><figcaption>mùa 2025</figcaption></figure>
+          <div class="mg-folio"><span>11</span><span>Vietnam Pen Show · Số 2026</span></div>
+        </article>
+        <article class="mg-pg" data-p="12">
+          <p class="mg-k">Thông tin</p>
+          <p class="mg-t">Hẹn bạn ở <i>Hồ Văn</i></p>
+          <div class="mg-ticket">
+            <div>
+              <dl>
+                <div><dt>Địa điểm</dt><dd>Hồ Văn, Văn Miếu Quốc Tử Giám<br>58 P. Quốc Tử Giám, Hà Nội</dd></div>
+                <div><dt>Giờ mở cửa</dt><dd>08:30 đến 17:00 · cộng đồng gặp mặt từ 17:00 cả hai ngày</dd></div>
+                <div><dt>Đăng ký</dt><dd>Không cần đăng ký trước</dd></div>
+              </dl>
+            </div>
+            <div><dl><div><dt>Ngày</dt><dd class="big">05<br>06</dd><dd>12.2026</dd></div><div><dt>Vé</dt><dd>Miễn phí</dd></div></dl></div>
+          </div>
+          <p class="mg-q" style="font-size: clamp(15px, 2.9cqi, 19px)">Sự hiện diện của Quý vị là niềm vinh hạnh của chúng tôi.</p>
+          <div class="btns"><a class="btn sm" href="2026.html">Xem sự kiện</a><a class="btn ghost sm" href="2026.html#thong-tin">Chỉ đường</a></div>
+          <div class="mg-folio"><span>Vietnam Pen Show · Số 2026</span><span>12</span></div>
+        </article>
+      </div>
+
+    </div>
+  </section>
+  <!-- HẾT TẠP CHÍ 2026 -->
 
   <section id="su-menh" class="band">
     <div class="wrap narrow section stack center">
       <p class="script">Sứ mệnh</p>
       <h2 class="lede">Vietnam Pen kết nối những người yêu bút, yêu chữ và trân trọng văn hóa viết tay</h2>
       <p class="body-lg">Cùng nhau khám phá, gìn giữ và chia sẻ những giá trị về bút, mực, giấy, nghệ thuật và lịch sử của chữ viết. Từ Việt Nam, chúng tôi mong muốn đưa những câu chuyện của văn hóa viết Việt Nam đến gần hơn với thế giới.</p>
-      <p class="pillars">CHỮ · BÚT · MỰC · GIẤY · CON NGƯỜI · VĂN HÓA VIẾT</p>
+      <p class="pillars tc-track">CHỮ · BÚT · MỰC · GIẤY · CON NGƯỜI · VĂN HÓA VIẾT</p>
     </div>
   </section>
 
-  <section class="wrap section stack center">
-    <p class="script">Mỗi mùa Pen Show</p>
-    <p class="sub" style="margin-bottom: 24px">Những trải nghiệm bạn sẽ gặp lại mỗi năm</p>
-    <div class="cells c3">
-      <article><span class="num">I</span><h3>Bảo tàng bút</h3><p>Những cây bút mang ký ức của từng thời đại, từ Nhật, Âu Mỹ, Trung Quốc đến Việt Nam.</p></article>
-      <article><span class="num">II</span><h3>Gian thương hiệu</h3><p>Gặp các thương hiệu bút trong và ngoài nước, thử bút và mực tại chỗ.</p></article>
-      <article><span class="num">III</span><h3>Pen Clinic</h3><p>Chỉnh ngòi, sửa chữa, bảo dưỡng cây bút của bạn cùng người thợ.</p></article>
-      <article><span class="num">IV</span><h3>Pha mực và cá nhân hóa</h3><p>Tự pha màu mực, lắp và cá nhân hóa cây bút của riêng mình.</p></article>
-      <article><span class="num">V</span><h3>Workshop chữ viết</h3><p>Calligraphy, thư pháp Việt, Hán Nôm, sketching và journaling.</p></article>
-      <article><span class="num">VI</span><h3>Talkshow và gặp gỡ</h3><p>Câu chuyện nhà sưu tầm, Pen Talk quốc tế và Pen Community Meet.</p></article>
+  <section class="tc-stats-sec" aria-label="Vietnam Pen Show qua các con số">
+    <div class="wrap"><div class="tc-stats">
+      <div><span class="eyebrow">Từ 2015</span><span class="big" data-count="11">11</span><p>năm những người yêu bút ở Hà Nội tìm thấy nhau, từ buổi Mini Pen Show đầu tiên.</p></div>
+      <div><span class="n" data-count="5">5</span><span class="eyebrow">mùa</span><p>Hai mùa Mini Pen Show, rồi ba mùa ở Văn Miếu Quốc Tử Giám.</p></div>
+      <div><span class="n" data-count="40" data-plus>40+</span><span class="eyebrow">thương hiệu</span><p>Bút, mực, giấy trong nước và quốc tế đồng hành cùng Pen Show.</p></div>
+      <div><span class="n" data-count="950">950</span><span class="eyebrow">năm Văn Miếu</span><p>Mùa 2026 diễn ra đúng dịp kỷ niệm, tại Hồ Văn.</p></div>
+    </div></div>
+  </section>
+
+  <section id="trai-nghiem" class="aw-dark">
+    <span class="tc-note" aria-hidden="true" style="right: 6%; top: 60px; transform: rotate(-5deg)">bút, mực, giấy ở một chỗ</span>
+    <div class="wrap section stack center">
+      <p class="script">Mỗi mùa Pen Show</p>
+      <h2 class="aw-head">Mỗi mùa, chúng tôi đưa <span class="thumb"><img src="img/vps-fb-2024-pens.jpg" alt="" loading="lazy"></span> bút, <span class="thumb"><img src="img/the-gioi-but/06-hai-lo-muc.jpg" alt="" loading="lazy"></span> mực và <span class="thumb"><img src="img/the-gioi-but/07-giay-van.jpg" alt="" loading="lazy"></span> giấy về một chỗ để bạn <em>tự tay viết.</em></h2>
+      <div class="aw-svc">
+      <article><div class="n"><span>I</span><span aria-hidden="true">↗</span></div><h3>Bảo tàng bút</h3><p>Những cây bút mang ký ức của từng thời đại, từ Nhật, Âu Mỹ, Trung Quốc đến Việt Nam.</p><div class="aw-tags"><span>Vintage</span><span>Sưu tầm</span><span>Lịch sử</span></div></article>
+      <article><div class="n"><span>II</span><span aria-hidden="true">↗</span></div><h3>Gian thương hiệu</h3><p>Gặp các thương hiệu bút trong và ngoài nước, thử bút và mực tại chỗ.</p><div class="aw-tags"><span>Pilot</span><span>Sailor</span><span>Cánh Diều</span></div></article>
+      <article><div class="n"><span>III</span><span aria-hidden="true">↗</span></div><h3>Pen Clinic</h3><p>Chỉnh ngòi, sửa chữa, bảo dưỡng cây bút của bạn cùng người thợ.</p><div class="aw-tags"><span>Chỉnh ngòi</span><span>Sửa bút</span></div></article>
+      <article><div class="n"><span>IV</span><span aria-hidden="true">↗</span></div><h3>Pha mực và cá nhân hóa</h3><p>Tự pha màu mực, lắp và cá nhân hóa cây bút của riêng mình.</p><div class="aw-tags"><span>Pha mực</span><span>Custom</span><span>Sơn mài</span></div></article>
+      <article><div class="n"><span>V</span><span aria-hidden="true">↗</span></div><h3>Workshop chữ viết</h3><p>Calligraphy, thư pháp Việt, Hán Nôm, sketching và journaling.</p><div class="aw-tags"><span>Calligraphy</span><span>Hán Nôm</span><span>Journaling</span></div></article>
+      <article><div class="n"><span>VI</span><span aria-hidden="true">↗</span></div><h3>Talkshow và gặp gỡ</h3><p>Câu chuyện nhà sưu tầm, Pen Talk quốc tế và Pen Community Meet.</p><div class="aw-tags"><span>Pen Talk</span><span>Cộng đồng</span></div></article>
+      </div>
     </div>
   </section>
+
+  <div class="aw-ticker" aria-hidden="true"><div class="track"><span>CHỮ · <i>BÚT</i> · MỰC · <i>GIẤY</i> · CON NGƯỜI · <i>VĂN HÓA VIẾT</i> · </span><span>CHỮ · <i>BÚT</i> · MỰC · <i>GIẤY</i> · CON NGƯỜI · <i>VĂN HÓA VIẾT</i> · </span></div></div>
 
   <section id="cac-mua" class="band">
+    <span class="tc-note" aria-hidden="true" style="right: 6%; top: 60px; transform: rotate(-5deg)">mười một năm, một nét mực</span>
     <div class="wrap section stack center" style="gap: 40px">
       <p class="script">Hành trình các mùa</p>
       <div class="editions">
-        <button type="button" class="edition" aria-expanded="false" aria-controls="mua-2015"><div class="ph"><img src="img/vps-season-2015.jpg" alt="Mini Pen Show Hà Nội 1" width="1600" height="1067" loading="lazy"></div><div class="body"><div class="top"><span class="year">2015</span></div><span class="name">Mini Pen Show Hà Nội 1</span><span class="more"><span>Xem video</span><span class="toggle-icon" aria-hidden="true"></span></span></div></button>
-        <div id="mua-2015" class="season-panel" hidden><h3>Mini Pen Show Hà Nội 1</h3><div class="season-video"><iframe data-src="https://www.youtube-nocookie.com/embed/5QYanev5O3Q?rel=0" title="Mini Pen Show Hà Nội 1" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe></div></div>
+        <button type="button" class="edition" aria-expanded="true" aria-controls="mua-2015"><div class="ph"><img src="img/vps-season-2015.jpg" alt="Mini Pen Show Hà Nội 1" width="1600" height="1067" loading="lazy"></div><div class="body"><div class="top"><span class="year">2015</span></div><span class="name">Mini Pen Show Hà Nội 1</span><span class="more"><span>Xem video</span><span class="toggle-icon" aria-hidden="true"></span></span></div></button>
+        <div id="mua-2015" class="season-panel"><h3>Mini Pen Show Hà Nội 1</h3><div class="season-video"><iframe src="https://www.youtube-nocookie.com/embed/5QYanev5O3Q?rel=0" data-src="https://www.youtube-nocookie.com/embed/5QYanev5O3Q?rel=0" title="Mini Pen Show Hà Nội 1" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe></div></div>
         <button type="button" class="edition" aria-expanded="false" aria-controls="mua-2016"><div class="ph"><img src="img/vps-season-2016.jpg" alt="Mini Pen Show Hà Nội 2" width="960" height="720" loading="lazy"></div><div class="body"><div class="top"><span class="year">2016</span></div><span class="name">Mini Pen Show Hà Nội 2</span><span class="more"><span>Xem video</span><span class="toggle-icon" aria-hidden="true"></span></span></div></button>
         <div id="mua-2016" class="season-panel" hidden><h3>Mini Pen Show Hà Nội 2</h3><div class="season-video"><iframe data-src="https://www.youtube-nocookie.com/embed/Ixp9QKOFAuU?rel=0" title="Mini Pen Show Hà Nội 2" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe></div></div>
         <button type="button" class="edition" aria-expanded="false" aria-controls="mua-2024"><div class="ph"><img src="img/vps-season-2024.jpg" alt="Vietnam Pen Show 2024" width="1600" height="1066" loading="lazy"></div><div class="body"><div class="top"><span class="year">2024</span></div><span class="name">Vietnam Pen Show 2024</span><span class="meta">Văn Miếu Quốc Tử Giám · Minigame “Chuyện bút, chuyện mình”</span><span class="more"><span>Xem ảnh</span><span class="toggle-icon" aria-hidden="true"></span></span></div></button>
@@ -443,337 +995,53 @@ button.edition[aria-expanded="true"] .toggle-icon::after { transform: rotate(0de
     </div>
   </section>
 
-  <section id="the-gioi-but" class="wrap section split">
-    <div class="stack" style="gap: 20px">
-      <p class="script">Thế giới bút máy</p>
-      <p class="display" style="font-size: 26px; line-height: 1.35">Một thế giới bắt đầu từ một nét mực...</p>
-      <p class="body-lg" style="font-size: 17px">Phía sau một cây bút máy là cả lịch sử, kỹ thuật, nghệ thuật và những câu chuyện con người. Kho kiến thức dành cho cả người mới bắt đầu lẫn nhà sưu tầm.</p>
-      <a class="btn ghost sm" style="align-self: flex-start" href="the-gioi-but.html">Đọc toàn bộ tài liệu</a>
-    </div>
-    <div class="topics">
-      <a href="the-gioi-but.html#nhap-mon" role="button" aria-expanded="false" aria-controls="tg-nhap-mon"><span><i>01</i>Nhập môn bút máy</span><span aria-hidden="true">→</span></a>
-      <div id="tg-nhap-mon" class="kb-panel" hidden>
-        <p class="lead">Bút máy là cây bút tự mang mực bên trong và dẫn mực xuống ngòi nhờ lực mao dẫn. Chỉ cần đặt ngòi lên giấy, không phải ấn mạnh, nét mực tự chảy.</p>
-        <div class="figs">
-          <figure><img src="img/the-gioi-but/01-viet-chu.jpg" alt="Bút máy viết chữ nghiêng trên giấy" loading="lazy"><figcaption>Ảnh: Seymasungr / Pexels</figcaption></figure>
-          <figure><img src="img/the-gioi-but/01-cam-but.jpg" alt="Bàn tay cầm bút máy viết trên giấy trắng" loading="lazy"><figcaption>Ảnh: Janson A / Pexels</figcaption></figure>
+  <!-- MÙA 2026: chương trình. Sau mùa có thể bỏ cả khối này (đến dòng "HẾT MÙA 2026"). Khối tường ảnh Mùa 2026 nằm đầu trang. -->
+  <section id="chuong-trinh" class="band">
+    <div class="wrap section stack center" style="gap: 40px">
+      <p class="script">Chương trình 2026</p>
+      <h2 class="aw-head" style="margin-top:-16px">Đi một vòng, mang về một thứ <em>do chính tay bạn viết.</em></h2>
+      <div class="aw-prog">
+        <div class="aw-zones">
+          <div><b>I</b><span><h3>Di sản của nét viết</h3><p>Lịch sử bút từ Nhật, Âu Mỹ, Trung Quốc đến Việt Nam.</p></span></div>
+          <div><b>II</b><span><h3>Cây bút hôm nay</h3><p>Pilot, Sailor, Cánh Diều, Con Cò Pen và nhiều thương hiệu khác.</p></span></div>
+          <div><b>III</b><span><h3>Bàn tay người làm bút</h3><p>Chỉnh ngòi, pha mực, cá nhân hóa bút, sơn mài.</p></span></div>
+          <div><b>IV</b><span><h3>Từ cây bút đến nét chữ</h3><p>Calligraphy, thư pháp Việt, Hán Nôm, làm sổ tay.</p></span></div>
+          <div><b>V</b><span><h3>950 Nét chữ</h3><p>Tác phẩm dự thi và tác phẩm viết tập thể.</p></span></div>
         </div>
-        <div class="prose">
-          <h3>Bút máy khác gì bút bi?</h3>
-          <p>Bút bi dùng viên bi lăn và mực dầu đặc, cần lực ấn. Bút máy dùng mực gốc nước loãng, chảy qua rãnh dẫn mực và khe ngòi xuống giấy. Vì thế tay viết nhẹ hơn, nét chữ có thể thanh đậm, và một cây bút tốt có thể dùng hàng chục năm.</p>
-          <h3>Vì sao người ta vẫn chọn bút máy hôm nay?</h3>
-          <ul>
-            <li>Viết nhẹ tay, ít mỏi khi viết lâu.</li>
-            <li>Bền và bơm lại được, ít rác nhựa hơn bút dùng một lần.</li>
-            <li>Hàng trăm màu mực để chọn, có thể tự pha.</li>
-            <li>Mỗi cây bút, mỗi ngòi cho một nét riêng; nét chữ trở thành dấu ấn cá nhân.</li>
-            <li>Gắn với ký ức: với nhiều thế hệ người Việt, cây bút máy là đồ dùng học trò quen thuộc trên lớp.</li>
-          </ul>
-          <h3>Chọn cây bút đầu tiên</h3>
-          <ol>
-            <li>Chọn ngòi thép cỡ F (nhỏ) hoặc M (trung bình); ngòi vàng chưa cần thiết khi mới bắt đầu.</li>
-            <li>Ưu tiên bút dùng ống mực (cartridge) kèm bộ bơm mực (converter) để thử cả mực ống lẫn mực lọ.</li>
-            <li>Dùng mực gốc thuốc nhuộm (dye-based) thông dụng, dễ rửa.</li>
-            <li>Viết trên giấy định lượng từ 80 gsm trở lên để hạn chế nhòe và thấm.</li>
-            <li>Cầm bút nhẹ, nghiêng khoảng 40 đến 55 độ, mặt ngòi hướng lên, không ấn mạnh.</li>
-          </ol>
-          <h3>Thuật ngữ nhanh</h3>
-          <p>Ngòi (nib), rãnh dẫn mực (feed), thân bút (barrel), nắp (cap), ống mực (cartridge), bộ bơm (converter), cỡ ngòi EF, F, M, B.</p>
+        <div>
+          <div class="aw-tabs" role="tablist" aria-label="Chọn ngày">
+            <button type="button" role="tab" id="aw-t0" aria-selected="true" aria-controls="aw-day">Thứ Bảy 05.12</button>
+            <button type="button" role="tab" id="aw-t1" aria-selected="false" aria-controls="aw-day">Chủ Nhật 06.12</button>
+          </div>
+          <div class="aw-day" id="aw-day" role="tabpanel" aria-live="polite"></div>
         </div>
-        <a class="kb-more" href="the-gioi-but.html#nhap-mon">Đọc trên trang Thế giới bút máy →</a>
-      </div>
-      <a href="the-gioi-but.html#lich-su" role="button" aria-expanded="false" aria-controls="tg-lich-su"><span><i>02</i>Lịch sử bút máy</span><span aria-hidden="true">→</span></a>
-      <div id="tg-lich-su" class="kb-panel" hidden>
-        <p class="lead">Từ cây bút lông ngỗng phải chấm mực liên tục đến cây bút tự chứa mực, hành trình kéo dài gần 300 năm, qua tay các nhà phát minh Đức, Anh, Romania, Mỹ, Nhật và cả những xưởng bút Việt Nam.</p>
-        <div class="figs wide">
-          <figure><img src="img/the-gioi-but/02-but-long-ngong.jpg" alt="Bút lông ngỗng chấm mực dưới ánh nến" loading="lazy"><figcaption>Ảnh: Cottonbro / Pexels</figcaption></figure>
-          <figure><img src="img/the-gioi-but/02-but-co.jpg" alt="Bút máy cổ và ngòi chấm mực trên bàn" loading="lazy"><figcaption>Ảnh: Sebastian Luna / Pexels</figcaption></figure>
-        </div>
-        <div class="prose">
-          <h3>Những mốc chính trên thế giới</h3>
-          <div class="table-wrap"><table class="timeline">
-            <thead><tr><th>Năm</th><th>Sự kiện</th></tr></thead>
-            <tbody>
-              <tr><td>1636</td><td>Daniel Schwenter (Đức) mô tả ý tưởng bút chứa mực ghép từ hai ống lông.</td></tr>
-              <tr><td>1809</td><td>Frederick Fölsch nhận bằng sáng chế bút máy đầu tiên ở Anh.</td></tr>
-              <tr><td>1819</td><td>Bút "Penographic" của John Scheffer là mẫu đầu tiên bán được trên thị trường.</td></tr>
-              <tr><td>25.05.1827</td><td>Petrache Poenaru (Romania) nhận bằng sáng chế Pháp cho cây bút có thân làm từ ống lông thiên nga.</td></tr>
-              <tr><td>1832</td><td>John Jacob Parker (Anh) đăng ký bút tự nạp mực bằng piston vặn ren.</td></tr>
-              <tr><td>1884</td><td>Lewis E. Waterman (Mỹ) được cấp bằng cho rãnh dẫn mực nhiều kênh, giúp mực chảy đều, nền tảng của bút máy hiện đại.</td></tr>
-              <tr><td>1912</td><td>Walter A. Sheaffer tung ra bút bơm bằng cần gạt (lever filler), mở đầu thời bút tự nạp mực.</td></tr>
-              <tr><td>1925</td><td>Namiki (Pilot) đưa nghệ thuật sơn mài maki-e Nhật Bản lên thân bút.</td></tr>
-              <tr><td>1929</td><td>Pelikan (Đức) ra mắt bút piston vặn hiện đại đầu tiên.</td></tr>
-              <tr><td>1940 đến 1950</td><td>Thời hoàng kim với Parker 51, Aurora 88, Sheaffer Snorkel.</td></tr>
-              <tr><td>Từ 1960</td><td>Bút bi chiếm ưu thế trong viết hằng ngày; bút máy chuyển dần sang ống mực và trở thành đồ chơi chữ, đồ sưu tầm.</td></tr>
-            </tbody>
-          </table></div>
-          <h3>Bút máy ở Việt Nam</h3>
-          <ul>
-            <li>Đầu thế kỷ XX: bút máy theo chân người Pháp vào Việt Nam, dần thay thế bút lông và ngòi chấm mực.</li>
-            <li>Hơn một thế kỷ sau đó, cây bút máy là vật dụng quý, có khi được giữ như một tài sản trong gia đình.</li>
-            <li>01.10.1959: nhà máy văn phòng phẩm đầu tiên của Việt Nam, Hồng Hà, được khánh thành, sản xuất bút máy, bút chì, mực theo dây chuyền.</li>
-            <li>Những năm 1970: bút Trung Quốc như Kim Tinh, Anh Hùng phổ biến trong học sinh; có lớp còn khắc tên lên bút làm quà chia tay.</li>
-            <li>Phong trào "Vở sạch chữ đẹp" giữ cho bút máy gắn với lớp học Việt Nam đến tận hôm nay.</li>
-            <li>2015: Mini Pen Show Hà Nội đầu tiên, tiền thân của Vietnam Pen Show.</li>
-          </ul>
-        </div>
-        <a class="kb-more" href="the-gioi-but.html#lich-su">Đọc trên trang Thế giới bút máy →</a>
-      </div>
-      <a href="the-gioi-but.html#cau-tao" role="button" aria-expanded="false" aria-controls="tg-cau-tao"><span><i>03</i>Cấu tạo bút máy</span><span aria-hidden="true">→</span></a>
-      <div id="tg-cau-tao" class="kb-panel" hidden>
-        <p class="lead">Một cây bút máy chỉ có vài bộ phận chính, nhưng mỗi bộ phận phối hợp chính xác để mực xuống đều, không nghẹt và không chảy tràn. Trái tim là ngòi và rãnh dẫn mực.</p>
-        <div class="figs wide">
-          <figure><img src="img/the-gioi-but/03-dau-but.jpg" alt="Cận cảnh đầu bút máy trên nền trắng" loading="lazy"><figcaption>Ảnh: Sahil Kharbanda / Pexels</figcaption></figure>
-          <figure><img src="img/the-gioi-but/03-than-ngoi.jpg" alt="Thân và ngòi bút máy màu vàng bạc" loading="lazy"><figcaption>Ảnh: Pixabay / Pexels</figcaption></figure>
-        </div>
-        <div class="prose">
-          <div class="table-wrap"><table>
-            <thead><tr><th>Bộ phận</th><th>Tên tiếng Anh</th><th>Vai trò</th></tr></thead>
-            <tbody>
-              <tr><td>Ngòi</td><td>Nib</td><td>Đưa mực xuống giấy; quyết định độ to nhỏ và cảm giác của nét.</td></tr>
-              <tr><td>Rãnh dẫn mực</td><td>Feed</td><td>Dẫn mực từ ống chứa xuống ngòi, đồng thời cho không khí đi ngược lên để cân bằng áp suất.</td></tr>
-              <tr><td>Cổ bút</td><td>Section / Grip</td><td>Chỗ cầm bút, giữ ngòi và rãnh dẫn mực.</td></tr>
-              <tr><td>Ống chứa mực</td><td>Reservoir</td><td>Ống mực, bộ bơm hoặc chính thân bút.</td></tr>
-              <tr><td>Cơ chế bơm</td><td>Filling system</td><td>Cách đưa mực vào bút (xem mục 05).</td></tr>
-              <tr><td>Thân bút</td><td>Barrel</td><td>Bảo vệ ống mực, quyết định trọng lượng và độ cân bằng.</td></tr>
-              <tr><td>Nắp bút</td><td>Cap</td><td>Bịt kín ngòi để mực không khô; nắp trong (inner cap) giúp giữ ẩm.</td></tr>
-              <tr><td>Kẹp</td><td>Clip</td><td>Giữ bút trong túi áo, thường mang dấu hiệu thương hiệu.</td></tr>
-            </tbody>
-          </table></div>
-          <h3>Bút máy hoạt động thế nào?</h3>
-          <p>Mực đi theo các rãnh nhỏ nhờ lực mao dẫn, giống nước thấm lên khăn giấy. Mỗi giọt mực đi xuống, một bọt khí nhỏ đi ngược lên ống chứa. Rãnh dẫn mực của Waterman năm 1884 chính là lời giải cho bài toán cân bằng mực và khí này, giúp bút hết cảnh nhỏ giọt hay nghẹt mực.</p>
-        </div>
-        <a class="kb-more" href="the-gioi-but.html#cau-tao">Đọc trên trang Thế giới bút máy →</a>
-      </div>
-      <a href="the-gioi-but.html#ngoi-but" role="button" aria-expanded="false" aria-controls="tg-ngoi-but"><span><i>04</i>Thế giới ngòi bút</span><span aria-hidden="true">→</span></a>
-      <div id="tg-ngoi-but" class="kb-panel" hidden>
-        <p class="lead">Ngòi là trái tim của cây bút máy. Chất liệu, cỡ và kiểu mài của ngòi quyết định nét chữ bạn để lại trên trang giấy.</p>
-        <div class="figs">
-          <figure><img src="img/the-gioi-but/04-ngoi-den-trang.jpg" alt="Cận cảnh ngòi bút máy, ảnh đen trắng" loading="lazy"><figcaption>Ảnh: Pacific / Pexels</figcaption></figure>
-          <figure><img src="img/the-gioi-but/04-ngoi-co.jpg" alt="Ngòi bút cổ có hoa văn kim loại" loading="lazy"><figcaption>Ảnh: Kristina Ohrband / Pexels</figcaption></figure>
-          <figure><img src="img/the-gioi-but/04-ngoi-vang.jpg" alt="Ngòi vàng trên trang thư pháp" loading="lazy"><figcaption>Ảnh: Pixabay / Pexels</figcaption></figure>
-        </div>
-        <div class="prose">
-          <h3>Chất liệu ngòi</h3>
-          <ul>
-            <li><b>Thép không gỉ:</b> bền, cứng, giá dễ chịu; lựa chọn tốt cho người mới.</li>
-            <li><b>Vàng 14K, 18K, 21K:</b> mềm và đàn hồi hơn, chống ăn mòn tốt; khắc ký hiệu tuổi vàng như "14K 585" hoặc "18K 750".</li>
-            <li><b>Mạ vàng:</b> ngòi thép phủ một lớp vàng mỏng, chủ yếu để đẹp, không đổi cảm giác viết.</li>
-            <li><b>Đầu ngòi (tipping):</b> viên kim loại siêu cứng hàn ở mũi ngòi, quen gọi là "iridium", ngày nay thường là hợp kim osmium hoặc ruthenium. Độ mịn khi viết phụ thuộc vào đầu ngòi được mài và chỉnh tốt, không chỉ vào thân ngòi là vàng hay thép.</li>
-          </ul>
-          <h3>Cỡ ngòi phổ biến</h3>
-          <div class="table-wrap"><table class="wide">
-            <thead><tr><th>Ký hiệu</th><th>Tên</th><th>Nét (tham khảo)</th><th>Phù hợp</th></tr></thead>
-            <tbody>
-              <tr><td>EF</td><td>Extra Fine</td><td>rất mảnh</td><td>chữ nhỏ, chữ Hán, giấy mỏng</td></tr>
-              <tr><td>F</td><td>Fine</td><td>khoảng 0,35 đến 0,6 mm</td><td>viết hằng ngày, ghi chép</td></tr>
-              <tr><td>M</td><td>Medium</td><td>khoảng 0,65 đến 0,8 mm</td><td>người mới, đa dụng</td></tr>
-              <tr><td>B</td><td>Broad</td><td>khoảng 0,8 đến 1 mm</td><td>chữ to, ký tên</td></tr>
-              <tr><td>BB</td><td>Double Broad</td><td>khoảng 1 mm trở lên</td><td>ký tên, ngắm mực</td></tr>
-            </tbody>
-          </table></div>
-          <p class="note">Ngòi Nhật thường nét mảnh hơn ngòi phương Tây cùng ký hiệu: cỡ M Nhật gần bằng F của châu Âu. Mỗi hãng một khác, nên thử trước khi chọn.</p>
-          <h3>Kiểu ngòi đặc biệt</h3>
-          <ul>
-            <li><b>Stub, Italic:</b> đầu dẹt, tạo nét ngang mảnh, nét dọc đậm; hợp viết calligraphy và chữ Việt có dấu.</li>
-            <li><b>Oblique (OM, OB):</b> mài xiên cho người cầm bút xoay.</li>
-            <li><b>Flex, soft:</b> ngòi đàn hồi, nét to ra khi ấn; phong cách các ngòi Waterman đầu thế kỷ XX.</li>
-            <li><b>Ngòi cong (fude):</b> ngòi gập cong kiểu Nhật, nét thay đổi theo góc cầm, gần với bút lông.</li>
-            <li><b>Ngòi chuyên dụng cho thư pháp:</b> bản rộng 1,1 mm, 1,5 mm và lớn hơn.</li>
-          </ul>
-        </div>
-        <a class="kb-more" href="the-gioi-but.html#ngoi-but">Đọc trên trang Thế giới bút máy →</a>
-      </div>
-      <a href="the-gioi-but.html#bom-muc" role="button" aria-expanded="false" aria-controls="tg-bom-muc"><span><i>05</i>Hệ thống bơm mực</span><span aria-hidden="true">→</span></a>
-      <div id="tg-bom-muc" class="kb-panel" hidden>
-        <p class="lead">Mực vào bút bằng cách nào? Từ ống nhỏ giọt thời sơ khai đến piston, cần gạt hay ống mực thay nhanh, mỗi cơ chế là một lời giải kỹ thuật riêng và một phần lịch sử của các hãng bút.</p>
-        <div class="figs">
-          <figure><img src="img/the-gioi-but/05-nhung-muc.jpg" alt="Nhúng ngòi bút máy vào lọ mực" loading="lazy"><figcaption>Ảnh: Katya Wolf / Pexels</figcaption></figure>
-          <figure><img src="img/the-gioi-but/05-lo-muc.jpg" alt="Bút máy đặt cạnh lọ mực" loading="lazy"><figcaption>Ảnh: Iago Gleison / Pexels</figcaption></figure>
-        </div>
-        <div class="prose">
-          <div class="table-wrap"><table class="wide">
-            <thead><tr><th>Cơ chế</th><th>Cách hoạt động</th><th>Ưu điểm</th><th>Lưu ý</th><th>Thời kỳ / ví dụ</th></tr></thead>
-            <tbody>
-              <tr><td>Ống mực (cartridge)</td><td>Ống nhựa đầy mực cắm vào cổ bút</td><td>Tiện, sạch, dễ mang theo</td><td>Ít mực, rác nhựa, màu hạn chế</td><td>Phổ biến nhất từ sau 1960</td></tr>
-              <tr><td>Bộ bơm (converter)</td><td>Ống piston nhỏ thay chỗ ống mực, hút mực từ lọ</td><td>Dùng được mực lọ cho bút dùng ống</td><td>Dung tích nhỏ</td><td>Đi kèm đa số bút hiện nay</td></tr>
-              <tr><td>Piston</td><td>Vặn núm cuối thân, piston hút mực vào cả thân bút</td><td>Chứa nhiều mực</td><td>Phải hút từ lọ</td><td>Pelikan 1929, Montblanc 149</td></tr>
-              <tr><td>Ống nhỏ giọt (eyedropper)</td><td>Bơm thẳng mực vào thân bút bằng ống nhỏ giọt</td><td>Dung tích rất lớn, đơn giản</td><td>Dễ "ợ" mực khi gần hết hoặc khi nhiệt độ thay đổi</td><td>Kiểu bút đầu tiên, vẫn được dùng</td></tr>
-              <tr><td>Cần gạt (lever filler)</td><td>Kéo cần gạt ép túi cao su, thả ra để hút mực</td><td>Bơm nhanh, bền</td><td>Túi cao su lão hóa, cần thay</td><td>Sheaffer 1912, phổ biến nhất thời vintage</td></tr>
-              <tr><td>Nút bấm (button filler)</td><td>Bấm nút ở đuôi thân để ép túi mực</td><td>Thân bút gọn, liền mạch</td><td>Túi cao su cần thay</td><td>Parker Duofold</td></tr>
-              <tr><td>Hút chân không (vacuum)</td><td>Đẩy cần hoặc nút để tạo chân không hút mực</td><td>Dung tích lớn</td><td>Gioăng cần bảo dưỡng</td><td>Parker Vacumatic, Pilot Custom 823</td></tr>
-              <tr><td>Snorkel</td><td>Ống hút nhỏ thò ra, ngòi không cần nhúng mực</td><td>Không dính mực vào ngòi</td><td>Cơ chế phức tạp</td><td>Sheaffer thập niên 1950</td></tr>
-            </tbody>
-          </table></div>
-          <p class="note">Gợi ý cho người mới: bút ống mực kèm converter là lựa chọn linh hoạt nhất. Khi đã quen mực lọ, hãy thử bút piston để có nhiều mực hơn.</p>
-        </div>
-        <a class="kb-more" href="the-gioi-but.html#bom-muc">Đọc trên trang Thế giới bút máy →</a>
-      </div>
-      <a href="the-gioi-but.html#muc" role="button" aria-expanded="false" aria-controls="tg-muc"><span><i>06</i>Mực</span><span aria-hidden="true">→</span></a>
-      <div id="tg-muc" class="kb-panel" hidden>
-        <p class="lead">Mực bút máy là mực gốc nước, loãng và được pha riêng để chảy qua những rãnh rất nhỏ. Hàng trăm màu, hiệu ứng ánh kim, lấp lánh, đổi sắc: chọn mực cũng là một niềm vui.</p>
-        <div class="figs">
-          <figure><img src="img/the-gioi-but/06-lo-muc-mau.jpg" alt="Các lọ mực nhiều màu và bút máy" loading="lazy"><figcaption>Ảnh: Sharyn Chew / Pexels</figcaption></figure>
-          <figure><img src="img/the-gioi-but/06-hai-lo-muc.jpg" alt="Hai lọ mực và một cây bút trên bàn" loading="lazy"><figcaption>Ảnh: Suhashanjar / Pexels</figcaption></figure>
-          <figure><img src="img/the-gioi-but/06-muc-loang.jpg" alt="Mực xanh loang cạnh bút máy" loading="lazy"><figcaption>Ảnh: David Pennington / Unsplash</figcaption></figure>
-        </div>
-        <div class="prose">
-          <div class="table-wrap"><table class="wide">
-            <thead><tr><th>Loại mực</th><th>Thành phần</th><th>Ưu điểm</th><th>Lưu ý</th></tr></thead>
-            <tbody>
-              <tr><td>Gốc thuốc nhuộm (dye-based)</td><td>Thuốc nhuộm tan hoàn toàn trong nước</td><td>Nhiều màu nhất, dễ rửa, an toàn cho bút</td><td>Kém chịu nước, dễ phai dưới nắng</td></tr>
-              <tr><td>Gốc bột màu (pigment)</td><td>Hạt màu siêu mịn lơ lửng trong nước</td><td>Chống nước, bền màu, hợp lưu trữ giấy tờ</td><td>Dễ nghẹt nếu để khô; rửa bút thường xuyên</td></tr>
-              <tr><td>Mực sắt (iron gall)</td><td>Sắt sunfat phản ứng với axit tannic từ mụn sồi</td><td>Đậm dần sau khi viết, rất bền với thời gian</td><td>Có tính axit; chỉ dùng cho bút viết thường xuyên</td></tr>
-              <tr><td>Mực nhũ (shimmer)</td><td>Mực nhuộm có thêm hạt nhũ kim loại</td><td>Lấp lánh trên giấy tốt</td><td>Hợp ngòi to; lắc đều, rửa bút kỹ</td></tr>
-              <tr><td>Ánh kim (sheen), đổi sắc (shading)</td><td>Mực đậm đặc thuốc nhuộm</td><td>Ánh đỏ, ánh xanh ở mép nét; nét đậm nhạt</td><td>Khô chậm hơn</td></tr>
-            </tbody>
-          </table></div>
-          <h3>Điều nên biết</h3>
-          <ul>
-            <li>Mực sắt có lịch sử hàng thế kỷ: nhiều bản thảo của Leonardo da Vinci được viết bằng loại mực này.</li>
-            <li>Không dùng mực tàu, mực thư pháp hay mực bút chấm cho bút máy: chất keo (như gôm arabic) sẽ làm nghẹt rãnh dẫn mực.</li>
-            <li>Khi đổi loại mực, rửa bút bằng nước sạch trước để tránh mực kết tủa.</li>
-            <li>Thử mực trên giấy tốt để thấy rõ ánh kim và đổi sắc.</li>
-          </ul>
-          <p class="note">Tại Vietnam Pen Show, khách tham quan có thể tự pha màu mực ở góc Pha mực và cá nhân hóa, hoặc tham gia các workshop pha mực của thương hiệu đồng hành (Sailor đã tổ chức Ink Blending năm 2025).</p>
-        </div>
-        <a class="kb-more" href="the-gioi-but.html#muc">Đọc trên trang Thế giới bút máy →</a>
-      </div>
-      <a href="the-gioi-but.html#giay" role="button" aria-expanded="false" aria-controls="tg-giay"><span><i>07</i>Giấy và vật liệu viết</span><span aria-hidden="true">→</span></a>
-      <div id="tg-giay" class="kb-panel" hidden>
-        <p class="lead">Cùng một cây bút, cùng một lọ mực, nhưng trên mỗi loại giấy nét chữ lại khác. Giấy tốt giữ nét sắc, không lem, không thấm sang mặt sau và làm hiện rõ màu mực.</p>
-        <div class="figs">
-          <figure><img src="img/the-gioi-but/07-so-ke-dong.jpg" alt="Cây bút đặt trên trang sổ kẻ dòng" loading="lazy"><figcaption>Ảnh: Budget Bizar / Pexels</figcaption></figure>
-          <figure><img src="img/the-gioi-but/07-giay-o.jpg" alt="Trang nhật ký viết mực nâu trên giấy ô" loading="lazy"><figcaption>Ảnh: Katya Wolf / Pexels</figcaption></figure>
-          <figure><img src="img/the-gioi-but/07-giay-van.jpg" alt="Thư pháp mực đen trên giấy có vân" loading="lazy"><figcaption>Ảnh: Katya Wolf / Pexels</figcaption></figure>
-        </div>
-        <div class="prose">
-          <h3>Những lỗi thường gặp trên giấy kém</h3>
-          <ul>
-            <li><b>Nhòe sợi (feathering):</b> mực loang theo sớ giấy, nét bị tưa.</li>
-            <li><b>Thấm mặt sau (bleed-through):</b> mực xuyên sang trang sau.</li>
-            <li><b>Hằn bóng (ghosting):</b> nhìn thấy chữ từ mặt sau dù mực không thấm qua.</li>
-          </ul>
-          <h3>Chọn giấy cho bút máy</h3>
-          <ul>
-            <li>Độ dày (định lượng, gsm) không phải tất cả: lớp phủ bề mặt (sizing) mới quyết định giấy có "ăn" mực hay không. Có giấy mỏng 52 gsm vẫn viết bút máy rất đẹp, có giấy 100 gsm vẫn nhòe.</li>
-            <li>Người mới có thể bắt đầu với giấy từ 80 gsm có bề mặt láng.</li>
-            <li>Giấy láng giúp hiện ánh kim (sheen) và đổi sắc (shading) rõ hơn; giấy xốp hút mực nhanh, khô nhanh nhưng nét to ra.</li>
-            <li>Các kiểu dòng kẻ: kẻ ngang, ô vuông, chấm (dot grid), trơn; vở ô ly là đặc trưng của lớp học Việt Nam.</li>
-          </ul>
-          <h3>Vật liệu viết truyền thống của người Việt</h3>
-          <ul>
-            <li><b>Giấy dó:</b> làm từ vỏ cây dó, gắn với các làng nghề như Yên Thái (Hà Nội), Đống Cao (Bắc Ninh); dùng cho thư pháp, tranh Đông Hồ.</li>
-            <li><b>Bút lông và mực tàu:</b> công cụ của chữ Hán Nôm trước khi bút máy đến.</li>
-          </ul>
-        </div>
-        <a class="kb-more" href="the-gioi-but.html#giay">Đọc trên trang Thế giới bút máy →</a>
-      </div>
-      <a href="the-gioi-but.html#vat-lieu" role="button" aria-expanded="false" aria-controls="tg-vat-lieu"><span><i>08</i>Vật liệu và chế tác</span><span aria-hidden="true">→</span></a>
-      <div id="tg-vat-lieu" class="kb-panel" hidden>
-        <p class="lead">Thân bút có thể là cao su lưu hóa, celluloid, nhựa acrylic, kim loại hay gỗ, rồi được phủ sơn mài, khắc, vẽ tay. Mỗi chất liệu kể một câu chuyện về thời đại và tay nghề người thợ.</p>
-        <div class="figs">
-          <figure><img src="img/the-gioi-but/08-but-cam.jpg" alt="Bút máy màu cam trên nền cam" loading="lazy"><figcaption>Ảnh: Valentin Ivantsov / Pexels</figcaption></figure>
-          <figure><img src="img/the-gioi-but/08-but-go.jpg" alt="Bút máy thân gỗ viền vàng" loading="lazy"><figcaption>Ảnh: Towfiqu Barbhuiya / Pexels</figcaption></figure>
-          <figure><img src="img/the-gioi-but/08-but-ran.jpg" alt="Bút cổ đặt trên giá chạm hình rắn" loading="lazy"><figcaption>Ảnh: Coppertist Wu / Pexels</figcaption></figure>
-        </div>
-        <div class="prose">
-          <div class="table-wrap"><table>
-            <thead><tr><th>Chất liệu</th><th>Đặc điểm</th><th>Thời kỳ / ví dụ</th></tr></thead>
-            <tbody>
-              <tr><td>Ebonite (cao su lưu hóa)</td><td>Cao su trộn lưu huỳnh, ấm tay, dễ tiện, có thể phai màu theo thời gian</td><td>Vật liệu chính đầu thế kỷ XX; nay dùng cho bút thủ công</td></tr>
-              <tr><td>Celluloid</td><td>Nhựa sớm, vân xà cừ, vân đá sống động; hơi hút ẩm tay</td><td>Thời hoàng kim 1920 đến 1950; Visconti, Omas</td></tr>
-              <tr><td>Nhựa acrylic, resin</td><td>Đúc hoặc tiện, màu phong phú, bền, giá hợp lý</td><td>Phổ biến nhất hiện nay</td></tr>
-              <tr><td>Nhựa trong suốt (demonstrator)</td><td>Thấy được cơ chế và màu mực bên trong</td><td>Bút piston, eyedropper hiện đại</td></tr>
-              <tr><td>Kim loại</td><td>Đồng thau, nhôm, thép, bạc, titan: nặng, chắc, có thể khắc</td><td>Bút ký, bút công sở</td></tr>
-              <tr><td>Gỗ và vật liệu tự nhiên</td><td>Vân gỗ độc bản, cần dầu dưỡng</td><td>Bút thủ công</td></tr>
-            </tbody>
-          </table></div>
-          <h3>Kỹ thuật trang trí</h3>
-          <ul>
-            <li><b>Urushi (sơn mài Nhật):</b> nhựa cây sơn quét nhiều lớp trong nhiều tháng, bền và chống ẩm.</li>
-            <li><b>Maki-e:</b> rắc bột vàng, bạc lên lớp sơn ướt để tạo hình. Namiki (Pilot) đưa maki-e lên bút máy từ năm 1925, cùng nghệ nhân Matsuda Gonroku. Các kiểu chính: hira maki-e (phẳng), taka maki-e (nổi), raden (khảm xà cừ).</li>
-            <li><b>Guilloché và khắc:</b> hoa văn khắc máy hoặc tay trên kim loại quý.</li>
-            <li><b>Vẽ tay, khắc tên, cá nhân hóa:</b> như nón lá và bút vẽ tay xuất hiện tại Vietnam Pen Show 2025.</li>
-          </ul>
-          <p class="note">Sơn mài Việt Nam có cùng gốc nhựa cây sơn với urushi Nhật Bản, một sợi dây nối giữa hai nền thủ công.</p>
-        </div>
-        <a class="kb-more" href="the-gioi-but.html#vat-lieu">Đọc trên trang Thế giới bút máy →</a>
-      </div>
-      <a href="the-gioi-but.html#cham-soc" role="button" aria-expanded="false" aria-controls="tg-cham-soc"><span><i>09</i>Sử dụng và chăm sóc</span><span aria-hidden="true">→</span></a>
-      <div id="tg-cham-soc" class="kb-panel" hidden>
-        <p class="lead">Một cây bút máy được chăm sóc đúng cách có thể theo bạn cả đời, thậm chí truyền lại cho thế hệ sau. Bí quyết chủ yếu là nước sạch và thói quen đậy nắp.</p>
-        <div class="figs wide">
-          <figure><img src="img/the-gioi-but/09-la-thu.jpg" alt="Bút máy đặt trên lá thư viết tay" loading="lazy"><figcaption>Ảnh: Richardkhuptong / Pexels</figcaption></figure>
-          <figure><img src="img/the-gioi-but/09-so-da.jpg" alt="Bút máy và sổ da trên bàn gỗ" loading="lazy"><figcaption>Ảnh: Coppertist Wu / Pexels</figcaption></figure>
-        </div>
-        <div class="prose">
-          <h3>Cách viết đúng</h3>
-          <ul>
-            <li>Cầm nhẹ, không ấn mạnh: mực tự chảy.</li>
-            <li>Mặt ngòi hướng lên, hai nửa ngòi chạm giấy đều.</li>
-            <li>Không cho người khác mượn viết lâu: ngòi dần "quen" góc cầm của chủ.</li>
-          </ul>
-          <h3>Chăm sóc hằng ngày</h3>
-          <ol>
-            <li>Đậy nắp ngay khi ngừng viết để mực không khô ở ngòi.</li>
-            <li>Để bút nằm ngang hoặc ngòi hướng lên.</li>
-            <li>Bút không dùng trong vài tuần: rửa sạch và để khô trước khi cất.</li>
-            <li>Tránh để bút dưới nắng, trong xe ô tô nóng hay mang lên máy bay khi đầy mực (áp suất thay đổi dễ làm rỉ mực).</li>
-          </ol>
-          <h3>Rửa bút (khoảng mỗi 4 đến 6 tuần, hoặc mỗi lần đổi mực)</h3>
-          <ol>
-            <li>Tháo ống mực hoặc bơm hết mực ra.</li>
-            <li>Bơm nước sạch, ấm vừa phải (không dùng nước nóng), xả nhiều lần đến khi nước trong.</li>
-            <li>Mực khó rửa: dùng dung dịch rửa bút chuyên dụng hoặc nước pha vài giọt nước rửa chén loãng, rồi tráng lại bằng nước sạch.</li>
-            <li>Lau khô bằng khăn mềm, để ngòi hướng xuống trên khăn giấy cho nước rút hết.</li>
-          </ol>
-          <h3>Không nên</h3>
-          <ul>
-            <li>Không dùng cồn, axeton hay hóa chất mạnh: làm hỏng nhựa và celluloid.</li>
-            <li>Không ngâm bút kim loại, bút sơn mài trong nước quá lâu.</li>
-            <li>Không tự uốn, mài ngòi nếu chưa có kinh nghiệm: hãy mang đến Pen Clinic.</li>
-          </ul>
-        </div>
-        <a class="kb-more" href="the-gioi-but.html#cham-soc">Đọc trên trang Thế giới bút máy →</a>
-      </div>
-      <a href="the-gioi-but.html#sua-chua" role="button" aria-expanded="false" aria-controls="tg-sua-chua"><span><i>10</i>Sửa chữa và phục chế</span><span aria-hidden="true">→</span></a>
-      <div id="tg-sua-chua" class="kb-panel" hidden>
-        <p class="lead">Bút máy được làm để sửa được. Một cây bút cũ của ông bà, sau khi thay túi mực và chỉnh ngòi, có thể viết lại như xưa. Đó là tinh thần của Pen Clinic tại mỗi mùa Pen Show.</p>
-        <div class="figs wide">
-          <figure><img src="img/the-gioi-but/10-ngoi-muc.jpg" alt="Ngòi bút, bút và lọ mực trên bàn gỗ" loading="lazy"><figcaption>Ảnh: Alexey Demidov / Pexels</figcaption></figure>
-          <figure><img src="img/the-gioi-but/02-but-co.jpg" alt="Bộ sưu tập bút máy cổ" loading="lazy"><figcaption>Ảnh: Sebastian Luna / Pexels</figcaption></figure>
-        </div>
-        <div class="prose">
-          <div class="table-wrap"><table>
-            <thead><tr><th>Triệu chứng</th><th>Nguyên nhân thường gặp</th><th>Cách xử lý</th></tr></thead>
-            <tbody>
-              <tr><td>Không ra mực, khó bắt đầu nét</td><td>Mực khô ở ngòi; rãnh dẫn mực nghẹt</td><td>Rửa bút; chạm ngòi vào giấy ẩm hoặc nước</td></tr>
-              <tr><td>Mực ra không đều, đứt nét</td><td>Khe ngòi quá hẹp; mực khô</td><td>Rửa bút; nhờ thợ chỉnh khe ngòi</td></tr>
-              <tr><td>Bút rỉ, "ợ" mực</td><td>Ống mực gần hết; nhiệt độ thay đổi; nứt cổ bút</td><td>Bơm đầy mực; kiểm tra gioăng, ren</td></tr>
-              <tr><td>Ngòi xước, vướng giấy</td><td>Hai nửa đầu ngòi lệch nhau</td><td>Chỉnh ngòi (nib tuning), mài nhẹ đầu ngòi</td></tr>
-              <tr><td>Bút cổ không hút mực</td><td>Túi cao su đã mục, gioăng piston khô</td><td>Thay túi mực, thay gioăng, bôi mỡ silicon</td></tr>
-              <tr><td>Ngòi cong, gãy</td><td>Rơi bút, cắm nắp sai</td><td>Nắn lại hoặc thay ngòi</td></tr>
-            </tbody>
-          </table></div>
-          <h3>Phục chế bút cổ</h3>
-          <p>Thường gồm: tháo rời và làm sạch, thay túi cao su (với bút cần gạt, nút bấm), đánh bóng thân, phục hồi chữ khắc, chỉnh và mài ngòi. Nguyên tắc của người phục chế là giữ tối đa bộ phận gốc và chỉ thay khi cần.</p>
-          <h3>Khi nào tự làm, khi nào nhờ thợ?</h3>
-          <ul>
-            <li><b>Tự làm được:</b> rửa bút, thay ống mực, lau ngòi.</li>
-            <li><b>Nên nhờ thợ:</b> chỉnh và mài ngòi, thay túi mực, sửa piston, đánh bóng celluloid và sơn mài, bút có giá trị sưu tầm.</li>
-          </ul>
-          <p class="note">Tại Vietnam Pen Show, góc Pen Clinic là nơi người thợ chỉnh ngòi, sửa và bảo dưỡng bút trực tiếp cho khách.</p>
-        </div>
-        <div class="btns" style="justify-content: flex-start; margin-top: 40px">
-          <a class="btn" href="2026.html">Gặp Pen Clinic tại mùa 2026</a>
-        </div>
-        <a class="kb-more" href="the-gioi-but.html#sua-chua">Đọc trên trang Thế giới bút máy →</a>
       </div>
     </div>
   </section>
+  <!-- HẾT MÙA 2026 -->
+
+  <section id="the-gioi-but" class="wrap section stack center" style="gap: 28px">
+    <p class="script">Thế giới bút máy</p>
+    <h2 class="aw-head" style="margin-top:-12px">Một thế giới bắt đầu <em>từ một nét mực.</em></h2>
+    <p class="body-lg">Phía sau một cây bút máy là cả lịch sử, kỹ thuật, nghệ thuật và những câu chuyện con người. Kho kiến thức dành cho cả người mới bắt đầu lẫn nhà sưu tầm.</p>
+    <div class="aw-world" style="margin-top: 12px">
+        <a class="aw-topic big" href="the-gioi-but.html#nhap-mon"><img src="img/the-gioi-but/01-viet-chu.jpg" alt="" loading="lazy"><span class="bar"><span><i>01</i><h3>Nhập môn bút máy</h3><p>Bút tự mang mực, dẫn xuống ngòi nhờ lực mao dẫn.</p></span><span class="go" aria-hidden="true">↗</span></span></a>
+        <a class="aw-topic" href="the-gioi-but.html#lich-su"><img src="img/the-gioi-but/02-but-long-ngong.jpg" alt="" loading="lazy"><span class="bar"><span><i>02</i><h3>Lịch sử bút máy</h3></span><span class="go" aria-hidden="true">↗</span></span></a>
+        <a class="aw-topic" href="the-gioi-but.html#cau-tao"><img src="img/the-gioi-but/03-than-ngoi.jpg" alt="" loading="lazy"><span class="bar"><span><i>03</i><h3>Cấu tạo bút máy</h3></span><span class="go" aria-hidden="true">↗</span></span></a>
+        <a class="aw-topic" href="the-gioi-but.html#ngoi-but"><img src="img/the-gioi-but/04-ngoi-vang.jpg" alt="" loading="lazy"><span class="bar"><span><i>04</i><h3>Thế giới ngòi bút</h3></span><span class="go" aria-hidden="true">↗</span></span></a>
+        <a class="aw-topic" href="the-gioi-but.html#bom-muc"><img src="img/the-gioi-but/05-lo-muc.jpg" alt="" loading="lazy"><span class="bar"><span><i>05</i><h3>Hệ thống bơm mực</h3></span><span class="go" aria-hidden="true">↗</span></span></a>
+        <a class="aw-topic big" href="the-gioi-but.html#muc"><img src="img/the-gioi-but/06-muc-loang.jpg" alt="" loading="lazy"><span class="bar"><span><i>06</i><h3>Mực</h3><p>Hàng trăm màu, ánh kim, lấp lánh, đổi sắc.</p></span><span class="go" aria-hidden="true">↗</span></span></a>
+        <a class="aw-topic" href="the-gioi-but.html#giay"><img src="img/the-gioi-but/07-giay-van.jpg" alt="" loading="lazy"><span class="bar"><span><i>07</i><h3>Giấy và vật liệu viết</h3></span><span class="go" aria-hidden="true">↗</span></span></a>
+        <a class="aw-topic" href="the-gioi-but.html#vat-lieu"><img src="img/the-gioi-but/08-but-go.jpg" alt="" loading="lazy"><span class="bar"><span><i>08</i><h3>Vật liệu và chế tác</h3></span><span class="go" aria-hidden="true">↗</span></span></a>
+        <a class="aw-topic" href="the-gioi-but.html#cham-soc"><img src="img/the-gioi-but/09-so-da.jpg" alt="" loading="lazy"><span class="bar"><span><i>09</i><h3>Sử dụng và chăm sóc</h3></span><span class="go" aria-hidden="true">↗</span></span></a>
+        <a class="aw-topic" href="the-gioi-but.html#sua-chua"><img src="img/the-gioi-but/10-ngoi-muc.jpg" alt="" loading="lazy"><span class="bar"><span><i>10</i><h3>Sửa chữa và phục chế</h3></span><span class="go" aria-hidden="true">↗</span></span></a>
+    </div>
+    <p class="muted" style="font-size: 13px">Ảnh minh họa: Pexels và Unsplash, ghi nguồn chi tiết trên trang Thế giới bút máy.</p>
+    <a class="btn ghost" href="the-gioi-but.html">Đọc toàn bộ tài liệu</a>
+  </section>
 
   <section id="cong-dong" class="band">
+    <span class="tc-note" aria-hidden="true" style="left: 6%; top: 64px; transform: rotate(-7deg)">hẹn bạn ở Hồ Văn</span>
     <div class="wrap section stack center" style="gap: 40px">
       <p class="script">Cộng đồng</p>
       <div class="news">
@@ -893,10 +1161,15 @@ button.edition[aria-expanded="true"] .toggle-icon::after { transform: rotate(0de
   </section>
 </main>
 
-<footer>
+<footer class="aw-foot">
   <div class="wrap">
-    <span>© Vietnam Pen · Kết nối bằng cây bút, lưu giữ bằng nét chữ</span>
-    <nav aria-label="Liên kết cuối trang"><a href="2026.html">Mùa 2026</a><a href="#the-gioi-but">Thế giới bút</a><a href="https://www.facebook.com/Vietnampenshow1" rel="noopener">Facebook</a><a href="#doi-tac">Liên hệ</a></nav>
+    <div class="grid">
+      <div><h4>Vietnam Pen</h4><p class="script">Kết nối bằng cây bút, lưu giữ bằng nét chữ</p></div>
+      <div><h4>Khám phá</h4><nav aria-label="Khám phá"><a href="2026.html">Mùa 2026</a><a href="the-gioi-but.html">Thế giới bút</a><a href="#cac-mua">Các mùa</a><a href="en/index.html" lang="en" hreflang="en">English</a></nav></div>
+      <div><h4>Liên hệ</h4><nav aria-label="Liên hệ"><a href="https://www.facebook.com/Vietnampenshow1" rel="noopener">Facebook ↗</a><a href="#doi-tac">Hợp tác</a><a href="#nhan-tin">Nhận tin</a></nav></div>
+    </div>
+    <p class="word" aria-hidden="true">VIETNAM PEN SHOW</p>
+    <div class="end"><span>© Vietnam Pen</span><span>Hồ Văn · 58 P. Quốc Tử Giám, Hà Nội</span></div>
   </div>
 </footer>
 
@@ -1113,6 +1386,204 @@ button.edition[aria-expanded="true"] .toggle-icon::after { transform: rotate(0de
     requestAnimationFrame(tick);
   }
   requestAnimationFrame(tick);
+})();
+</script>
+<script>
+// Tạp chí Mùa 2026: cuốn sách lật trang trên máy tính, vuốt từng trang trên điện thoại
+(function () {
+  var track = document.getElementById('mg-track');
+  if (!track) return;
+  var prev = document.getElementById('mg-prev'), next = document.getElementById('mg-next'), count = document.getElementById('mg-count');
+  var pages = [].slice.call(track.querySelectorAll('.mg-pg'));
+  var homes = pages.map(function (p) { return p.parentNode; });
+  var total = pages.length, N = (total - 2) / 2;
+  var wide = window.matchMedia('(min-width: 761px)');
+  var DUR = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 950;
+
+  // ---- sách (máy tính)
+  var book = document.createElement('div');
+  book.className = 'bk'; book.tabIndex = 0;
+  book.setAttribute('role', 'region'); book.setAttribute('aria-label', 'Tạp chí Mùa 2026, bấm trang phải hoặc phím mũi tên để lật');
+  book.innerHTML = '<div class="bk-in"></div>';
+  var hint = document.createElement('p'); hint.className = 'bk-hint';
+  hint.textContent = 'Bấm vào trang bên phải để lật tiếp, trang bên trái để lật lại. Có thể vuốt hoặc dùng phím mũi tên.';
+  track.parentNode.insertBefore(book, track);
+  track.parentNode.insertBefore(hint, track);
+  var inner = book.firstChild, leaves = [], k = 0, busy = 0, built = false;
+
+  function face(cls, page) { var f = document.createElement('div'); f.className = cls; f.appendChild(page); return f; }
+  function build() {
+    if (built) return; built = true;
+    inner.innerHTML = '';
+    inner.appendChild(face('bk-side bk-l', pages[0]));
+    inner.appendChild(face('bk-side bk-r', pages[total - 1]));
+    leaves = [];
+    for (var i = 0; i < N; i++) {
+      var leaf = document.createElement('div'); leaf.className = 'bk-leaf';
+      leaf.appendChild(face('bk-face bk-front', pages[2 * i + 1]));
+      leaf.appendChild(face('bk-face bk-back', pages[2 * i + 2]));
+      inner.appendChild(leaf); leaves.push(leaf);
+    }
+    settle(); label();
+  }
+  function unbuild() {
+    if (!built) return; built = false;
+    pages.forEach(function (p, i) { homes[i].appendChild(p); });
+    inner.innerHTML = ''; leaves = [];
+    trackLabel();
+  }
+  function settle() {
+    leaves.forEach(function (l, i) {
+      var f = i < k;
+      l.classList.toggle('flipped', f);
+      l.classList.toggle('next', i === k);
+      l.classList.toggle('prev', i === k - 1);
+      l.style.zIndex = f ? String(i + 1) : String(2 * N - i);
+      l.setAttribute('aria-hidden', 'true');
+    });
+    if (leaves[k - 1]) leaves[k - 1].querySelector('.bk-back').parentNode.removeAttribute('aria-hidden');
+    if (leaves[k]) leaves[k].removeAttribute('aria-hidden');
+  }
+  function step(dir) {
+    var l;
+    if (dir > 0 && k < N) { l = leaves[k]; l.style.zIndex = String(300 + k); k++; l.classList.add('flipped'); }
+    else if (dir < 0 && k > 0) { k--; l = leaves[k]; l.style.zIndex = String(300 + N - k); l.classList.remove('flipped'); }
+    else return;
+    busy++; label();
+    setTimeout(function () { busy--; if (!busy) settle(); }, DUR + 40);
+  }
+  function flipTo(t) {
+    t = Math.max(0, Math.min(N, t));
+    var n = Math.abs(t - k), d = t > k ? 1 : -1;
+    for (var j = 0; j < n; j++) setTimeout(function () { step(d); }, j * 150);
+  }
+  function label() {
+    count.textContent = k === 0 ? 'Bìa · trang 2 / ' + total : 'Trang ' + (2 * k + 1) + ' và ' + (2 * k + 2) + ' / ' + total;
+    prev.disabled = k === 0; next.disabled = k === N;
+  }
+  var downX = null, moved = false;
+  book.addEventListener('pointerdown', function (e) { downX = e.clientX; moved = false; });
+  book.addEventListener('pointerup', function (e) {
+    if (downX === null) return;
+    var dx = e.clientX - downX; downX = null;
+    if (Math.abs(dx) > 40) { moved = true; step(dx < 0 ? 1 : -1); }
+  });
+  book.addEventListener('click', function (e) {
+    if (moved) { moved = false; return; }
+    if (e.target.closest('a, button')) return;
+    var r = book.getBoundingClientRect();
+    step(e.clientX > r.left + r.width / 2 ? 1 : -1);
+  });
+  book.addEventListener('keydown', function (e) {
+    if (e.key === 'ArrowRight') { e.preventDefault(); step(1); }
+    if (e.key === 'ArrowLeft') { e.preventDefault(); step(-1); }
+  });
+
+  // ---- vuốt từng trang (điện thoại)
+  function items() { return [].slice.call(track.querySelectorAll('.mg-pg')); }
+  function current() {
+    var list = items(), best = 0, d = Infinity, tr = track.getBoundingClientRect(), m = tr.left + tr.width / 2;
+    list.forEach(function (el, i) { var r = el.getBoundingClientRect(), x = Math.abs(r.left + r.width / 2 - m); if (x < d) { d = x; best = i; } });
+    return best;
+  }
+  function go(i) {
+    var list = items(); i = Math.max(0, Math.min(list.length - 1, i));
+    var r = list[i].getBoundingClientRect(), tr = track.getBoundingClientRect();
+    track.scrollBy({ left: (r.left + r.width / 2) - (tr.left + tr.width / 2), behavior: 'smooth' });
+  }
+  function trackLabel() {
+    if (built) return;
+    var i = current();
+    count.textContent = i === 0 ? 'Bìa' : 'Trang ' + (i + 1) + ' / ' + total;
+    prev.disabled = i === 0; next.disabled = i === total - 1;
+  }
+  track.addEventListener('keydown', function (e) {
+    if (e.key === 'ArrowRight') { e.preventDefault(); go(current() + 1); }
+    if (e.key === 'ArrowLeft') { e.preventDefault(); go(current() - 1); }
+  });
+  var t; track.addEventListener('scroll', function () { clearTimeout(t); t = setTimeout(trackLabel, 60); }, { passive: true });
+
+  // ---- nút chung, mục lục, đổi khổ màn hình
+  prev.addEventListener('click', function () { built ? step(-1) : go(current() - 1); });
+  next.addEventListener('click', function () { built ? step(1) : go(current() + 1); });
+  pages.forEach(function (p) {
+    p.querySelectorAll('[data-go]').forEach(function (b) {
+      b.addEventListener('click', function (e) {
+        e.stopPropagation();
+        var pg = +b.getAttribute('data-go');
+        built ? flipTo(Math.ceil(pg / 2) - 1) : go(pg - 1);
+      });
+    });
+  });
+  function mode() { wide.matches ? build() : unbuild(); }
+  if (wide.addEventListener) wide.addEventListener('change', mode); else wide.addListener(mode);
+  mode(); trackLabel();
+})();
+</script>
+<script>
+// Chương trình 2026: hai tab ngày, mở đúng ngày Chủ Nhật nếu hôm nay là 06.12.2026
+(function () {
+  var box = document.getElementById('aw-day');
+  if (!box) return;
+  var days = [
+    { h: 'Ngày của bút và sưu tầm', q: '“Cây bút có gì thú vị?”', s: [
+      ['08:30 đến 09:00', 'Đón tiếp đại biểu, khách mời'],
+      ['09:00 đến 09:10', 'Biểu diễn nghệ thuật chèo', 'Đoàn chèo Hà Nội'],
+      ['09:17 đến 09:25', 'Phát biểu khai mạc', 'TS. Lê Xuân Kiêu'],
+      ['09:25 đến 09:40', 'Tổng kết cuộc thi “950 Nét chữ”, nhận xét chuyên môn, vinh danh tác giả triển lãm'],
+      ['09:40 đến 10:15', 'Trao giải chuyên môn, giải đặc biệt và chuyên đề', 'Văn Miếu, Pilot và các đơn vị'],
+      ['10:15 đến 10:25', 'Biểu diễn Hand Drum'],
+      ['10:35 đến 10:45', 'Nghi thức khai bút'],
+      ['13:30 đến 17:00', 'Pen Clinic, pha trộn mực, bút custom, trải nghiệm thương hiệu, các phiên thực hành, International Pen Talk'],
+      ['Từ 17:00', 'Gặp gỡ cộng đồng bút', 'Nhà sưu tầm, thương hiệu, nghệ nhân và cộng đồng', 1]] },
+    { h: 'Ngày của chữ viết và văn hóa', q: '“Bút dùng để làm gì?”', s: [
+      ['08:30 đến 09:00', 'Đón tiếp đại biểu, khách mời'],
+      ['09:00 đến 10:30', 'Talkshow về lịch sử, cấu tạo bút máy', 'Chia sẻ kinh nghiệm sưu tầm và sửa bút'],
+      ['Từ 10:30', 'Đấu giá'],
+      ['13:30 đến 17:00', 'Pen Clinic, pha trộn mực, bút custom, trải nghiệm thương hiệu, các phiên thực hành, International Pen Talk'],
+      ['Từ 17:00', 'Gặp gỡ cộng đồng bút', 'Nhà sưu tầm, thương hiệu, nghệ nhân và cộng đồng', 1]] }
+  ];
+  var tabs = [document.getElementById('aw-t0'), document.getElementById('aw-t1')];
+  function show(i) {
+    var d = days[i];
+    tabs.forEach(function (t, k) { t.setAttribute('aria-selected', String(k === i)); });
+    box.style.animation = 'none'; void box.offsetWidth; box.style.animation = '';
+    box.innerHTML = '<h3>' + d.h + '</h3><p class="q">' + d.q + '</p>' + d.s.map(function (r) {
+      return '<div class="aw-slot' + (r[3] ? ' hl' : '') + '"><time>' + r[0] + '</time><div>' + r[1] + (r[2] ? '<small>' + r[2] + '</small>' : '') + '</div></div>';
+    }).join('');
+  }
+  tabs.forEach(function (t, k) {
+    t.addEventListener('click', function () { show(k); });
+    t.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { var n = 1 - k; show(n); tabs[n].focus(); }
+    });
+  });
+  var now = new Date();
+  show(now.getFullYear() === 2026 && now.getMonth() === 11 && now.getDate() === 6 ? 1 : 0);
+})();
+</script>
+<script>
+// Kiểu tạp chí: chữ PEN và SHOW tách ra khi cuộn; số liệu tự đếm lên khi cuộn tới
+(function () {
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduce) return;
+  var drift = document.querySelectorAll('.tc-w');
+  if (drift.length) window.addEventListener('scroll', function () {
+    requestAnimationFrame(function () {
+      var y = Math.min(window.scrollY, 900) * .35;
+      drift.forEach(function (el) { el.style.transform = 'translateX(' + (el.getAttribute('data-drift') * y) + 'px)'; });
+    });
+  }, { passive: true });
+  if (!('IntersectionObserver' in window)) return;
+  var io = new IntersectionObserver(function (es) {
+    es.forEach(function (e) {
+      if (!e.isIntersecting) return;
+      io.unobserve(e.target);
+      var el = e.target, to = +el.getAttribute('data-count'), plus = el.hasAttribute('data-plus') ? '+' : '', t0 = performance.now();
+      (function step(t) { var k = Math.min(1, (t - t0) / 1400); el.textContent = Math.round(to * (1 - Math.pow(1 - k, 3))) + plus; if (k < 1) requestAnimationFrame(step); })(t0);
+    });
+  });
+  document.querySelectorAll('[data-count]').forEach(function (el) { io.observe(el); });
 })();
 </script>
 <script src="fx.js" defer></script>
