@@ -1,0 +1,119 @@
+/* Hiệu ứng chuyển động cho toàn site (đi kèm fx.css). Tắt hết khi người xem bật "giảm chuyển động". */
+(function () {
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduce) return;
+  var root = document.documentElement;
+  var fine = matchMedia('(pointer: fine)').matches;
+
+  /* 1. Thanh tiến trình đọc */
+  var bar = document.createElement('div');
+  bar.className = 'fx-progress'; bar.setAttribute('aria-hidden', 'true');
+  document.body.appendChild(bar);
+  var ticking = false;
+  function progress() {
+    var h = document.documentElement.scrollHeight - innerHeight;
+    bar.style.transform = 'scaleX(' + (h > 0 ? Math.min(1, scrollY / h) : 0) + ')';
+    ticking = false;
+  }
+  addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(progress); } }, { passive: true });
+  progress();
+
+  /* 2 + 3. Hiện dần khi cuộn tới, chữ Ballet được viết ra */
+  if ('IntersectionObserver' in window) {
+    root.classList.add('fx');
+    var groups = ['.cells > *', '.editions > .edition', '.news > a', '.brands:not(.marquee) > .brand', '.topics > a', '.rows > li',
+      '.duo > *', '.history > a', '.facts > div', '.partners > *', '.figs > figure'];
+    var singles = ['.lede', '.sub', '.body-lg', '.pillars', '.photo', '.pair', '.when', '.countdown', '.map', '.faq details', '.addr', '.day h3', '.day .q', '.btns'];
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('fx-in'); io.unobserve(e.target); } });
+    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.05 });
+    function watch(el, delay) {
+      if (el.closest('.hero') || el.closest('[hidden]') || el.classList.contains('fx-reveal')) return;
+      el.classList.add('fx-reveal');
+      if (delay) el.style.setProperty('--fx-d', delay + 's');
+      io.observe(el);
+    }
+    groups.forEach(function (sel) {
+      var seen = new Map();
+      document.querySelectorAll(sel).forEach(function (el) {
+        var n = seen.get(el.parentNode) || 0; seen.set(el.parentNode, n + 1);
+        watch(el, Math.min(n, 8) * 0.08);
+      });
+    });
+    singles.forEach(function (sel) { document.querySelectorAll(sel).forEach(function (el) { watch(el, 0.1); }); });
+    document.querySelectorAll('.script').forEach(function (el) {
+      var pen = document.createElement('span'); pen.className = 'fx-pen';
+      while (el.firstChild) pen.appendChild(el.firstChild);
+      el.appendChild(pen);
+      if (el.closest('.hero')) { el.classList.add('fx-write'); setTimeout(function () { el.classList.add('fx-in'); }, 900); return; }
+      el.classList.add('fx-write'); io.observe(el);
+    });
+    /* Một lưới thẻ mở ra sau (mùa, chủ đề) thì cho hiện ngay */
+    document.addEventListener('click', function () {
+      setTimeout(function () { document.querySelectorAll('.fx-reveal:not(.fx-in)').forEach(function (el) { if (!el.closest('[hidden]') && el.getBoundingClientRect().top < innerHeight) el.classList.add('fx-in'); }); }, 50);
+    });
+  }
+
+  /* 4. Tiêu đề hero: từng chữ cái hiện lên */
+  var h1 = document.querySelector('.hero h1');
+  if (h1 && !h1.children.length) {
+    var text = h1.textContent; h1.setAttribute('aria-label', text); h1.textContent = '';
+    Array.from(text).forEach(function (c, i) {
+      var s = document.createElement('span');
+      s.setAttribute('aria-hidden', 'true');
+      if (c === ' ') { s.className = 'fx-sp'; } else { s.className = 'fx-ch'; s.textContent = c; s.style.setProperty('--i', i); }
+      h1.appendChild(s);
+    });
+  }
+
+  /* 10. Menu: đánh dấu mục đang xem */
+  var links = Array.from(document.querySelectorAll('.nav a[href^="#"]'));
+  if (links.length && 'IntersectionObserver' in window) {
+    var secIO = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        links.forEach(function (a) { a.classList.toggle('fx-here', a.getAttribute('href') === '#' + e.target.id); });
+      });
+    }, { rootMargin: '-45% 0px -50% 0px' });
+    links.forEach(function (a) { var s = document.getElementById(a.getAttribute('href').slice(1)); if (s) secIO.observe(s); });
+  }
+
+  if (!fine) return;
+
+  /* 5. Giọt mực loang khi bấm */
+  document.addEventListener('pointerdown', function (e) {
+    if (e.button !== 0 || e.target.closest('input, textarea, select, iframe')) return;
+    var d = document.createElement('span');
+    d.className = 'fx-ink' + (e.target.closest('a, button, [role="button"], summary') ? ' red' : '');
+    d.style.left = e.clientX + 'px'; d.style.top = e.clientY + 'px';
+    document.body.appendChild(d);
+    setTimeout(function () { d.remove(); }, 950);
+  });
+
+  /* 6. Vệt mực mờ theo ngòi bút (đầu ngòi của con trỏ nằm ở góc trên trái) */
+  var cv = document.createElement('canvas'); cv.className = 'fx-trail'; cv.setAttribute('aria-hidden', 'true');
+  document.body.appendChild(cv);
+  var ctx = cv.getContext('2d'), dpr = Math.min(2, devicePixelRatio || 1), pts = [], running = false;
+  function size() { cv.width = innerWidth * dpr; cv.height = innerHeight * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); }
+  size(); addEventListener('resize', size);
+  addEventListener('pointermove', function (e) {
+    if (e.pointerType !== 'mouse') return;
+    pts.push({ x: e.clientX + 3, y: e.clientY + 3, t: performance.now() });
+    if (!running) { running = true; requestAnimationFrame(draw); }
+  }, { passive: true });
+  addEventListener('scroll', function () { pts = []; }, { passive: true });
+  function draw(now) {
+    var life = 520;
+    while (pts.length && now - pts[0].t > life) pts.shift();
+    ctx.clearRect(0, 0, innerWidth, innerHeight);
+    ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+    for (var i = 1; i < pts.length; i++) {
+      var a = pts[i - 1], b = pts[i], k = 1 - (now - b.t) / life;
+      var speed = Math.hypot(b.x - a.x, b.y - a.y);
+      ctx.strokeStyle = 'rgba(35,24,21,' + (0.32 * k) + ')';
+      ctx.lineWidth = Math.max(0.6, 2.4 - speed * 0.05) * k + 0.4;   // nét chậm thì đậm, nét nhanh thì thanh, như mực từ ngòi
+      ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
+    }
+    if (pts.length) requestAnimationFrame(draw); else { running = false; ctx.clearRect(0, 0, innerWidth, innerHeight); }
+  }
+})();

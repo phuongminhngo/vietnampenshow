@@ -1,0 +1,79 @@
+/* Hiệu ứng chuyển động cho toàn site (đi kèm fx.js).
+   Mọi hiệu ứng tắt khi người xem bật "giảm chuyển động", và nội dung vẫn hiện đủ khi không có JS. */
+
+/* 1. Thanh tiến trình đọc: một nét mực đỏ chạy dưới header */
+.fx-progress { position: fixed; top: 0; left: 0; height: 2px; width: 100%; z-index: 40; background: var(--red, #A8141C);
+  transform-origin: 0 50%; transform: scaleX(0); pointer-events: none; }
+
+/* 2. Hiện dần khi cuộn tới */
+html.fx .fx-reveal { opacity: 0; transform: translateY(28px); transition: opacity .9s cubic-bezier(.2,.7,.2,1), transform .9s cubic-bezier(.2,.7,.2,1); transition-delay: var(--fx-d, 0s); }
+html.fx .fx-reveal.fx-in { opacity: 1; transform: none; }
+
+/* 3. Chữ Ballet được "viết" ra từ trái sang phải, như ngòi bút đang đi */
+/* (hiệu ứng cắt nằm trên span bên trong, để IntersectionObserver vẫn thấy thẻ p) */
+html.fx .script.fx-write > .fx-pen { display: inline-block; clip-path: inset(-25% 100% -25% -5%); transition: clip-path 1.6s cubic-bezier(.6,.05,.3,1); }
+html.fx .script.fx-write.fx-in > .fx-pen { clip-path: inset(-25% -8% -25% -5%); }
+
+/* 4. Tiêu đề hero: từng chữ cái hiện lên lần lượt */
+.fx-ch { display: inline-block; opacity: 0; transform: translateY(.35em); animation: fx-ch .8s cubic-bezier(.2,.7,.2,1) forwards; animation-delay: calc(var(--i) * 45ms + .15s); }
+.fx-sp { display: inline-block; width: .28em; }
+@keyframes fx-ch { to { opacity: 1; transform: none; } }
+
+/* 5. Giọt mực loang khi bấm chuột */
+.fx-ink { position: fixed; z-index: 60; width: 14px; height: 14px; margin: -7px 0 0 -7px; border-radius: 50%; pointer-events: none;
+  background: radial-gradient(circle, rgba(35,24,21,.55) 0 35%, rgba(35,24,21,.18) 60%, transparent 72%);
+  animation: fx-ink .9s ease-out forwards; }
+.fx-ink.red { background: radial-gradient(circle, rgba(168,20,28,.6) 0 35%, rgba(168,20,28,.2) 60%, transparent 72%); }
+@keyframes fx-ink { 0% { transform: scale(.2); opacity: 1; } 100% { transform: scale(5.5); opacity: 0; } }
+
+/* 6. Vệt mực mờ theo con trỏ bút */
+.fx-trail { position: fixed; inset: 0; z-index: 59; pointer-events: none; }
+
+/* 7. Ảnh phóng nhẹ khi rê chuột, thẻ nhấc lên với bóng in kiểu bản in */
+.edition, .news a, .panel, .season-gallery a, .kb-panel .figs figure { transition: transform .35s cubic-bezier(.2,.7,.2,1), box-shadow .35s cubic-bezier(.2,.7,.2,1); }
+.edition .ph, .news .ph, .season-gallery a, .kb-panel .figs figure { overflow: hidden; }
+.edition .ph img, .news .ph img, .season-gallery img, .kb-panel .figs img { transition: transform 1.1s cubic-bezier(.2,.7,.2,1), filter .6s; }
+@media (hover: hover) {
+  .edition:hover, .news a:hover { transform: translate(-4px, -4px); box-shadow: 6px 6px 0 var(--ink, #231815); }
+  .edition.current:hover { box-shadow: 6px 6px 0 var(--red, #A8141C); }
+  .edition:hover .ph img, .news a:hover .ph img, .season-gallery a:hover img { transform: scale(1.06); }
+  .season-gallery img { filter: grayscale(.35); }
+  .season-gallery a:hover img { filter: none; }
+}
+
+/* 8. Nút: mực đỏ tràn từ trái sang khi rê chuột */
+.btn { position: relative; overflow: hidden; isolation: isolate; transition: color .35s, border-color .35s; }
+.btn::after { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--red, #A8141C); transform: scaleX(0); transform-origin: 100% 50%; transition: transform .45s cubic-bezier(.7,0,.2,1); }
+@media (hover: hover) {
+  .btn:hover { background: var(--ink, #231815); }
+  .btn.ghost:hover { background: transparent; color: var(--on-ink, #fff); border-color: var(--red, #A8141C); }
+  .btn.light:hover { background: var(--paper, #fff); }
+  .btn:hover::after { transform: scaleX(1); transform-origin: 0 50%; }
+}
+
+/* 9. Slideshow hero: ảnh đang chiếu phóng chậm (Ken Burns) */
+.slideshow .slide img { transform: scale(1.0); transition: transform 7s linear; }
+.slideshow .slide.on img { transform: scale(1.08); }
+
+/* 10. Gạch chân menu vẽ ra như một nét bút */
+.nav a { background: linear-gradient(currentColor, currentColor) 0 calc(100% - 8px) / 0 1.5px no-repeat; transition: background-size .35s cubic-bezier(.2,.7,.2,1), color .2s; }
+.nav a:hover, .nav a.fx-here { background-size: 100% 1.5px; }
+.nav a.fx-here { color: var(--red, #A8141C); }
+
+/* 11. Số La Mã và số năm đổi sang mực đỏ khi rê vào ô */
+.cells > * { transition: background .35s; }
+.cells .num { transition: color .35s, transform .35s; display: inline-block; transform-origin: 0 100%; }
+@media (hover: hover) { .cells > *:hover { background: var(--paper-2, #FAF8F4); } .cells > *:hover .num { color: var(--red, #A8141C); transform: scale(1.12); } }
+
+/* 12. Logo thương hiệu xoay nhẹ khi rê chuột */
+.brands .brand img { transition: transform .5s cubic-bezier(.2,.7,.2,1), border-color .3s; }
+@media (hover: hover) { .brands .brand:hover img { transform: rotate(-8deg) scale(1.08); border-color: var(--ink, #231815); } }
+
+@media (prefers-reduced-motion: reduce) {
+  html.fx .fx-reveal { opacity: 1; transform: none; transition: none; }
+  html.fx .script.fx-write > .fx-pen { clip-path: none; transition: none; }
+  .fx-ch { opacity: 1; transform: none; animation: none; }
+  .fx-progress, .fx-ink, .fx-trail { display: none; }
+  .slideshow .slide img, .slideshow .slide.on img { transform: none; transition: none; }
+  .edition, .news a, .btn::after, .edition .ph img, .news .ph img, .season-gallery img { transition: none; }
+}
