@@ -9,7 +9,7 @@
 <link rel="alternate" hreflang="en" href="https://vietnampenshow.com/en/2026.html">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400&family=Ballet:opsz@16..72&family=Be+Vietnam+Pro:wght@300;400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Playfair+Display:ital,wght@0,400;0,500;1,400&family=Ballet:opsz@16..72&family=Be+Vietnam+Pro:wght@300;400;600;700&display=swap" rel="stylesheet">
 <style>
 /* Layout: a printed invitation on white paper. Centered serif titles, Ballet script as section names, thin ink rules, red only for the current season. */
 :root {
@@ -342,6 +342,267 @@ body { margin: 0; }
   a, button, [role="button"], summary, label, select, .piece, .brand { cursor: url("/img/cursor/pen-red.svg") 3 29, pointer !important; }
   input, textarea, [contenteditable="true"] { cursor: text; }
 }
+
+/* ===== Đồng bộ với trang chính (06.12.2026): các khối dưới đây chép từ index.html ===== */
+/* Hero slideshow */
+.slideshow { position: relative; }
+.slideshow .slide { position: absolute; inset: 0; opacity: 0; transition: opacity 1s ease; }
+.slideshow .slide.on { opacity: 1; }
+.slideshow .ss-nav { position: absolute; left: 0; right: 0; bottom: 14px; display: flex; justify-content: center; align-items: center; gap: 6px; }
+.slideshow .ss-dot { width: 28px; height: 28px; padding: 0; border: 0; background: transparent; cursor: pointer; display: grid; place-items: center; }
+.slideshow .ss-dot::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: rgba(255,255,255,.55); box-shadow: 0 0 0 1px rgba(35,24,21,.35); transition: background .2s, transform .2s; }
+.slideshow .ss-dot[aria-current="true"]::before { background: #fff; transform: scale(1.3); }
+.slideshow .ss-arrow { position: absolute; top: 50%; transform: translateY(-50%); width: 44px; height: 44px; border: 1px solid var(--ink); background: rgba(255,255,255,.85); color: var(--ink); font-size: 20px; line-height: 1; cursor: pointer; opacity: 0; transition: opacity .2s; }
+.slideshow .ss-prev { left: 12px; } .slideshow .ss-next { right: 12px; }
+.slideshow:hover .ss-arrow, .slideshow .ss-arrow:focus-visible { opacity: 1; }
+@media (hover: none) { .slideshow .ss-arrow { opacity: 1; } }
+@media (max-width: 520px) { .slideshow .ss-arrow { display: none; } }
+@media (prefers-reduced-motion: reduce) { .slideshow .slide { transition: none; } }
+
+/* ===== Ghép từ bản thử Awsmd (05.12.2026): giữ font, mực và đỏ son của site; góc vuông, viền mực như bản in ===== */
+.aw-dark { background: var(--ink); color: var(--on-ink); }
+.aw-dark a { color: var(--on-ink); }
+.aw-dark .script { color: var(--on-ink); }
+.aw-dark .sub { color: var(--on-ink-muted); }
+.aw-head { font-family: var(--f-display); font-weight: 400; font-size: clamp(30px, 4.6vw, 58px); line-height: 1.18; text-wrap: balance; max-width: 19em; }
+.aw-head .thumb { display: inline-block; width: clamp(70px, 8vw, 124px); height: clamp(38px, 4.4vw, 62px); border-radius: 999px; overflow: hidden; vertical-align: -0.14em; margin-inline: .06em; border: 1px solid currentColor; }
+.aw-head .thumb img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.aw-head em { color: var(--red); }
+.aw-dark .aw-head em { color: #E8A0A0; }
+.aw-svc { width: 100%; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1px solid #5a4d48; border-left: 1px solid #5a4d48; margin-top: 56px; text-align: left; }
+.aw-svc article { border-right: 1px solid #5a4d48; border-bottom: 1px solid #5a4d48; padding: 30px 26px; display: flex; flex-direction: column; gap: 12px; min-height: 250px; transition: background .3s; }
+.aw-svc article:hover { background: #2f2320; }
+.aw-svc .n { display: flex; justify-content: space-between; font-family: var(--f-display); font-style: italic; font-size: 36px; line-height: 1; }
+.aw-svc .n span:last-child { font-style: normal; font-size: 20px; color: var(--on-ink-muted); }
+.aw-svc h3 { font-weight: 700; font-size: 15px; letter-spacing: .06em; text-transform: uppercase; line-height: 1.4; }
+.aw-svc p { font-size: 15px; font-weight: 300; color: var(--on-ink-muted); }
+.aw-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: auto; }
+.aw-tags span { font-size: 12px; padding: 5px 10px; border: 1px solid currentColor; border-radius: 999px; white-space: nowrap; }
+.aw-svc .aw-tags span { color: var(--on-ink-muted); }
+@media (max-width: 900px) { .aw-svc { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .aw-svc { grid-template-columns: 1fr; } .aw-svc article { min-height: 0; } }
+
+.aw-ticker { overflow: hidden; border-bottom: 1px solid var(--ink); padding-block: clamp(22px, 3.5vw, 44px); background: var(--paper); }
+.aw-ticker .track { display: flex; width: max-content; animation: aw-slide 48s linear infinite; }
+.aw-ticker span { font-family: var(--f-display); font-size: clamp(52px, 9vw, 136px); line-height: 1; white-space: nowrap; padding-right: .35em; }
+.aw-ticker i { color: var(--red); }
+@keyframes aw-slide { to { transform: translateX(-50%); } }
+
+.aw-prog { width: 100%; display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.3fr); gap: clamp(24px, 4vw, 56px); text-align: left; align-items: start; }
+.aw-zones { border-top: 1px solid var(--ink); }
+.aw-zones div { display: flex; gap: 16px; align-items: baseline; padding: 16px 0; border-bottom: 1px solid var(--rule-soft); }
+.aw-zones b { flex: none; width: 2.2em; font-family: var(--f-display); font-style: italic; font-weight: 400; font-size: 26px; line-height: 1; color: var(--red); }
+.aw-zones h3 { font-weight: 700; font-size: 15px; letter-spacing: .06em; text-transform: uppercase; }
+.aw-zones p { font-size: 15px; font-weight: 300; color: var(--muted); }
+.aw-tabs { display: flex; flex-wrap: wrap; border: 1.5px solid var(--ink); width: fit-content; max-width: 100%; }
+.aw-tabs button { min-height: 48px; padding: 0 20px; font: inherit; font-weight: 600; font-size: 13px; letter-spacing: .08em; text-transform: uppercase; background: var(--paper); color: var(--ink); border: 0; cursor: pointer; }
+.aw-tabs button + button { border-left: 1.5px solid var(--ink); }
+.aw-tabs button[aria-selected="true"] { background: var(--ink); color: var(--on-ink); }
+.aw-day { background: var(--paper); border: 1px solid var(--ink); border-top: 0; padding: clamp(20px, 3vw, 32px); animation: aw-fade .5s ease; }
+@keyframes aw-fade { from { opacity: 0; transform: translateY(8px); } }
+.aw-day h3 { font-weight: 700; font-size: 18px; }
+.aw-day .q { font-family: var(--f-display); font-style: italic; font-size: 22px; margin: 2px 0 14px; color: var(--red); }
+.aw-slot { display: grid; grid-template-columns: 9.5em minmax(0, 1fr); gap: 16px; padding: 11px 0; border-top: 1px solid var(--rule-soft); }
+.aw-slot time { font-weight: 700; font-size: 15px; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.aw-slot small { display: block; color: var(--muted); font-weight: 300; font-size: 14px; }
+.aw-slot.hl div { font-weight: 700; color: var(--red); }
+@media (max-width: 860px) { .aw-prog { grid-template-columns: 1fr; } }
+@media (max-width: 440px) { .aw-slot { grid-template-columns: 1fr; gap: 2px; } }
+
+.aw-world { width: 100%; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; text-align: left; }
+.aw-topic { position: relative; min-height: 240px; display: flex; flex-direction: column; overflow: hidden; border: 1px solid var(--ink); background: var(--tint); text-decoration: none; transition: transform .35s cubic-bezier(.2,.7,.2,1), box-shadow .35s cubic-bezier(.2,.7,.2,1); }
+.aw-topic.big { grid-column: span 2; grid-row: span 2; }
+.aw-topic img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 1.1s cubic-bezier(.2,.7,.2,1); }
+.aw-topic .bar { position: relative; margin: auto 10px 10px; background: var(--paper); border: 1px solid var(--ink); padding: 12px 14px; display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+.aw-topic .bar i { display: block; font-family: var(--f-display); color: var(--red); font-size: 15px; }
+.aw-topic .bar h3 { font-weight: 600; font-size: 16px; line-height: 1.3; }
+.aw-topic.big .bar h3 { font-family: var(--f-display); font-weight: 400; font-size: 24px; }
+.aw-topic .bar p { font-size: 14px; font-weight: 300; color: var(--muted); margin-top: 4px; }
+.aw-topic .go { flex: none; width: 38px; height: 38px; display: grid; place-items: center; background: var(--ink); color: var(--on-ink); transition: background .3s, transform .3s; }
+@media (hover: hover) {
+  .aw-topic:hover { transform: translate(-4px, -4px); box-shadow: 6px 6px 0 var(--ink); }
+  .aw-topic:hover img { transform: scale(1.06); }
+  .aw-topic:hover .go { background: var(--red); transform: rotate(45deg); }
+}
+@media (max-width: 900px) { .aw-world { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 520px) { .aw-world { grid-template-columns: 1fr; } .aw-topic.big { grid-column: auto; grid-row: auto; min-height: 300px; } }
+
+
+/* Trang trượt lên để lộ footer */
+main { position: relative; z-index: 2; background: var(--paper); border-bottom: 1.5px solid var(--ink); box-shadow: 0 24px 48px rgba(35, 24, 21, .16); }
+footer.aw-foot { overflow: hidden; position: sticky; bottom: 0; z-index: 1; border-top: 0; background: var(--tint); padding: clamp(56px, 7vw, 96px) 0 24px; }
+footer.aw-foot .wrap { display: block; padding-block: 0; color: var(--ink); font-size: 15px; }
+.aw-foot .grid { display: grid; grid-template-columns: minmax(0, 1.4fr) repeat(2, minmax(0, 1fr)); gap: 28px; }
+.aw-foot .script { font-size: clamp(36px, 4.6vw, 52px); line-height: 1.2; }
+.aw-foot h4 { margin: 0 0 10px; font-size: 12px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+.aw-foot nav { display: flex; flex-direction: column; gap: 0; }
+.aw-foot nav a { color: var(--ink); text-decoration: none; padding: 6px 0; }
+.aw-foot nav a:hover { color: var(--red); }
+.aw-foot .word { font-family: var(--f-display); font-size: clamp(34px, 7.6vw, 112px); line-height: .95; letter-spacing: .01em; margin-top: 48px; white-space: nowrap; }
+.aw-foot .end { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--ink); font-size: 14px; color: var(--muted); }
+@media (max-width: 700px) { .aw-foot .grid { grid-template-columns: 1fr 1fr; } .aw-foot .grid > :first-child { grid-column: 1 / -1; } .aw-foot .word { white-space: normal; } }
+@media (max-height: 640px) { footer.aw-foot { position: static; } }
+@media (prefers-reduced-motion: reduce) { .aw-ticker .track, .aw-col { animation: none; } .aw-day { animation: none; } }
+
+/* ===== Kiểu tạp chí nghệ thuật (05.12.2026): đầu trang PEN SHOW, chữ giãn rộng, ghi chú viết tay, số liệu, chữ đỏ cuối trang ===== */
+.tc-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.tc-track { display: block; width: 100%; margin: 0; font-size: clamp(9px, 1vw, 13px); font-weight: 600; letter-spacing: .9em; text-transform: uppercase; text-align: justify; text-align-last: justify; white-space: nowrap; overflow: hidden; }
+
+.tc-hero { position: relative; background: #FFEFAE; padding: 26px max(24px, 4vw) 30px; overflow: hidden; }
+.tc-word { --m: clamp(70px, 9.5vw, 150px); position: relative; display: flex; justify-content: space-between; align-items: center; margin: var(--m) 0; font-family: 'Anton', Impact, 'Arial Narrow', sans-serif; color: var(--red); font-size: clamp(96px, 23.5vw, 420px); line-height: .82; text-transform: uppercase; user-select: none; }
+.tc-w { display: block; will-change: transform; }
+.tc-frame { position: absolute; left: 50%; top: 50%; z-index: 2; width: clamp(150px, 19vw, 300px); aspect-ratio: 9 / 18.5; transform: translate(-50%, -50%); display: flex; flex-direction: column; overflow: hidden; background: #fff; color: var(--ink); font-family: var(--f-body); line-height: 1.4; text-transform: none; border: 3px solid var(--ink); border-radius: clamp(22px, 2.6vw, 38px); box-shadow: 0 30px 60px -20px rgba(80,20,20,.35); animation: tc-rise 1.2s cubic-bezier(.2,.7,.2,1) both .2s; }
+.tc-frame::before { content: ""; position: absolute; top: 8px; left: 50%; z-index: 3; width: 32%; height: 14px; transform: translateX(-50%); background: var(--ink); border-radius: 99px; }
+.tc-fbar { display: flex; justify-content: space-between; padding: 28px 12px 8px; font-size: 8px; font-weight: 700; letter-spacing: .12em; }
+.tc-frame .slideshow { flex: 1; aspect-ratio: auto; margin: 0 8px; border: 0; border-radius: 10px; }
+.tc-frame .ss-arrow { display: none !important; }
+.tc-frame .ss-nav { bottom: 4px; gap: 0; }
+.tc-frame .ss-dot { width: 16px; height: 20px; }
+.tc-frame .ss-dot::before { width: 5px; height: 5px; }
+.tc-fcap { display: flex; flex-direction: column; gap: 3px; padding: 10px 12px 14px; text-decoration: none; color: var(--ink); }
+.tc-fcap b { font-family: 'Anton', Impact, sans-serif; font-weight: 400; font-size: clamp(16px, 1.6vw, 24px); line-height: 1; }
+.tc-fcap span { font-size: 8px; color: var(--muted); letter-spacing: .08em; text-transform: uppercase; }
+.tc-fcap i { align-self: flex-start; margin-top: 6px; font-style: normal; font-size: 8px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; border: 1px solid var(--ink); border-radius: 99px; padding: 4px 9px; }
+.tc-fcap:hover i { background: var(--red); border-color: var(--red); color: #fff; }
+@keyframes tc-rise { from { opacity: 0; transform: translate(-50%, -40%) rotate(-4deg); } to { opacity: 1; transform: translate(-50%, -50%); } }
+.tc-th { position: absolute; z-index: 1; width: clamp(48px, 5.4vw, 84px); display: flex; flex-direction: column; gap: 5px; text-decoration: none; font-family: var(--f-body); line-height: 1.3; }
+.tc-th img { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; filter: grayscale(1) contrast(1.05); transition: filter .4s, transform .4s; }
+.tc-th:hover img { filter: none; transform: scale(1.08) rotate(-3deg); }
+.tc-th span { font-size: 9px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.tc-th.r { align-items: flex-end; text-align: right; }
+.tc-foot { display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 12px 24px; }
+.tc-hero .script { font-size: clamp(30px, 3.4vw, 48px); line-height: 1.15; text-align: left; }
+.tc-hero .tagline { max-width: 34ch; font-size: 13px; font-weight: 400; letter-spacing: .02em; color: var(--muted); text-align: right; }
+.tc-hero .btns { justify-content: flex-start; margin-top: 18px; }
+#su-menh .pillars.tc-track { font-size: 12px; }
+
+.tc-note { position: absolute; z-index: 1; font-family: var(--f-script); color: #A39891; font-size: clamp(24px, 2.6vw, 36px); line-height: 1.2; white-space: nowrap; pointer-events: none; }
+.aw-dark .tc-note { color: #8F807A; }
+main > section { position: relative; }
+
+.tc-stats-sec { padding-block: clamp(56px, 7vw, 96px); }
+.tc-stats { display: grid; grid-template-columns: 1.25fr repeat(3, minmax(0, 1fr)); border-top: 1px solid var(--ink); border-bottom: 1px solid var(--ink); }
+.tc-stats > div { display: flex; flex-direction: column; gap: 8px; padding: clamp(22px, 3vw, 36px) clamp(16px, 2vw, 26px); border-right: 1px solid var(--ink); }
+.tc-stats > div:last-child { border-right: 0; }
+.tc-stats .big { font-family: var(--f-display); color: var(--red); font-size: clamp(88px, 11vw, 160px); line-height: .85; font-variant-numeric: tabular-nums; }
+.tc-stats .n { font-family: var(--f-display); font-size: clamp(40px, 4.4vw, 62px); line-height: 1; font-variant-numeric: tabular-nums; }
+.tc-stats p { font-size: 14px; font-weight: 300; color: var(--muted); max-width: 30ch; }
+
+.aw-foot .word { font-family: 'Anton', Impact, 'Arial Narrow', sans-serif; color: var(--red); text-transform: uppercase; font-size: clamp(48px, 10.6vw, 148px); line-height: .9; letter-spacing: 0; }
+
+@media (max-width: 760px) {
+  .tc-note { display: none; }
+  .tc-stats { grid-template-columns: 1fr 1fr; }
+  .tc-stats > div:first-child { grid-column: 1 / -1; border-right: 0; border-bottom: 1px solid var(--ink); }
+  .tc-stats > div:nth-child(3) { border-right: 0; }
+  .tc-stats > div:nth-child(4) { grid-column: 1 / -1; border-right: 0; border-top: 1px solid var(--ink); }
+}
+@media (max-width: 640px) {
+  .tc-track { letter-spacing: .32em; }
+  .tc-word { --m: 112px; }
+  .tc-frame { width: 31vw; border-width: 2px; border-radius: 18px; }
+  .tc-frame::before { top: 5px; height: 8px; }
+  .tc-fbar { padding: 18px 7px 5px; font-size: 6px; }
+  .tc-frame .slideshow { margin: 0 5px; border-radius: 6px; }
+  .tc-fcap { padding: 6px 7px 9px; }
+  .tc-fcap b { font-size: 12px; }
+  .tc-fcap span, .tc-fcap i { display: none; }
+  .tc-th.in { display: none; }
+  .tc-th span { font-size: 8px; }
+  .tc-hero .tagline { text-align: left; }
+}
+@media (prefers-reduced-motion: reduce) { .tc-frame { animation: none; } .tc-w { transform: none !important; } }
+
+/* Khung ảnh ngang cho hero: máy tính xách tay hoặc bảng LED (thay điện thoại, vì ảnh sự kiện đều là ảnh ngang) */
+.tc-frame.laptop, .tc-frame.led { width: clamp(250px, 34vw, 560px); aspect-ratio: auto; overflow: visible; background: none; border: 0; border-radius: 0; box-shadow: none; display: block; }
+.tc-frame.laptop::before, .tc-frame.led::before { content: none; }
+.tc-scr { position: relative; display: flex; flex-direction: column; }
+.tc-frame.laptop .slideshow, .tc-frame.led .slideshow { flex: none; margin: 0; aspect-ratio: 16 / 10; }
+.tc-frame .tc-url { display: none; }
+
+/* máy tính */
+.laptop .tc-scr { background: var(--ink); padding: clamp(6px, .8vw, 11px); border-radius: clamp(10px, 1.2vw, 16px) clamp(10px, 1.2vw, 16px) 3px 3px; box-shadow: 0 34px 60px -24px rgba(80,20,20,.45); }
+.laptop .tc-fbar { display: flex; align-items: center; gap: 8px; padding: 6px 10px; background: #3a2f2b; color: #E9DDD5; border-radius: 6px 6px 0 0; font-size: clamp(8px, .7vw, 10px); font-weight: 500; letter-spacing: .04em; }
+.laptop .tc-fbar > span { display: none; }
+.laptop .tc-fbar .tc-url { display: flex; align-items: center; gap: 8px; flex: 1; }
+.laptop .tc-url i { width: 7px; height: 7px; border-radius: 50%; background: #E8655A; box-shadow: 11px 0 0 #E8B54A, 22px 0 0 #6CBF6A; margin-right: 26px; flex: none; }
+.laptop .tc-url em { font-style: normal; flex: 1; text-align: center; background: rgba(255,255,255,.08); border-radius: 99px; padding: 2px 10px; }
+.laptop .slideshow { border-radius: 0 0 3px 3px; }
+.laptop .ss-nav { top: 8px; bottom: auto; }
+.laptop .tc-fcap { position: absolute; z-index: 2; left: clamp(6px, .8vw, 11px); right: clamp(6px, .8vw, 11px); bottom: clamp(6px, .8vw, 11px); flex-direction: row; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 4px 12px; padding: 34px 14px 12px; color: #fff; background: linear-gradient(transparent, rgba(20,12,10,.8)); border-radius: 0 0 3px 3px; }
+.laptop .tc-fcap b { color: #fff; }
+.laptop .tc-fcap span { color: rgba(255,255,255,.82); order: 3; flex-basis: 100%; }
+.laptop .tc-fcap i { border-color: #fff; color: #fff; margin: 0; }
+.laptop .tc-base { position: relative; height: clamp(9px, 1vw, 15px); margin: 0 -9%; background: linear-gradient(#E3DBD5, #A79D96); border-radius: 0 0 50% 50% / 0 0 100% 100%; box-shadow: 0 16px 24px -14px rgba(80,20,20,.5); }
+.laptop .tc-base::before { content: ""; position: absolute; left: 41%; width: 18%; top: 0; height: 45%; background: #8F857E; border-radius: 0 0 8px 8px; }
+
+/* bảng LED */
+.led .tc-scr { background: #120D0C; padding: clamp(6px, .7vw, 10px); border: clamp(5px, .7vw, 9px) solid #2B2220; border-radius: 4px; box-shadow: 0 0 0 2px var(--ink), 0 34px 60px -24px rgba(80,20,20,.5); }
+.led .tc-fbar { padding: 0 2px 6px; color: #FFB020; font-family: var(--f-body); font-weight: 700; font-size: clamp(12px, 1.2vw, 18px); letter-spacing: .14em; filter: drop-shadow(0 0 4px rgba(255,160,20,.7)); }
+.led .tc-fbar, .led .tc-fcap b { -webkit-mask: radial-gradient(circle, #000 1.1px, rgba(0,0,0,.25) 1.5px) 0 0 / 3px 3px; mask: radial-gradient(circle, #000 1.1px, rgba(0,0,0,.25) 1.5px) 0 0 / 3px 3px; }
+.led .slideshow { border-radius: 2px; }
+.led .slideshow::after { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; background: radial-gradient(circle, transparent 1.15px, rgba(12,8,8,.5) 1.6px) 0 0 / 4px 4px; }
+.led .ss-nav { z-index: 2; }
+.led .tc-fcap { flex-direction: row; align-items: center; justify-content: space-between; gap: 10px; padding: 7px 2px 0; color: #FFB020; overflow: hidden; }
+.led .tc-fcap b { font-family: var(--f-body); font-weight: 700; font-size: clamp(15px, 1.6vw, 24px); line-height: 1.2; color: #FFB020; text-shadow: 0 0 8px rgba(255,160,20,.8); white-space: nowrap; overflow: hidden; flex: 1; letter-spacing: .06em; }
+.led .tc-fcap b br { display: none; }
+.led .tc-fcap b span { display: inline-block; padding-left: 100%; animation: tc-led 14s linear infinite; font-size: inherit; color: inherit; letter-spacing: inherit; text-transform: none; }
+.led .tc-fcap > span { display: none; }
+.led .tc-fcap i { border-color: #FFB020; color: #FFB020; margin: 0; flex: none; }
+.led .tc-fcap:hover i { background: #FFB020; color: #120D0C; border-color: #FFB020; }
+@keyframes tc-led { to { transform: translateX(-100%); } }
+.led .tc-base { height: clamp(18px, 2.2vw, 34px); margin: 0 22%; border-left: clamp(5px, .6vw, 9px) solid #2B2220; border-right: clamp(5px, .6vw, 9px) solid #2B2220; }
+
+@media (max-width: 640px) {
+  .tc-frame.laptop, .tc-frame.led { width: 58vw; }
+  .laptop .tc-fcap { padding: 18px 8px 7px; }
+  .laptop .tc-fcap i, .led .tc-fcap i { display: none; }
+  .laptop .tc-url em { display: none; }
+  .led .tc-fbar { font-size: 9px; white-space: nowrap; letter-spacing: .06em; }
+}
+@media (prefers-reduced-motion: reduce) { .led .tc-fcap b span { animation: none; padding-left: 0; } }
+
+/* Nền trắng toàn trang (05.12.2026): mọi dải nền màu chuyển thành trắng, phân tách bằng nét mực; trang tạp chí giữ màu riêng */
+.band, .tc-hero, .mg-sec, footer.aw-foot { background: #fff; }
+footer.aw-foot { border-top: 1px solid var(--ink); }
+.aw-dark { background: #fff; color: var(--ink); border-top: 1px solid var(--ink); border-bottom: 1px solid var(--ink); }
+.aw-dark a, .aw-dark .script { color: var(--ink); }
+.aw-dark .sub { color: var(--muted); }
+.aw-dark .aw-head em { color: var(--red); }
+.aw-dark .tc-note { color: #A39891; }
+.aw-svc { border-top-color: var(--ink); border-left-color: var(--ink); }
+.aw-svc article { border-right-color: var(--ink); border-bottom-color: var(--ink); }
+.aw-svc article:hover { background: var(--paper-2); }
+.aw-svc p, .aw-svc .n span:last-child, .aw-svc .aw-tags span { color: var(--muted); }
+
+
+/* ===== Riêng trang Mùa 2026 ===== */
+.expo { background: #fff; }
+.tc-word.yr { font-size: clamp(110px, 27vw, 470px); }
+.tc-foot .tc-lead { display: flex; flex-direction: column; gap: 10px; max-width: 40ch; }
+.tc-lead .kick { font-weight: 700; font-size: 13px; letter-spacing: .14em; text-transform: uppercase; }
+.tc-lead .sub { font-size: clamp(16px, 1.8vw, 20px); }
+.tc-meta { display: flex; flex-direction: column; align-items: flex-end; gap: 14px; text-align: right; }
+.tc-meta .partners { justify-content: flex-end; gap: 16px; }
+.tc-meta .partner img { height: 58px; }
+.tc-meta .when { font-size: 15px; padding: 10px 18px; gap: 4px 18px; }
+.tc-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 28px; margin-top: 18px; }
+.tc-row .btns { margin-top: 0; }
+.tc-hero .countdown { justify-content: flex-end; margin-top: 0; }
+.cd-live { font-family: var(--f-display); font-style: italic; font-size: clamp(20px, 2.2vw, 26px); color: var(--red); }
+.aw-zones.keys b { width: 3.4em; font-size: 22px; }
+.aw-day + .aw-day { border-top: 1px solid var(--ink); }
+.tc-950 { border-top: 1px solid var(--ink); border-bottom: 1px solid var(--ink); overflow: hidden; }
+.tc-big { font-family: 'Anton', Impact, 'Arial Narrow', sans-serif; color: var(--red); text-transform: uppercase; font-size: clamp(64px, 14vw, 200px); line-height: .9; }
+.tc-950 .body-lg { color: var(--ink); }
+/* footer trượt nằm dưới main: khi xem phóng to tác phẩm, đưa main lên trên header */
+body:has(.lightbox:not([hidden])) main { z-index: 40; }
+@media (max-width: 760px) {
+  .tc-meta { align-items: flex-start; text-align: left; }
+  .tc-meta .partners { justify-content: flex-start; }
+  .tc-hero .countdown { justify-content: flex-start; }
+}
+@media (max-width: 640px) { .tc-word.yr .tc-frame.laptop { width: 40vw; } .tc-word.yr .laptop .tc-url { display: none; } }
 </style>
 <link rel="stylesheet" href="fx.css">
 </head>
@@ -364,27 +625,55 @@ body { margin: 0; }
 </header>
 
 <main>
-  <section id="top" class="wrap hero" style="padding-top: 64px">
-    <div class="stack center" style="gap: 26px">
-      <div class="partners">
-        <div class="partner"><span class="eyebrow">Đơn vị tổ chức</span><img src="img/van-mieu.png" alt="Văn Miếu Quốc Tử Giám" height="80"></div>
-        <div class="partner-rule" aria-hidden="true"></div>
-        <div class="partner"><span class="eyebrow">Đơn vị đồng hành</span><img src="img/950-net-chu.png" alt="950 Nét chữ, Vietnam Pen Show 2026" height="80"></div>
+  <section id="top" class="hero tc-hero">
+    <p class="tc-track">Mùa 2026 · 950 năm Văn Miếu · Hồ Văn · 05–06.12</p>
+    <h1><span class="tc-sr">VIETNAM PEN SHOW 2026</span></h1>
+    <div class="tc-word yr">
+      <span class="tc-w" data-drift="-1" aria-hidden="true">20</span><span class="tc-w" data-drift="1" aria-hidden="true">26</span>
+      <a class="tc-th" href="#khong-gian" tabindex="-1" aria-hidden="true" style="left: 0; top: calc(var(--m) * -1 + 6px)"><img src="img/vps-fb-2024-pens.jpg" alt="" loading="lazy"><span>Di sản của nét viết</span></a>
+      <a class="tc-th r" href="#khong-gian" tabindex="-1" aria-hidden="true" style="right: 0; top: calc(var(--m) * -1 + 6px)"><img src="img/vps-fb-2025-pens.jpg" alt="" loading="lazy"><span>Pen Clinic</span></a>
+      <a class="tc-th" href="#vinh-danh" tabindex="-1" aria-hidden="true" style="left: 0; bottom: calc(var(--m) * -1 + 6px)"><img src="img/vps-community-1.jpg" alt="" loading="lazy"><span>950 Nét chữ</span></a>
+      <a class="tc-th r" href="#chuong-trinh" tabindex="-1" aria-hidden="true" style="right: 0; bottom: calc(var(--m) * -1 + 6px)"><img src="img/vps-community-2.jpg" alt="" loading="lazy"><span>Gặp gỡ cộng đồng</span></a>
+      <a class="tc-th in" href="#chuong-trinh" tabindex="-1" aria-hidden="true" style="left: 28%; top: calc(var(--m) * -1 + 14px)"><img src="img/vps-2026-van-mieu-2.jpg" alt="" loading="lazy"></a>
+      <a class="tc-th r in" href="#chuong-trinh" tabindex="-1" aria-hidden="true" style="right: 28%; top: calc(var(--m) * -1 + 14px)"><img src="img/vps-fb-2024-tables.jpg" alt="" loading="lazy"></a>
+      <a class="tc-th in" href="#chuong-trinh" tabindex="-1" aria-hidden="true" style="left: 28%; bottom: calc(var(--m) * -1 + 14px)"><img src="img/vps-fb-2025-talk.jpg" alt="" loading="lazy"></a>
+      <a class="tc-th r in" href="#chuong-trinh" tabindex="-1" aria-hidden="true" style="right: 28%; bottom: calc(var(--m) * -1 + 14px)"><img src="img/vps-community-3.jpg" alt="" loading="lazy"></a>
+      <div class="tc-frame laptop">
+        <div class="tc-scr">
+        <div class="tc-fbar" aria-hidden="true"><span>VPS 2026</span><span>05–06.12 · HỒ VĂN</span><span class="tc-url"><i></i><em>vietnampenshow.com/2026</em></span></div>
+        <div class="photo slideshow" data-slideshow role="region" aria-roledescription="carousel" aria-label="Hình ảnh Vietnam Pen Show tại Văn Miếu Quốc Tử Giám">
+          <div class="slide on"><img src="img/vps-2026-van-mieu-1.jpg" alt="Khách tham dự viết thư pháp tại Văn Miếu Quốc Tử Giám" width="1600" height="898" fetchpriority="high"></div>
+          <div class="slide" aria-hidden="true"><img src="img/vps-2026-van-mieu-2.jpg" alt="Thương hiệu và khách mời tại Văn Miếu Quốc Tử Giám" width="1600" height="1066" loading="lazy"></div>
+          <div class="slide" aria-hidden="true"><img src="img/vps-hero-alt.jpg" alt="Khách viết thư pháp tại Văn Miếu Quốc Tử Giám" width="1600" height="1066" loading="lazy"></div>
+          <div class="slide" aria-hidden="true"><img src="img/vps-hero.jpg" alt="Khách tham quan thử bút và mực tại Vietnam Pen Show, Văn Miếu Quốc Tử Giám" width="1600" height="1066" loading="lazy"></div>
+          <div class="slide" aria-hidden="true"><img src="img/vps-fb-2025-crowd.jpg" alt="Khách tham quan quanh các gian bút, Vietnam Pen Show 2025" width="2048" height="1366" loading="lazy"></div>
+          <div class="slide" aria-hidden="true"><img src="img/vps-fb-2024-calligrapher.jpg" alt="Cụ ông viết thư pháp giữa vòng người xem, 2024" width="2048" height="1150" loading="lazy"></div>
+        </div>
+        <a class="tc-fcap" href="#chuong-trinh"><b>Lưu nét xưa,<br>viết ngày mai</b><span>Hồ Văn · Văn Miếu Quốc Tử Giám</span><i>Xem chương trình →</i></a>
+        </div>
+        <div class="tc-base" aria-hidden="true"></div>
       </div>
-      <h1 style="margin-top: 16px">VIETNAM PEN SHOW 2026</h1>
-      <p class="tagline">LƯU NÉT XƯA, VIẾT NGÀY MAI</p>
-      <p class="sub" style="font-size: clamp(18px, 2.4vw, 28px)">Kỷ niệm 950 năm Văn Miếu, Quốc Tử Giám (1076 đến 2026)</p>
-      <p class="script" style="font-size: clamp(52px, 7vw, 84px); line-height: 1.05; margin-top: 4px">Trân trọng kính mời</p>
-      <div class="when">
-        <span>05 đến 06.12.2026</span>
-        <span aria-hidden="true">|</span>
-        <span>Hồ Văn · 58 P. Quốc Tử Giám, Hà Nội</span>
+    </div>
+    <div class="tc-foot">
+      <div class="tc-lead">
+        <p class="script">Trân trọng kính mời</p>
+        <p class="kick">Lưu nét xưa, viết ngày mai</p>
+        <p class="sub">Kỷ niệm 950 năm Văn Miếu, Quốc Tử Giám (1076 đến 2026)</p>
       </div>
+      <div class="tc-meta">
+        <div class="partners">
+          <div class="partner"><span class="eyebrow">Đơn vị tổ chức</span><img src="img/van-mieu.png" alt="Văn Miếu Quốc Tử Giám" height="58"></div>
+          <div class="partner-rule" aria-hidden="true"></div>
+          <div class="partner"><span class="eyebrow">Đơn vị đồng hành</span><img src="img/950-net-chu.png" alt="950 Nét chữ, Vietnam Pen Show 2026" height="58"></div>
+        </div>
+        <div class="when"><span>05 đến 06.12.2026</span><span aria-hidden="true">|</span><span>Hồ Văn · 58 P. Quốc Tử Giám, Hà Nội</span></div>
+      </div>
+    </div>
+    <div class="tc-row">
       <div class="btns">
         <a class="btn" href="#chuong-trinh">Xem chương trình</a>
         <a class="btn ghost" href="https://www.google.com/maps/search/?api=1&amp;query=V%C4%83n+Mi%E1%BA%BFu+Qu%E1%BB%91c+T%E1%BB%AD+Gi%C3%A1m+58+Qu%E1%BB%91c+T%E1%BB%AD+Gi%C3%A1m+H%C3%A0+N%E1%BB%99i" rel="noopener">Chỉ đường</a>
       </div>
-      <p class="eyebrow muted">Không cần đăng ký trước, mời bạn ghé thăm</p>
       <div class="countdown" aria-label="Thời gian đến lễ khai mạc">
         <span class="sub" style="font-size: 18px">Khai mạc sau</span>
         <div class="cd-units">
@@ -394,80 +683,103 @@ body { margin: 0; }
         </div>
       </div>
     </div>
+    <p class="eyebrow muted" style="margin-top: 14px">Không cần đăng ký trước, mời bạn ghé thăm</p>
+    <p class="tc-track" aria-hidden="true" style="margin-top: 22px">Chữ · Bút · Mực · Giấy · Con người · Văn hóa viết</p>
   </section>
 
   <section id="cau-chuyen" class="band">
+    <span class="tc-note" aria-hidden="true" style="left: 6%; top: 64px; transform: rotate(-7deg)">một câu hỏi, hai ngày</span>
     <div class="wrap narrow section stack center" style="gap: 28px">
       <p class="script">Câu chuyện</p>
       <h2 class="lede">Con người đã dùng chữ viết để lưu giữ tri thức như thế nào, và trong thời đại số, chúng ta gìn giữ văn hóa viết tay ra sao?</h2>
-      <p class="pillars">CHỮ · BÚT · MỰC · GIẤY · CON NGƯỜI · VĂN HÓA VIẾT</p>
+      <p class="pillars tc-track" style="font-size: 12px">CHỮ · BÚT · MỰC · GIẤY · CON NGƯỜI · VĂN HÓA VIẾT</p>
       <p class="body-lg">Văn Miếu, Quốc Tử Giám là biểu tượng của truyền thống học tập và chữ nghĩa. Năm 1076, triều Lý lập Quốc Tử Giám, trường Quốc học đầu tiên của Việt Nam. Gần một thiên niên kỷ sau, “Hiền tài là nguyên khí của quốc gia” vẫn là lời nhắn gửi tới mỗi thế hệ người học. Nhân dịp 950 năm, Trung tâm Hoạt động Văn hóa Khoa học Văn Miếu, Quốc Tử Giám cùng Vietnam Pen Show đưa Hồ Văn trở thành nơi gặp gỡ của người viết, nhà sưu tầm, nghệ nhân, thương hiệu và cộng đồng bút quốc tế.</p>
     </div>
   </section>
 
-  <section id="khong-gian" class="wrap section stack center">
-    <p class="script">Không gian</p>
-    <p class="sub" style="margin-bottom: 24px">Đi một vòng, mang về một thứ do chính tay bạn viết</p>
-    <div class="pair"><img src="img/vps-2026-van-mieu-1.jpg" alt="Khách tham dự viết thư pháp tại Văn Miếu Quốc Tử Giám" width="1600" height="898" loading="lazy"><img src="img/vps-2026-van-mieu-2.jpg" alt="Thương hiệu và khách mời tại Văn Miếu Quốc Tử Giám" width="1600" height="1066" loading="lazy"></div>
-    <div class="cells c5">
-      <article><span class="num">I</span><h3>Di sản của nét viết</h3><p>Lịch sử bút từ Nhật, Âu Mỹ, Trung Quốc đến Việt Nam.</p></article>
-      <article><span class="num">II</span><h3>Cây bút hôm nay</h3><p>Pilot, Sailor, Cánh Diều, Con Cò Pen và nhiều thương hiệu khác.</p></article>
-      <article><span class="num">III</span><h3>Bàn tay người làm bút</h3><p>Chỉnh ngòi, pha mực, cá nhân hóa bút, sơn mài.</p></article>
-      <article><span class="num">IV</span><h3>Từ cây bút đến nét chữ</h3><p>Calligraphy, thư pháp Việt, Hán Nôm, làm sổ tay.</p></article>
-      <article><span class="num">V</span><h3>950 Nét chữ</h3><p>Tác phẩm dự thi và tác phẩm viết tập thể.</p></article>
+  <section class="tc-stats-sec" aria-label="Mùa 2026 qua các con số">
+    <div class="wrap"><div class="tc-stats">
+      <div><span class="eyebrow">1076 đến 2026</span><span class="big" data-count="950">950</span><p>năm Văn Miếu, Quốc Tử Giám. Mùa 2026 diễn ra đúng dịp kỷ niệm, tại Hồ Văn.</p></div>
+      <div><span class="n" data-count="2">2</span><span class="eyebrow">ngày</span><p>Thứ Bảy 05.12 cho bút và sưu tầm, Chủ Nhật 06.12 cho chữ viết và văn hóa.</p></div>
+      <div><span class="n" data-count="5">5</span><span class="eyebrow">không gian</span><p>Đi một vòng quanh Hồ Văn, từ di sản nét viết đến cuộc thi 950 Nét chữ.</p></div>
+      <div><span class="n" data-count="95">95</span><span class="eyebrow">tác phẩm</span><p>được Ban giám khảo “950 Nét chữ” chọn để vinh danh và trưng bày.</p></div>
+    </div></div>
+  </section>
+
+  <section id="khong-gian" class="aw-dark">
+    <span class="tc-note" aria-hidden="true" style="right: 6%; top: 60px; transform: rotate(-5deg)">mang về một nét chữ</span>
+    <div class="wrap section stack center" style="gap: 28px">
+      <p class="script">Không gian</p>
+      <h2 class="aw-head" style="margin-top: -12px">Đi một vòng <span class="thumb"><img src="img/vps-fb-2024-pens.jpg" alt="" loading="lazy"></span> quanh Hồ Văn, mang về một thứ <em>do chính tay bạn viết.</em></h2>
+      <div class="pair"><img src="img/vps-2026-van-mieu-1.jpg" alt="Khách tham dự viết thư pháp tại Văn Miếu Quốc Tử Giám" width="1600" height="898" loading="lazy"><img src="img/vps-2026-van-mieu-2.jpg" alt="Thương hiệu và khách mời tại Văn Miếu Quốc Tử Giám" width="1600" height="1066" loading="lazy"></div>
+      <div class="aw-svc" style="margin-top: 8px">
+        <article><div class="n"><span>I</span><span aria-hidden="true">↗</span></div><h3>Di sản của nét viết</h3><p>Lịch sử bút từ Nhật, Âu Mỹ, Trung Quốc đến Việt Nam.</p><div class="aw-tags"><span>Nhật</span><span>Âu Mỹ</span><span>Việt Nam</span></div></article>
+        <article><div class="n"><span>II</span><span aria-hidden="true">↗</span></div><h3>Cây bút hôm nay</h3><p>Pilot, Sailor, Cánh Diều, Con Cò Pen và nhiều thương hiệu khác.</p><div class="aw-tags"><span>Pilot</span><span>Sailor</span><span>Cánh Diều</span></div></article>
+        <article><div class="n"><span>III</span><span aria-hidden="true">↗</span></div><h3>Bàn tay người làm bút</h3><p>Chỉnh ngòi, pha mực, cá nhân hóa bút, sơn mài.</p><div class="aw-tags"><span>Chỉnh ngòi</span><span>Pha mực</span><span>Sơn mài</span></div></article>
+        <article><div class="n"><span>IV</span><span aria-hidden="true">↗</span></div><h3>Từ cây bút đến nét chữ</h3><p>Calligraphy, thư pháp Việt, Hán Nôm, làm sổ tay.</p><div class="aw-tags"><span>Calligraphy</span><span>Thư pháp</span><span>Hán Nôm</span></div></article>
+        <article><div class="n"><span>V</span><span aria-hidden="true">↗</span></div><h3>950 Nét chữ</h3><p>Tác phẩm dự thi và tác phẩm viết tập thể.</p><div class="aw-tags"><span>Dự thi</span><span>Viết tập thể</span></div></article>
+        <article><div class="n"><span>VI</span><span aria-hidden="true">↗</span></div><h3>Gặp gỡ cộng đồng bút</h3><p>Nhà sưu tầm, thương hiệu, nghệ nhân và cộng đồng gặp nhau từ 17:00 cả hai ngày.</p><div class="aw-tags"><span>Từ 17:00</span><span>Cả hai ngày</span></div></article>
+      </div>
     </div>
   </section>
 
+  <div class="aw-ticker" aria-hidden="true"><div class="track"><span>LƯU NÉT XƯA · <i>VIẾT NGÀY MAI</i> · 950 NĂM VĂN MIẾU · <i>HỒ VĂN</i> · </span><span>LƯU NÉT XƯA · <i>VIẾT NGÀY MAI</i> · 950 NĂM VĂN MIẾU · <i>HỒ VĂN</i> · </span></div></div>
+
   <section id="chuong-trinh" class="band">
-    <div class="wrap section stack" style="gap: 48px">
-      <p class="script" style="text-align: center">Chương trình</p>
-
-      <div class="days">
-        <div class="day">
-          <h3>THỨ BẢY 05.12, NGÀY CỦA BÚT VÀ SƯU TẦM</h3>
-          <p class="q">“Cây bút có gì thú vị?”</p>
-          <ol class="rows">
-            <li><time>08:30 đến 09:00</time><div>Đón tiếp đại biểu, khách mời</div></li>
-            <li><time>09:00 đến 09:10</time><div>Biểu diễn nghệ thuật chèo<small>Đoàn chèo Hà Nội</small></div></li>
-            <li><time>09:10 đến 09:17</time><div>Tuyên bố lý do, giới thiệu đại biểu</div></li>
-            <li><time>09:17 đến 09:25</time><div>Phát biểu khai mạc<small>TS. Lê Xuân Kiêu</small></div></li>
-            <li><time>09:25 đến 09:30</time><div>Báo cáo tổng kết cuộc thi “950 Nét chữ”</div></li>
-            <li><time>09:30 đến 09:35</time><div>Nhận xét chuyên môn<small>Đại diện Ban giám khảo</small></div></li>
-            <li><time>09:35 đến 09:40</time><div>Vinh danh tác giả triển lãm</div></li>
-            <li><time>09:40 đến 10:00</time><div>Trao giải chuyên môn</div></li>
-            <li><time>10:00 đến 10:15</time><div>Trao giải đặc biệt và chuyên đề<small>Văn Miếu, Pilot và các đơn vị</small></div></li>
-            <li><time>10:15 đến 10:25</time><div>Biểu diễn Hand Drum</div></li>
-            <li><time>10:25 đến 10:35</time><div>Phát biểu đại diện Vietnam Pen Show</div></li>
-            <li><time>10:35 đến 10:45</time><div>Nghi thức khai bút</div></li>
-            <li><time>10:45 đến 10:55</time><div>Phát biểu nhà tài trợ (nếu có)<small>Đại diện thương hiệu</small></div></li>
-            <li><time>10:55 đến 11:00</time><div>Chụp ảnh lưu niệm, kết thúc phần lễ</div></li>
-            <li><time>13:30 đến 17:00</time><div>Pen Clinic, pha trộn mực, bút custom, trải nghiệm thương hiệu, các phiên thực hành, International Pen Talk</div></li>
-            <li><time>Từ 17:00</time><div>GẶP GỠ CỘNG ĐỒNG BÚT<small>Các nhà sưu tầm, thương hiệu, nghệ nhân và cộng đồng gặp gỡ</small></div></li>
-          </ol>
+    <span class="tc-note" aria-hidden="true" style="left: 6%; top: 64px; transform: rotate(-7deg)">chọn một ngày nhé</span>
+    <div class="wrap section stack center" style="gap: 40px">
+      <p class="script">Chương trình</p>
+      <h2 class="aw-head" style="margin-top: -16px">Hai ngày ở Hồ Văn, <em>hai câu hỏi về cây bút.</em></h2>
+      <div class="aw-prog">
+        <div class="aw-zones keys">
+          <div><b>08:30</b><span><h3>Mở cửa</h3><p>08:30 đến 17:00, cả hai ngày</p></span></div>
+          <div><b>17:00</b><span><h3>Gặp gỡ cộng đồng</h3><p>Từ 17:00, nhà sưu tầm, thương hiệu và nghệ nhân</p></span></div>
+          <div><b>0 ₫</b><span><h3>Vé vào cửa</h3><p>Miễn phí, không cần đăng ký trước</p></span></div>
         </div>
-
-        <div class="day">
-          <h3>CHỦ NHẬT 06.12, NGÀY CỦA CHỮ VIẾT VÀ VĂN HÓA</h3>
-          <p class="q">“Bút dùng để làm gì?”</p>
-          <ol class="rows">
-            <li><time>08:30 đến 09:00</time><div>Đón tiếp đại biểu, khách mời</div></li>
-            <li><time>09:00 đến 10:30</time><div>Talkshow về lịch sử, cấu tạo bút máy<small>Chia sẻ kinh nghiệm sưu tầm và sửa bút</small></div></li>
-            <li><time>Từ 10:30</time><div>Đấu giá</div></li>
-            <li><time>13:30 đến 17:00</time><div>Pen Clinic, pha trộn mực, bút custom, trải nghiệm thương hiệu, các phiên thực hành, International Pen Talk</div></li>
-            <li><time>Từ 17:00</time><div>GẶP GỠ CỘNG ĐỒNG BÚT<small>Các nhà sưu tầm, thương hiệu, nghệ nhân và cộng đồng gặp gỡ</small></div></li>
-          </ol>
+        <div>
+          <div class="aw-tabs" role="tablist" aria-label="Chọn ngày">
+            <button type="button" role="tab" id="aw-t0" aria-selected="true" aria-controls="aw-day0">Thứ Bảy 05.12</button>
+            <button type="button" role="tab" id="aw-t1" aria-selected="false" aria-controls="aw-day1">Chủ Nhật 06.12</button>
+          </div>
+          <div class="aw-day" id="aw-day0" role="tabpanel" aria-labelledby="aw-t0">
+            <h3>Ngày của bút và sưu tầm</h3><p class="q">“Cây bút có gì thú vị?”</p>
+            <div class="aw-slot"><time>08:30 đến 09:00</time><div>Đón tiếp đại biểu, khách mời</div></div>
+            <div class="aw-slot"><time>09:00 đến 09:10</time><div>Biểu diễn nghệ thuật chèo<small>Đoàn chèo Hà Nội</small></div></div>
+            <div class="aw-slot"><time>09:10 đến 09:17</time><div>Tuyên bố lý do, giới thiệu đại biểu</div></div>
+            <div class="aw-slot"><time>09:17 đến 09:25</time><div>Phát biểu khai mạc<small>TS. Lê Xuân Kiêu</small></div></div>
+            <div class="aw-slot"><time>09:25 đến 09:30</time><div>Báo cáo tổng kết cuộc thi “950 Nét chữ”</div></div>
+            <div class="aw-slot"><time>09:30 đến 09:35</time><div>Nhận xét chuyên môn<small>Đại diện Ban giám khảo</small></div></div>
+            <div class="aw-slot"><time>09:35 đến 09:40</time><div>Vinh danh tác giả triển lãm</div></div>
+            <div class="aw-slot"><time>09:40 đến 10:00</time><div>Trao giải chuyên môn</div></div>
+            <div class="aw-slot"><time>10:00 đến 10:15</time><div>Trao giải đặc biệt và chuyên đề<small>Văn Miếu, Pilot và các đơn vị</small></div></div>
+            <div class="aw-slot"><time>10:15 đến 10:25</time><div>Biểu diễn Hand Drum</div></div>
+            <div class="aw-slot"><time>10:25 đến 10:35</time><div>Phát biểu đại diện Vietnam Pen Show</div></div>
+            <div class="aw-slot"><time>10:35 đến 10:45</time><div>Nghi thức khai bút</div></div>
+            <div class="aw-slot"><time>10:45 đến 10:55</time><div>Phát biểu nhà tài trợ (nếu có)<small>Đại diện thương hiệu</small></div></div>
+            <div class="aw-slot"><time>10:55 đến 11:00</time><div>Chụp ảnh lưu niệm, kết thúc phần lễ</div></div>
+            <div class="aw-slot"><time>13:30 đến 17:00</time><div>Pen Clinic, pha trộn mực, bút custom, trải nghiệm thương hiệu, các phiên thực hành, International Pen Talk</div></div>
+            <div class="aw-slot hl"><time>Từ 17:00</time><div>Gặp gỡ cộng đồng bút<small>Các nhà sưu tầm, thương hiệu, nghệ nhân và cộng đồng gặp gỡ</small></div></div>
+          </div>
+          <div class="aw-day" id="aw-day1" role="tabpanel" aria-labelledby="aw-t1">
+            <h3>Ngày của chữ viết và văn hóa</h3><p class="q">“Bút dùng để làm gì?”</p>
+            <div class="aw-slot"><time>08:30 đến 09:00</time><div>Đón tiếp đại biểu, khách mời</div></div>
+            <div class="aw-slot"><time>09:00 đến 10:30</time><div>Talkshow về lịch sử, cấu tạo bút máy<small>Chia sẻ kinh nghiệm sưu tầm và sửa bút</small></div></div>
+            <div class="aw-slot"><time>Từ 10:30</time><div>Đấu giá</div></div>
+            <div class="aw-slot"><time>13:30 đến 17:00</time><div>Pen Clinic, pha trộn mực, bút custom, trải nghiệm thương hiệu, các phiên thực hành, International Pen Talk</div></div>
+            <div class="aw-slot hl"><time>Từ 17:00</time><div>Gặp gỡ cộng đồng bút<small>Các nhà sưu tầm, thương hiệu, nghệ nhân và cộng đồng gặp gỡ</small></div></div>
+          </div>
         </div>
       </div>
-
       <p class="sub" style="text-align: center; font-size: 24px">Sự hiện diện của Quý vị là niềm vinh hạnh của chúng tôi.</p>
     </div>
   </section>
 
-  <section class="red-band">
-    <div class="wrap narrow stack center" style="padding-block: 88px; gap: 18px">
-      <p class="display" style="font-size: clamp(40px, 6vw, 72px); line-height: 1">950 Nét chữ</p>
-      <p class="script" style="font-size: clamp(42px, 5vw, 60px); line-height: 1.1">Vietnam Pen Show 2026</p>
-      <p style="font-size: 18px; font-weight: 300; max-width: 620px">Mỗi khách tham dự viết một chữ, một câu ngắn hay một lời nhắn về học tập và tri thức. Cuối hai ngày, tất cả trở thành một tác phẩm tập thể của năm 2026.</p>
+  <section class="tc-950">
+    <span class="tc-note" aria-hidden="true" style="right: 7%; top: 56px; transform: rotate(-6deg)">mỗi người một nét</span>
+    <div class="wrap stack center" style="padding-block: 88px; gap: 18px">
+      <p class="script" style="font-size: clamp(38px, 4.6vw, 56px); line-height: 1.1">Vietnam Pen Show 2026</p>
+      <p class="tc-big">950 Nét chữ</p>
+      <p class="body-lg" style="max-width: 620px">Mỗi khách tham dự viết một chữ, một câu ngắn hay một lời nhắn về học tập và tri thức. Cuối hai ngày, tất cả trở thành một tác phẩm tập thể của năm 2026.</p>
     </div>
   </section>
 
@@ -682,6 +994,7 @@ body { margin: 0; }
   </section>  <!-- honour:end -->
 
   <section class="wrap section stack center" style="gap: 40px">
+    <span class="tc-note" aria-hidden="true" style="right: 6%; top: 60px; transform: rotate(-5deg)">mười một năm, một nét mực</span>
     <p class="script">Hành trình</p>
     <div class="history">
       <a href="index.html#cac-mua"><span class="display">2015</span><span>Mini Pen Show Hà Nội 1</span></a>
@@ -760,6 +1073,7 @@ body { margin: 0; }
   </section>
 
   <section id="thong-tin" class="band" style="border-bottom: 0">
+    <span class="tc-note" aria-hidden="true" style="left: 6%; top: 60px; transform: rotate(-7deg)">hẹn bạn ở Hồ Văn</span>
     <div class="wrap section split" style="gap: 56px">
       <div class="stack" style="gap: 28px; flex: 999 1 460px">
         <p class="script">Thông tin</p>
@@ -788,10 +1102,15 @@ body { margin: 0; }
   </section>
 </main>
 
-<footer>
+<footer class="aw-foot">
   <div class="wrap">
-    <span>© 2026 Vietnam Pen · Kết nối bằng cây bút, lưu giữ bằng nét chữ</span>
-    <nav aria-label="Liên kết cuối trang"><a href="index.html">Trang chính Vietnam Pen Show</a><a href="https://www.facebook.com/Vietnampenshow1" rel="noopener">Facebook</a><a href="index.html#doi-tac">Liên hệ</a></nav>
+    <div class="grid">
+      <div><h4>Vietnam Pen</h4><p class="script">Kết nối bằng cây bút, lưu giữ bằng nét chữ</p></div>
+      <div><h4>Mùa 2026</h4><nav aria-label="Mùa 2026"><a href="#chuong-trinh">Chương trình</a><a href="#vinh-danh">Vinh danh</a><a href="#thong-tin">Thông tin</a><a href="en/2026.html" lang="en" hreflang="en">English</a></nav></div>
+      <div><h4>Liên hệ</h4><nav aria-label="Liên hệ"><a href="https://www.facebook.com/Vietnampenshow1" rel="noopener">Facebook ↗</a><a href="index.html#doi-tac">Hợp tác</a><a href="#nhan-tin">Nhận tin</a><a href="index.html">Trang chính</a></nav></div>
+    </div>
+    <p class="word" aria-hidden="true">VIETNAM PEN SHOW</p>
+    <div class="end"><span>© 2026 Vietnam Pen</span><span>Hồ Văn · 58 P. Quốc Tử Giám, Hà Nội</span></div>
   </div>
 </footer>
 
@@ -853,8 +1172,16 @@ body { margin: 0; }
   if (!d) return;
   var h = document.getElementById('cd-h'), m = document.getElementById('cd-m');
   var open = new Date('2026-12-05T09:00:00+07:00').getTime();
+  var close = new Date('2026-12-06T21:00:00+07:00').getTime();
+  var box = d.closest('.countdown');
   function tick() {
-    var diff = Math.max(0, open - Date.now());
+    var now = Date.now();
+    if (now >= open) {
+      box.innerHTML = '<span class="cd-live">' + (now < close ? 'Đang diễn ra tại Hồ Văn, mời bạn ghé' : 'Mùa 2026 đã khép lại, hẹn bạn mùa sau') + '</span>';
+      box.removeAttribute('aria-label');
+      return;
+    }
+    var diff = Math.max(0, open - now);
     d.textContent = Math.floor(diff / 86400000);
     h.textContent = String(Math.floor((diff % 86400000) / 3600000)).padStart(2, '0');
     m.textContent = String(Math.floor((diff % 3600000) / 60000)).padStart(2, '0');
@@ -944,6 +1271,92 @@ body { margin: 0; }
     requestAnimationFrame(tick);
   }
   requestAnimationFrame(tick);
+})();
+</script>
+<script>
+(function () {
+  var box = document.querySelector('[data-slideshow]');
+  if (!box) return;
+  var slides = box.querySelectorAll('.slide'), n = slides.length, i = 0, timer = null;
+  if (n < 2) return;
+  var lang = document.documentElement.lang === 'en';
+  var nav = document.createElement('div'); nav.className = 'ss-nav';
+  var dots = [];
+  slides.forEach(function (s, k) {
+    var b = document.createElement('button'); b.type = 'button'; b.className = 'ss-dot';
+    b.setAttribute('aria-label', (lang ? 'Photo ' : 'Ảnh ') + (k + 1));
+    b.addEventListener('click', function () { go(k); restart(); });
+    nav.appendChild(b); dots.push(b);
+  });
+  function arrow(cls, label, txt, step) {
+    var b = document.createElement('button'); b.type = 'button'; b.className = 'ss-arrow ' + cls;
+    b.setAttribute('aria-label', label); b.textContent = txt;
+    b.addEventListener('click', function () { go(i + step); restart(); });
+    box.appendChild(b);
+  }
+  arrow('ss-prev', lang ? 'Previous photo' : 'Ảnh trước', '‹', -1);
+  arrow('ss-next', lang ? 'Next photo' : 'Ảnh sau', '›', 1);
+  box.appendChild(nav);
+  function go(k) {
+    slides[i].classList.remove('on'); slides[i].setAttribute('aria-hidden', 'true');
+    i = (k + n) % n;
+    var img = slides[i].querySelector('img'); if (img) img.loading = 'eager';
+    var nx = slides[(i + 1) % n].querySelector('img'); if (nx) nx.loading = 'eager';
+    slides[i].classList.add('on'); slides[i].removeAttribute('aria-hidden');
+    dots.forEach(function (d, k2) { d.setAttribute('aria-current', String(k2 === i)); });
+  }
+  var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function start() { if (!still && !timer) timer = setInterval(function () { go(i + 1); }, 5000); }
+  function stop() { clearInterval(timer); timer = null; }
+  function restart() { stop(); start(); }
+  box.addEventListener('mouseenter', stop); box.addEventListener('mouseleave', start);
+  box.addEventListener('focusin', stop); box.addEventListener('focusout', start);
+  document.addEventListener('visibilitychange', function () { document.hidden ? stop() : start(); });
+  go(0); start();
+})();
+</script>
+<script>
+// Chương trình: hai tab ngày; tự mở Chủ Nhật nếu hôm nay là 06.12.2026
+(function () {
+  var tabs = [document.getElementById('aw-t0'), document.getElementById('aw-t1')];
+  var panels = [document.getElementById('aw-day0'), document.getElementById('aw-day1')];
+  if (!tabs[0] || !panels[0]) return;
+  function show(i) {
+    tabs.forEach(function (t, k) { t.setAttribute('aria-selected', String(k === i)); t.tabIndex = k === i ? 0 : -1; });
+    panels.forEach(function (p, k) { p.hidden = k !== i; if (k === i) { p.style.animation = 'none'; void p.offsetWidth; p.style.animation = ''; } });
+  }
+  tabs.forEach(function (t, k) {
+    t.addEventListener('click', function () { show(k); });
+    t.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { var n = 1 - k; show(n); tabs[n].focus(); }
+    });
+  });
+  var now = new Date();
+  show(now.getFullYear() === 2026 && now.getMonth() === 11 && now.getDate() === 6 ? 1 : 0);
+})();
+</script>
+<script>
+// Kiểu tạp chí: chữ PEN và SHOW tách ra khi cuộn; số liệu tự đếm lên khi cuộn tới
+(function () {
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduce) return;
+  var drift = document.querySelectorAll('.tc-w');
+  if (drift.length) window.addEventListener('scroll', function () {
+    requestAnimationFrame(function () {
+      var y = Math.min(window.scrollY, 900) * .35;
+      drift.forEach(function (el) { el.style.transform = 'translateX(' + (el.getAttribute('data-drift') * y) + 'px)'; });
+    });
+  }, { passive: true });
+  if (!('IntersectionObserver' in window)) return;
+  var io = new IntersectionObserver(function (es) {
+    es.forEach(function (e) {
+      if (!e.isIntersecting) return;
+      io.unobserve(e.target);
+      var el = e.target, to = +el.getAttribute('data-count'), plus = el.hasAttribute('data-plus') ? '+' : '', t0 = performance.now();
+      (function step(t) { var k = Math.min(1, (t - t0) / 1400); el.textContent = Math.round(to * (1 - Math.pow(1 - k, 3))) + plus; if (k < 1) requestAnimationFrame(step); })(t0);
+    });
+  });
+  document.querySelectorAll('[data-count]').forEach(function (el) { io.observe(el); });
 })();
 </script>
 <script src="fx.js" defer></script>
