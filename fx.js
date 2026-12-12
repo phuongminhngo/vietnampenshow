@@ -24,6 +24,56 @@
     var groups = ['.cells > *', '.editions > .edition', '.news > a', '.brands:not(.marquee) > .brand', '.topics > a', '.rows > li',
       '.duo > *', '.history > a', '.facts > div', '.partners > *', '.figs > figure'];
     var singles = ['.lede', '.sub', '.body-lg', '.pillars', '.photo', '.pair', '.when', '.countdown', '.map', '.faq details', '.addr', '.day h3', '.day .q', '.btns'];
+    /* Chữ Ballet: tách thành từng từ, rồi một ngòi bút máy viết lần lượt từng từ, từng dòng */
+    function splitWords(node) {
+      Array.from(node.childNodes).forEach(function (c) {
+        if (c.nodeType === 3) {
+          var frag = document.createDocumentFragment();
+          c.textContent.split(/(\s+)/).forEach(function (part) {
+            if (!part) return;
+            if (/^\s+$/.test(part)) { frag.appendChild(document.createTextNode(part)); return; }
+            var w = document.createElement('span'); w.className = 'fx-w'; w.textContent = part; frag.appendChild(w);
+          });
+          node.replaceChild(frag, c);
+        } else if (c.nodeType === 1 && c.tagName !== 'BR') splitWords(c);
+      });
+    }
+    function write(el) {
+      if (el.classList.contains('fx-in')) return;
+      el.classList.add('fx-in');
+      (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(function () {
+        var words = Array.from(el.querySelectorAll('.fx-w'));
+        if (!words.length) return;
+        var fs = parseFloat(getComputedStyle(el).fontSize) || 60;
+        var speed = fs * 6.5, lift = 150, t = 0, frames = [], box = el.getBoundingClientRect();
+        var nib = document.createElement('span'); nib.className = 'fx-nib'; nib.setAttribute('aria-hidden', 'true');
+        el.appendChild(nib);
+        words.forEach(function (w, i) {
+          var r = w.getBoundingClientRect(), x0 = r.left - box.left, x1 = r.right - box.left, y = r.top - box.top + r.height * 0.72;
+          var dur = Math.max(260, (r.width / speed) * 1000);
+          if (i) t += lift;
+          w.animate([{ clipPath: 'inset(-40% 100% -40% -10%)' }, { clipPath: 'inset(-40% -14% -40% -10%)' }],
+            { duration: dur, delay: t, easing: 'cubic-bezier(.35,.1,.65,.9)', fill: 'backwards' })
+            .onfinish = function () { w.classList.add('fx-done'); };
+          /* đường đi của ngòi: nhấp nhô lên xuống như đang tạo từng nét chữ */
+          var steps = Math.max(3, Math.round(r.width / (fs * 0.28)));
+          for (var k = 0; k <= steps; k++) {
+            var f = k / steps, bob = (k % 2 ? -1 : 1) * r.height * (k === 0 || k === steps ? 0 : 0.16);
+            frames.push({ at: t + dur * f, x: x0 + (x1 - x0) * f, y: y + bob, o: 1 });
+          }
+          t += dur;
+        });
+        var total = t + 350, last = frames[frames.length - 1];
+        frames.unshift({ at: 0, x: frames[0].x - fs * 0.3, y: frames[0].y - fs * 0.35, o: 0 });
+        frames.push({ at: total, x: last.x + fs * 0.4, y: last.y - fs * 0.5, o: 0 });
+        nib.animate(frames.map(function (f) {
+          return { offset: f.at / total, opacity: f.o, transform: 'translate(' + f.x.toFixed(1) + 'px,' + f.y.toFixed(1) + 'px)' };
+        }), { duration: total, easing: 'linear', fill: 'both' }).onfinish = function () { nib.remove(); };
+      });
+    }
+    var writeIO = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { if (e.isIntersecting) { write(e.target); writeIO.unobserve(e.target); } });
+    }, { rootMargin: '0px 0px -12% 0px', threshold: 0.3 });
     var io = new IntersectionObserver(function (entries) {
       entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('fx-in'); io.unobserve(e.target); } });
     }, { rootMargin: '0px 0px -8% 0px', threshold: 0.05 });
@@ -42,11 +92,11 @@
     });
     singles.forEach(function (sel) { document.querySelectorAll(sel).forEach(function (el) { watch(el, 0.1); }); });
     document.querySelectorAll('.script').forEach(function (el) {
-      var pen = document.createElement('span'); pen.className = 'fx-pen';
-      while (el.firstChild) pen.appendChild(el.firstChild);
-      el.appendChild(pen);
-      if (el.closest('.hero')) { el.classList.add('fx-write'); setTimeout(function () { el.classList.add('fx-in'); }, 900); return; }
-      el.classList.add('fx-write'); io.observe(el);
+      if (el.closest('[hidden]')) return;
+      splitWords(el);
+      el.classList.add('fx-write');
+      if (el.closest('.hero') || el.closest('.tc-foot')) { setTimeout(function () { write(el); }, 900); return; }
+      writeIO.observe(el);
     });
     /* Một lưới thẻ mở ra sau (mùa, chủ đề) thì cho hiện ngay */
     document.addEventListener('click', function () {
@@ -90,7 +140,7 @@
     setTimeout(function () { d.remove(); }, 950);
   });
 
-  /* 6. Vệt mực mờ theo ngòi bút (đầu ngòi của con trỏ nằm ở góc trên trái) */
+  /* 6. Vệt mực mờ theo ngòi bút máy (đầu ngòi của con trỏ nằm ở góc trên trái) */
   var cv = document.createElement('canvas'); cv.className = 'fx-trail'; cv.setAttribute('aria-hidden', 'true');
   document.body.appendChild(cv);
   var ctx = cv.getContext('2d'), dpr = Math.min(2, devicePixelRatio || 1), pts = [], running = false;
