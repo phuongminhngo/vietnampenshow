@@ -309,8 +309,8 @@ body { margin: 0; }
 .credits ul { padding-left: 20px; margin: 8px 0 0; display: flex; flex-direction: column; gap: 4px; }
 /* Fountain pen cursor (mouse and trackpad only; nib tip is the hotspot). Red pen over things you can click. */
 @media (pointer: fine) {
-  html { cursor: url("/img/cursor/nib.svg") 3 29, auto; }
-  a, button, [role="button"], summary, label, select, .piece, .brand { cursor: url("/img/cursor/nib-red.svg") 3 29, pointer !important; }
+  html { cursor: auto; }
+  a, button, [role="button"], summary, label, select, .piece, .brand { cursor: pointer !important; }
   input, textarea, [contenteditable="true"] { cursor: text; }
 }
 </style>
