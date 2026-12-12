@@ -9,10 +9,12 @@
 html.fx .fx-reveal { opacity: 0; transform: translateY(28px); transition: opacity .9s cubic-bezier(.2,.7,.2,1), transform .9s cubic-bezier(.2,.7,.2,1); transition-delay: var(--fx-d, 0s); }
 html.fx .fx-reveal.fx-in { opacity: 1; transform: none; }
 
-/* 3. Chữ Ballet được "viết" ra từ trái sang phải, như ngòi bút đang đi */
-/* (hiệu ứng cắt nằm trên span bên trong, để IntersectionObserver vẫn thấy thẻ p) */
-html.fx .script.fx-write > .fx-pen { display: inline-block; clip-path: inset(-25% 100% -25% -5%); transition: clip-path 1.6s cubic-bezier(.6,.05,.3,1); }
-html.fx .script.fx-write.fx-in > .fx-pen { clip-path: inset(-25% -8% -25% -5%); }
+/* 3. Chữ Ballet được viết ra từng từ một, có ngòi bút máy chạy theo nét chữ (fx.js tách từ và điều khiển thời gian) */
+html.fx .script.fx-write { position: relative; }
+html.fx .script.fx-write .fx-w { display: inline-block; clip-path: inset(-40% 100% -40% -10%); }
+html.fx .script.fx-write .fx-w.fx-done { clip-path: none; }
+.fx-nib { position: absolute; left: 0; top: 0; width: .62em; height: .62em; margin-top: -.62em; pointer-events: none; opacity: 0;
+  background: url("img/cursor/nib.svg") 0 100% / contain no-repeat; filter: drop-shadow(1px 2px 1px rgba(35,24,21,.25)); will-change: transform; }
 
 /* 4. Tiêu đề hero: từng chữ cái hiện lên lần lượt */
 .fx-ch { display: inline-block; opacity: 0; transform: translateY(.35em); animation: fx-ch .8s cubic-bezier(.2,.7,.2,1) forwards; animation-delay: calc(var(--i) * 45ms + .15s); }
@@ -71,7 +73,8 @@ html.fx .script.fx-write.fx-in > .fx-pen { clip-path: inset(-25% -8% -25% -5%); 
 
 @media (prefers-reduced-motion: reduce) {
   html.fx .fx-reveal { opacity: 1; transform: none; transition: none; }
-  html.fx .script.fx-write > .fx-pen { clip-path: none; transition: none; }
+  html.fx .script.fx-write .fx-w { clip-path: none; }
+  .fx-nib { display: none; }
   .fx-ch { opacity: 1; transform: none; animation: none; }
   .fx-progress, .fx-ink, .fx-trail { display: none; }
   .slideshow .slide img, .slideshow .slide.on img { transform: none; transition: none; }
