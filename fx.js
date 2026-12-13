@@ -24,7 +24,7 @@
     var groups = ['.cells > *', '.editions > .edition', '.news > a', '.brands:not(.marquee) > .brand', '.topics > a', '.rows > li',
       '.duo > *', '.history > a', '.facts > div', '.partners > *', '.figs > figure'];
     var singles = ['.lede', '.sub', '.body-lg', '.pillars', '.photo', '.pair', '.when', '.countdown', '.map', '.faq details', '.addr', '.day h3', '.day .q', '.btns'];
-    /* Chữ Ballet: tách thành từng từ, rồi một ngòi bút máy viết lần lượt từng từ, từng dòng */
+    /* Chữ Ballet: tách thành từng từ, rồi hiện lần lượt từng từ, từng dòng */
     function splitWords(node) {
       Array.from(node.childNodes).forEach(function (c) {
         if (c.nodeType === 3) {
@@ -45,30 +45,16 @@
         var words = Array.from(el.querySelectorAll('.fx-w'));
         if (!words.length) return;
         var fs = parseFloat(getComputedStyle(el).fontSize) || 60;
-        var speed = fs * 6.5, lift = 150, t = 0, frames = [], box = el.getBoundingClientRect();
-        var nib = document.createElement('span'); nib.className = 'fx-nib'; nib.setAttribute('aria-hidden', 'true');
-        el.appendChild(nib);
+        var speed = fs * 6.5, lift = 150, t = 0;
         words.forEach(function (w, i) {
-          var r = w.getBoundingClientRect(), x0 = r.left - box.left, x1 = r.right - box.left, y = r.top - box.top + r.height * 0.72;
+          var r = w.getBoundingClientRect();
           var dur = Math.max(260, (r.width / speed) * 1000);
           if (i) t += lift;
           w.animate([{ clipPath: 'inset(-40% 100% -40% -10%)' }, { clipPath: 'inset(-40% -14% -40% -10%)' }],
             { duration: dur, delay: t, easing: 'cubic-bezier(.35,.1,.65,.9)', fill: 'backwards' })
             .onfinish = function () { w.classList.add('fx-done'); };
-          /* đường đi của ngòi: nhấp nhô lên xuống như đang tạo từng nét chữ */
-          var steps = Math.max(3, Math.round(r.width / (fs * 0.28)));
-          for (var k = 0; k <= steps; k++) {
-            var f = k / steps, bob = (k % 2 ? -1 : 1) * r.height * (k === 0 || k === steps ? 0 : 0.16);
-            frames.push({ at: t + dur * f, x: x0 + (x1 - x0) * f, y: y + bob, o: 1 });
-          }
           t += dur;
         });
-        var total = t + 350, last = frames[frames.length - 1];
-        frames.unshift({ at: 0, x: frames[0].x - fs * 0.3, y: frames[0].y - fs * 0.35, o: 0 });
-        frames.push({ at: total, x: last.x + fs * 0.4, y: last.y - fs * 0.5, o: 0 });
-        nib.animate(frames.map(function (f) {
-          return { offset: f.at / total, opacity: f.o, transform: 'translate(' + f.x.toFixed(1) + 'px,' + f.y.toFixed(1) + 'px)' };
-        }), { duration: total, easing: 'linear', fill: 'both' }).onfinish = function () { nib.remove(); };
       });
     }
     var writeIO = new IntersectionObserver(function (entries) {
